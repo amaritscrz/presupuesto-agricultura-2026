@@ -3,106 +3,174 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Macroeconomía I — Partida 13: Ministerio de Agricultura (2026)</title>
+<title>Ingeniería Comercial UCN · Macroeconomía I — Ministerio de Agricultura (2026)</title>
 <style>
   :root {
-    --bg: #f4f7f5; --surface: #ffffff; --primary: #1b5e20;
-    --primary-light: #e8f5e9; --accent: #0d47a1; --text: #1a202c;
-    --muted: #4a5568; --border: #cbd5e0; --focus: #ff6f00;
+    --bg: #f8fafc; --surface: #ffffff; --ucn-blue: #003366; --ucn-gold: #c59b27;
+    --agro-dark: #14532d; --agro-green: #16a34a; --agro-soft: #f0fdf4;
+    --coral: #ea580c; --text: #0f172a; --muted: #475569; --border: #e2e8f0;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
-  a:focus, button:focus, input:focus, select:focus, summary:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
-  header { background: linear-gradient(135deg, #1b5e20, #2e7d32); color: #fff; padding: 1.5rem 1rem; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 4.5rem; }
+  button:focus, input:focus, select:focus, summary:focus { outline: 3px solid var(--ucn-gold); outline-offset: 2px; }
+  .progress-wrap { position: fixed; top: 0; left: 0; width: 100%; height: 4px; background: #e2e8f0; z-index: 200; }
+  .progress-bar { height: 100%; width: 12.5%; background: linear-gradient(90deg, var(--ucn-blue), var(--agro-green), var(--ucn-gold)); transition: width 0.35s ease; }
+  .topbar { background: #ffffff; border-bottom: 1px solid var(--border); padding: 0.75rem 1rem; }
   .container { max-width: 1160px; margin: 0 auto; padding: 0 1rem; }
-  header h1 { margin: 0 0 0.35rem 0; font-size: 1.5rem; }
-  header p { margin: 0.2rem 0; font-size: 0.92rem; opacity: 0.95; }
-  nav { background: #144318; position: sticky; top: 0; z-index: 50; }
-  nav ul { list-style: none; margin: 0; padding: 0.4rem 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
-  nav a { color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 600; padding: 0.35rem 0.7rem; border-radius: 5px; display: inline-block; }
-  nav a:hover { background: rgba(255,255,255,0.18); }
-  main { padding: 1.4rem 0 3rem 0; }
-  section { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.3rem; margin-bottom: 1.4rem; }
-  h2 { margin-top: 0; color: var(--primary); border-bottom: 2px solid var(--primary-light); padding-bottom: 0.4rem; font-size: 1.25rem; }
-  h3 { color: #1e3a29; margin-top: 1rem; font-size: 1.05rem; }
-  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.85rem; margin: 0.9rem 0; }
-  .kpi { background: var(--primary-light); border-left: 5px solid var(--primary); padding: 0.85rem; border-radius: 8px; }
-  .kpi .label { font-size: 0.78rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
-  .kpi .val { font-size: 1.22rem; font-weight: 800; color: #103b14; margin: 0.2rem 0; }
-  .kpi .sub { font-size: 0.8rem; color: #2d3748; }
-  .toolbar { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; background: #edf2f7; padding: 0.7rem; border-radius: 8px; margin: 0.8rem 0; }
-  .toolbar label { font-weight: 600; font-size: 0.86rem; }
-  input[type="text"], select, input[type="number"] { padding: 0.4rem 0.6rem; border: 1px solid #a0aec0; border-radius: 6px; font-size: 0.88rem; background: #fff; }
-  button { background: var(--primary); color: #fff; border: none; padding: 0.45rem 0.8rem; border-radius: 6px; font-weight: 600; font-size: 0.86rem; cursor: pointer; }
-  button:hover { background: #144318; }
-  button.secondary { background: #4a5568; }
-  .table-wrap { overflow-x: auto; margin-top: 0.7rem; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-  th, td { padding: 0.5rem 0.6rem; border-bottom: 1px solid #e2e8f0; text-align: left; }
-  th { background: #edf2f7; font-weight: 700; white-space: nowrap; }
+  .brand-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .brand-left { display: flex; align-items: center; gap: 0.85rem; }
+  .brand-text small { display: block; color: var(--muted); font-size: 0.78rem; font-weight: 600; }
+  .brand-text strong { color: var(--ucn-blue); font-size: 0.95rem; }
+  .hero { background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 55%, #eff6ff 100%); border-bottom: 1px solid var(--border); padding: 1.35rem 1rem; }
+  .kicker { display: inline-flex; align-items: center; gap: 0.4rem; background: #dcfce7; color: #166534; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+  .hero h1 { margin: 0.35rem 0 0.25rem; font-size: 1.7rem; color: var(--ucn-blue); letter-spacing: -0.02em; }
+  .hero h1 em { font-style: italic; color: var(--agro-green); }
+  .hero p { margin: 0.15rem 0; color: var(--muted); font-size: 0.9rem; }
+  .nav-bar { background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); position: sticky; top: 4px; z-index: 100; padding: 0.5rem 0; }
+  .nav-flex { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; justify-content: space-between; }
+  .nav-pills { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .pill { background: #f1f5f9; color: var(--muted); border: 1px solid transparent; padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+  .pill:hover { background: #e2e8f0; color: var(--text); }
+  .pill.active { background: var(--ucn-blue); color: #fff; font-weight: 700; }
+  .mode-btn { background: #fff; color: var(--agro-dark); border: 1.5px solid var(--agro-green); padding: 0.35rem 0.8rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+  .mode-btn:hover { background: var(--agro-soft); }
+  main { padding-top: 1.3rem; }
+  .slide { display: none; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 4px 20px rgba(15,23,42,0.04); animation: fadeUp 0.28s ease; }
+  .slide.active, body.continuous .slide { display: block; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .slide-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.7rem; margin-bottom: 1.1rem; flex-wrap: wrap; gap: 0.5rem; }
+  .slide-head h2 { margin: 0; font-size: 1.32rem; color: var(--ucn-blue); }
+  .step-badge { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; font-weight: 800; padding: 0.2rem 0.7rem; border-radius: 999px; font-size: 0.78rem; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 0.9rem; margin: 1rem 0; }
+  .kpi { background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--agro-green); border-radius: 12px; padding: 0.95rem; box-shadow: 0 2px 8px rgba(15,23,42,0.03); }
+  .kpi.blue { border-top-color: var(--ucn-blue); } .kpi.gold { border-top-color: var(--ucn-gold); } .kpi.coral { border-top-color: var(--coral); }
+  .kpi .lbl { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.03em; }
+  .kpi .val { font-size: 1.28rem; font-weight: 800; color: var(--text); margin: 0.2rem 0; font-variant-numeric: tabular-nums; }
+  .kpi .sub { font-size: 0.8rem; color: var(--muted); }
+  .callout { background: #eff6ff; border-left: 4px solid var(--ucn-blue); padding: 0.85rem 1rem; border-radius: 8px; margin: 0.85rem 0; font-size: 0.9rem; }
+  .callout.green { background: #f0fdf4; border-left-color: var(--agro-green); }
+  .callout.warn { background: #fff7ed; border-left-color: var(--coral); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; background: #f8fafc; padding: 0.75rem; border-radius: 10px; border: 1px solid var(--border); margin: 0.85rem 0; }
+  .toolbar label { font-size: 0.84rem; font-weight: 700; color: var(--text); }
+  input[type="text"], input[type="number"], select { background: #fff; color: var(--text); border: 1px solid #cbd5e1; padding: 0.42rem 0.65rem; border-radius: 8px; font-size: 0.86rem; }
+  input[type="range"] { accent-color: var(--ucn-blue); cursor: pointer; }
+  button.btn { background: var(--ucn-blue); color: #fff; border: none; padding: 0.5rem 0.95rem; border-radius: 8px; font-weight: 700; font-size: 0.84rem; cursor: pointer; }
+  button.btn:hover { background: #002244; }
+  button.btn-green { background: var(--agro-green); color: #fff; border: none; padding: 0.5rem 0.95rem; border-radius: 8px; font-weight: 700; font-size: 0.84rem; cursor: pointer; }
+  button.btn-sec { background: #fff; color: var(--text); border: 1px solid #cbd5e1; padding: 0.46rem 0.85rem; border-radius: 8px; font-weight: 600; font-size: 0.84rem; cursor: pointer; }
+  .split-vis { display: grid; grid-template-columns: 280px 1fr; gap: 1.1rem; align-items: center; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 1rem; margin: 0.9rem 0; }
+  @media (max-width: 780px) { .split-vis { grid-template-columns: 1fr; } }
+  .bar-row { display: grid; grid-template-columns: 205px 1fr 140px; gap: 0.6rem; align-items: center; margin-bottom: 0.5rem; font-size: 0.83rem; }
+  @media (max-width: 680px) { .bar-row { grid-template-columns: 1fr; gap: 0.2rem; } }
+  .track { background: #e2e8f0; height: 18px; border-radius: 999px; overflow: hidden; }
+  .fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+  .table-wrap { overflow-x: auto; margin-top: 0.8rem; border-radius: 10px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; background: #fff; }
+  th, td { padding: 0.55rem 0.68rem; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: #f1f5f9; color: var(--ucn-blue); font-weight: 700; white-space: nowrap; }
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-  tr.selected-row { background: #fff9c4 !important; font-weight: 700; }
-  tr:hover { background: #f7fafc; }
-  .badge { display: inline-block; padding: 0.15rem 0.45rem; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
-  .badge-pos { background: #c6f6d5; color: #22543d; }
-  .badge-neg { background: #fed7d7; color: #742a2a; }
-  .chart-box { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.85rem; background: #fcfdfc; margin: 0.8rem 0; }
-  .bar-row { display: grid; grid-template-columns: 220px 1fr 150px; align-items: center; gap: 0.5rem; margin-bottom: 0.45rem; font-size: 0.82rem; }
-  @media (max-width: 680px) { .bar-row { grid-template-columns: 1fr; } }
-  .bar-track { background: #e2e8f0; height: 18px; border-radius: 5px; overflow: hidden; }
-  .bar-fill { height: 100%; background: var(--primary); transition: width 0.2s; }
-  .bar-fill.highlight { background: #e65100; }
-  .bar-fill.pareto { background: var(--accent); }
-  .callout { background: #ebf8ff; border-left: 4px solid #2b6cb0; padding: 0.8rem 0.95rem; border-radius: 6px; margin: 0.8rem 0; font-size: 0.9rem; }
-  .warn-box { background: #fff5f5; border-left: 4px solid #c53030; padding: 0.8rem 0.95rem; border-radius: 6px; margin: 0.8rem 0; font-size: 0.9rem; }
-  .macro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 0.9rem; margin-top: 0.8rem; }
-  .card { border: 1px solid #cbd5e0; border-radius: 8px; padding: 0.95rem; background: #fafafa; }
-  .card h4 { margin: 0 0 0.45rem 0; color: var(--primary); }
-  details { border: 1px solid #cbd5e0; border-radius: 8px; padding: 0.65rem 0.9rem; margin-bottom: 0.7rem; background: #f8fafc; }
-  summary { font-weight: 700; cursor: pointer; color: #1a365d; }
-  pre { background: #1a202c; color: #edf2f7; padding: 0.8rem; border-radius: 6px; overflow-x: auto; font-size: 0.8rem; max-height: 240px; }
-  .empty-msg { padding: 0.9rem; text-align: center; color: #b71c1c; font-weight: 700; background: #fff5f5; border-radius: 6px; margin-top: 0.5rem; }
-  footer { text-align: center; padding: 1.2rem; color: var(--muted); font-size: 0.84rem; border-top: 1px solid var(--border); }
+  tr.sel-row { background: #fef9c3 !important; font-weight: 700; }
+  tr:hover { background: #f8fafc; }
+  .badge { padding: 0.16rem 0.52rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+  .b-pos { background: #dcfce7; color: #166534; } .b-neg { background: #ffedd5; color: #9a3412; }
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 0.95rem; margin-top: 0.9rem; }
+  .info-card { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--agro-green); border-radius: 12px; padding: 1rem; }
+  .info-card.blue { border-left-color: var(--ucn-blue); } .info-card.gold { border-left-color: var(--ucn-gold); } .info-card.coral { border-left-color: var(--coral); }
+  .info-card h4 { margin: 0 0 0.45rem; color: var(--ucn-blue); font-size: 0.98rem; }
+  details { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 0.7rem; }
+  summary { font-weight: 700; cursor: pointer; color: var(--ucn-blue); }
+  pre { background: #0f172a; color: #a7f3d0; padding: 0.8rem; border-radius: 8px; overflow-x: auto; font-size: 0.78rem; max-height: 220px; }
+  .deck-footer { position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-top: 1px solid var(--border); padding: 0.6rem 1rem; z-index: 150; }
+  .deck-controls { max-width: 1160px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
 </style>
 </head>
 <body>
-<header>
+<div class="progress-wrap"><div class="progress-bar" id="progBar"></div></div>
+
+<div class="topbar">
+  <div class="container brand-row">
+    <div class="brand-left">
+      <svg width="44" height="44" viewBox="0 0 64 64" role="img" aria-label="Escudo Institucional UCN">
+        <circle cx="32" cy="32" r="30" fill="#003366" stroke="#c59b27" stroke-width="3"/>
+        <path d="M18,22 L46,22 L46,35 C46,44 32,50 32,50 C32,50 18,44 18,35 Z" fill="#ffffff"/>
+        <path d="M32,24 L32,47 M21,33 L43,33" stroke="#003366" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="32" cy="33" r="4" fill="#c59b27"/>
+      </svg>
+      <div class="brand-text">
+        <small>Universidad Católica del Norte · Escuela de Ciencias Empresariales</small>
+        <strong>Ingeniería Comercial · Macroeconomía I (2026)</strong>
+      </div>
+    </div>
+    <span class="kicker">Partida 13 · Ministerio de Agricultura</span>
+  </div>
+</div>
+
+<div class="hero">
   <div class="container">
-    <h1>Análisis Interactivo del Presupuesto Ministerial 2026 — Partida 13: Ministerio de Agricultura</h1>
-    <p><strong>Curso:</strong> Macroeconomía I · <strong>Profesor:</strong> Alberto Rojas Castro · <strong>Ayudantes:</strong> Tomás González y Paula Cifuentes</p>
+    <h1>Presupuesto Ministerial 2026. <em>Análisis Interactivo.</em></h1>
+    <p><strong>Docente:</strong> Prof. Alberto Rojas Castro · <strong>Ayudantes:</strong> Tomás González y Paula Cifuentes</p>
     <p><strong>Integrantes:</strong> Nadia Sepúlveda Araya, Amaro Cruz Cortés, Danae Díaz Araya, Karina Silva Gómez</p>
   </div>
-</header>
-<nav aria-label="Menú principal">
-  <div class="container">
-    <ul>
-      <li><a href="#inicio">1. Inicio y Síntesis</a></li>
-      <li><a href="#nivel1">2. Ministerio (Nivel 1)</a></li>
-      <li><a href="#nivel2">3. Institución A: INDAP (Nivel 2)</a></li>
-      <li><a href="#pagos-ley">4. Pagos vs. Ley</a></li>
-      <li><a href="#macro">5. Escenario y Macro</a></li>
-      <li><a href="#hallazgos">6. Hallazgos</a></li>
-      <li><a href="#metodo">7. Datos, Validaciones e IA</a></li>
-    </ul>
+</div>
+
+<div class="nav-bar">
+  <div class="container nav-flex">
+    <div class="nav-pills" id="navPills">
+      <button type="button" class="pill active" data-step="0">01 · Inicio</button>
+      <button type="button" class="pill" data-step="1">02 · Ministerio (N1)</button>
+      <button type="button" class="pill" data-step="2">03 · INDAP (N2)</button>
+      <button type="button" class="pill" data-step="3">04 · Pagos vs. Ley</button>
+      <button type="button" class="pill" data-step="4">05 · Simulador y Macro</button>
+      <button type="button" class="pill" data-step="5">06 · Financiamiento y Tesis</button>
+      <button type="button" class="pill" data-step="6">07 · Hallazgos</button>
+      <button type="button" class="pill" data-step="7">08 · Datos e IA</button>
+    </div>
+    <button type="button" class="mode-btn" id="toggleModeBtn">Ver Todo Continuo</button>
   </div>
-</nav>
+</div>
 
 <main class="container">
 
-  <section id="inicio">
-    <h2>1. Inicio y Síntesis Ejecutiva</h2>
+  <section class="slide active" id="step-0">
+    <div class="slide-head">
+      <h2>01 · Punto de Partida y Síntesis Ejecutiva</h2>
+      <span class="step-badge">Estación 1 de 8</span>
+    </div>
     <div class="kpi-grid" id="kpiInicio"></div>
-    <p><strong>Período y Fuentes:</strong> Análisis de la <strong>Partida 13: Ministerio de Agricultura</strong> para el año <strong>2026</strong>. Los pagos efectivos provienen de <em>Presupuesto Abierto</em> (descarga CSV directa del <strong>30/11/2026</strong>, con corte actualizado al <strong>30/09/2026</strong>, equivalente a 9 meses de ejecución). El presupuesto inicial proviene de la <strong>Ley N° 21.796</strong> (páginas PDF 647 a 689).</p>
-    <p><strong>Alcance según la Ley:</strong> La Partida 13 financia el fomento productivo silvoagropecuario, sanidad animal y vegetal, manejo forestal y obras de riego mediante 6 capítulos presupuestarios, con un gasto bruto autorizado de <strong>$1.026.625.668 miles</strong> ($1.019.695.771 miles netos tras deducir $6.929.897 miles de transferencias internas entre servicios, pág. PDF 648).</p>
-    <div class="callout" id="conclusionInicio"></div>
+    <div class="split-vis">
+      <svg viewBox="0 0 260 150" width="100%" height="145" role="img" aria-label="Ilustración agrícola: campos, árboles frutales y riego">
+        <rect width="260" height="150" rx="12" fill="#eff6ff"/>
+        <circle cx="215" cy="34" r="19" fill="#c59b27"/>
+        <path d="M0,105 Q70,75 150,100 T260,90 L260,150 L0,150 Z" fill="#86efac"/>
+        <path d="M0,118 Q100,95 260,115 L260,150 L0,150 Z" fill="#16a34a"/>
+        <rect x="44" y="68" width="10" height="32" rx="3" fill="#78350f"/>
+        <circle cx="49" cy="56" r="22" fill="#15803d"/>
+        <circle cx="41" cy="52" r="4" fill="#ea580c"/><circle cx="56" cy="58" r="4" fill="#c59b27"/><circle cx="48" cy="44" r="4" fill="#ea580c"/>
+        <rect x="102" y="74" width="8" height="26" rx="2" fill="#78350f"/>
+        <circle cx="106" cy="64" r="17" fill="#22c55e"/>
+        <path d="M168,62 C168,62 156,79 156,87 A12,12 0 0,0 180,87 C180,79 168,62 168,62 Z" fill="#003366"/>
+        <path d="M196,74 C196,74 188,86 188,92 A8,8 0 0,0 204,92 C204,86 196,74 196,74 Z" fill="#0284c7"/>
+      </svg>
+      <div>
+        <p style="margin-top:0;"><strong>Identificación y Período:</strong> Análisis de la <strong>Partida 13: Ministerio de Agricultura</strong> para el ejercicio <strong>2026</strong>. Los pagos efectivos provienen de <em>Presupuesto Abierto</em> (descarga CSV directa del <strong>30/11/2026</strong>, corte actualizado al <strong>30/09/2026</strong>, 9 meses). El presupuesto inicial corresponde a la <strong>Ley N° 21.796</strong> (págs. PDF 647–689).</p>
+        <p style="margin-bottom:0;"><strong>Alcance según la Ley:</strong> La Partida 13 financia el fomento silvoagropecuario, sanidad fitozoosanitaria, gestión forestal y riego en <strong>6 capítulos</strong>, con un presupuesto bruto de <strong>$1.026.625.668 miles</strong> ($1.019.695.771 miles netos tras deducir $6.929.897 miles de transferencias internas entre servicios, pág. PDF 648).</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button type="button" class="btn" id="revealConcBtn">Revelar Conclusión Principal</button>
+    </div>
+    <div class="callout green" id="concBox" style="display:none;"></div>
   </section>
 
-  <section id="nivel1">
-    <h2>2. Explorador del Ministerio — Nivel 1 (Capítulos)</h2>
-    <p><strong>Universo y Denominador:</strong> Todos los capítulos de la Partida 13 en el CSV al 30/09/2026 (N = 6 capítulos; denominador total = <strong id="denomN1"></strong>). Haz clic en cualquier fila para destacarla en el gráfico.</p>
+  <section class="slide" id="step-1">
+    <div class="slide-head">
+      <h2>02 · Explorador del Ministerio — Nivel 1 (Capítulos)</h2>
+      <span class="step-badge">Estación 2 de 8</span>
+    </div>
+    <p><strong>Universo y Denominador:</strong> Todos los capítulos de la Partida 13 al 30/09/2026 (N = 6 capítulos; denominador = <strong id="denomN1"></strong>). Haz clic en cualquier fila para destacarla en los gráficos.</p>
     <div class="callout" id="paretoInfo"></div>
     <div class="toolbar">
-      <label for="searchCap">Buscar capítulo:</label>
+      <label for="searchCap">Buscar:</label>
       <input type="text" id="searchCap" placeholder="Ej: INDAP, CONAF, 04...">
       <label for="sortCap">Ordenar:</label>
       <select id="sortCap">
@@ -111,37 +179,33 @@
         <option value="count_desc">Transacciones (Mayor a Menor)</option>
         <option value="cod_asc">Código (01 a 06)</option>
       </select>
-      <button type="button" id="resetCap" class="secondary">Restablecer</button>
+      <button type="button" class="btn-sec" id="resetCap">Restablecer</button>
     </div>
-    <div class="chart-box">
-      <strong>Participación en los Pagos Ministeriales (%) — Los primeros 3 capítulos superan el 80,00%:</strong>
-      <div id="chartLevel1" style="margin-top:0.6rem;"></div>
+    <div class="split-vis">
+      <div id="donutBox" style="text-align:center;"></div>
+      <div id="chartLevel1"></div>
     </div>
     <div class="table-wrap">
       <table>
         <thead>
-          <tr>
-            <th>Cód.</th>
-            <th>Capítulo (Institución)</th>
-            <th class="num">Áreas</th>
-            <th class="num">Transacciones</th>
-            <th class="num">Pagos ($)</th>
-            <th class="num">Participación (%)</th>
-            <th class="num">% Acumulado</th>
-          </tr>
+          <tr><th>Cód.</th><th>Capítulo (Institución)</th><th class="num">Áreas</th><th class="num">Transacciones</th><th class="num">Pagos ($)</th><th class="num">Participación</th><th class="num">% Acum.</th></tr>
         </thead>
         <tbody id="tbodyLevel1"></tbody>
       </table>
-      <div id="emptyLevel1" class="empty-msg" style="display:none;">Sin resultados para el filtro aplicado.</div>
+      <div id="emptyLevel1" style="display:none; padding:1rem; color:#9a3412; font-weight:700;">Sin resultados para el filtro ingresado.</div>
     </div>
   </section>
-
-  <section id="nivel2">
-    <h2>3. Explorador de la Institución A — Nivel 2: INDAP (Cap. 03)</h2>
-    <p><strong>Selección de Institución A:</strong> Entre los capítulos con al menos 5 áreas (Cap. 01: 17; Cap. 03: 17; Cap. 04: 17; Cap. 05: 53), el <strong>Capítulo 03 (Instituto de Desarrollo Agropecuario — INDAP)</strong> posee los mayores pagos efectivos (<strong id="denomN2"></strong>). Universo del pago promedio: las 17 áreas operativas de INDAP.</p>
+ <section class="slide" id="step-2">
+    <div class="slide-head">
+      <h2>03 · Institución A — Nivel 2: INDAP (Capítulo 03)</h2>
+      <span class="step-badge">Estación 3 de 8</span>
+    </div>
+    <p><strong>Criterio de Selección:</strong> Entre los capítulos con al menos 5 áreas (Cap. 01: 17; Cap. 03: 17; Cap. 04: 17; Cap. 05: 53), <strong>INDAP (Cap. 03)</strong> concentra los mayores pagos efectivos (<strong id="denomN2"></strong>). Universo del pago promedio: las 17 áreas operativas de INDAP.</p>
     <div class="kpi-grid" id="kpiIndap"></div>
-    <p><strong>Interpretación del Pago Promedio y Límite Analítico:</strong> El pago promedio de INDAP refleja transferencias de fomento, créditos y convenios PRODESAL/PDTI. En regiones con alta densidad de Agricultura Familiar Campesina (como La Araucanía y Maule) el ticket por transacción es sustancialmente mayor que en zonas extremas. <em>Límite:</em> El área administrativa identifica la dirección regional pagadora, no el beneficiario final individual ni distingue entre gasto corriente y transferencia de capital.</p>
+    <p><strong>Interpretación y Límite:</strong> En regiones centro-sur con alta densidad de Agricultura Familiar Campesina (La Araucanía, Maule) el ticket por transacción supera los $11–14 millones por transferencias de capital y convenios PRODESAL/PDTI. <em>Límite:</em> El área indica la dirección regional pagadora, no el beneficiario final individual.</p>
+    <div class="toolbar">
       <label for="searchArea">Buscar área:</label>
+      <input type="text" id="searchArea" placeholder="Ej: Araucanía, Maule, Coquimbo...">
       <label for="sortArea">Ordenar:</label>
       <select id="sortArea">
         <option value="sum_desc">Pagos (Mayor a Menor)</option>
@@ -150,155 +214,156 @@
         <option value="count_desc">Transacciones (Mayor a Menor)</option>
         <option value="cod_asc">Código de Área</option>
       </select>
-      <button type="button" id="resetArea" class="secondary">Restablecer</button>
+      <button type="button" class="btn-sec" id="resetArea">Restablecer</button>
     </div>
-    <div class="chart-box">
-      <strong>Participación de Áreas en los Pagos de INDAP (%):</strong>
-      <div id="chartLevel2" style="margin-top:0.6rem;"></div>
-    </div>
+    <div id="chartLevel2" style="background:#f8fafc; padding:1rem; border-radius:12px; border:1px solid var(--border); margin:0.8rem 0;"></div>
     <div class="table-wrap">
       <table>
         <thead>
-          <tr>
-            <th>Cód.</th>
-            <th>Área de INDAP</th>
-            <th class="num">Transacciones</th>
-            <th class="num">Pagos ($)</th>
-            <th class="num">% en INDAP</th>
-            <th class="num">Pago Promedio ($)</th>
-          </tr>
+          <tr><th>Cód.</th><th>Área de INDAP</th><th class="num">Transacciones</th><th class="num">Pagos ($)</th><th class="num">% INDAP</th><th class="num">Pago Promedio ($)</th></tr>
         </thead>
         <tbody id="tbodyLevel2"></tbody>
       </table>
-      <div id="emptyLevel2" class="empty-msg" style="display:none;">Sin resultados para el filtro de áreas.</div>
+      <div id="emptyLevel2" style="display:none; padding:1rem; color:#9a3412; font-weight:700;">Sin resultados para el filtro de áreas.</div>
     </div>
   </section>
 
-  <section id="pagos-ley">
-    <h2>4. Comparación Legal: Pagos Efectivos vs. Ley N° 21.796</h2>
-    <p>Contraste entre pagos efectivos (pesos) y total de <strong>GASTOS</strong> iniciales aprobados en la Ley N° 21.796 (miles de pesos × 1.000, sumando todos los programas de cada capítulo). El <strong>75,00%</strong> es solo un referente metodológico del trabajo (3 trimestres al 30/09/2026), no una meta legal.</p>
+  <section class="slide" id="step-3">
+    <div class="slide-head">
+      <h2>04 · Comparación Legal: Pagos Efectivos vs. Ley N° 21.796</h2>
+      <span class="step-badge">Estación 4 de 8</span>
+    </div>
+    <p>Contraste entre pagos efectivos (pesos) y total de <strong>GASTOS</strong> iniciales aprobados en la Ley N° 21.796 (miles de pesos × 1.000, sumando todos los programas de cada capítulo). El umbral de <strong>75,00%</strong> es solo un referente metodológico del estudio (3 trimestres al 30/09/2026), no una meta legal.</p>
+    <div id="chartLegal" style="background:#f8fafc; padding:1rem; border-radius:12px; border:1px solid var(--border); margin:0.8rem 0;"></div>
+    <div class="table-wrap">
       <table>
         <thead>
-          <tr>
-            <th>Cód.</th>
-            <th>Capítulo</th>
-            <th>Páginas PDF Ley</th>
-            <th class="num">Ley (Miles de $)</th>
-            <th class="num">Ley en Pesos ($)</th>
-            <th class="num">Pagos CSV ($)</th>
-            <th class="num">Tasa Pagos (%)</th>
-            <th class="num">Dif. vs 75,00% (pp)</th>
-          </tr>
+          <tr><th>Cód.</th><th>Capítulo</th><th>Págs. Ley</th><th class="num">Ley (Miles $)</th><th class="num">Ley en Pesos ($)</th><th class="num">Pagos CSV ($)</th><th class="num">Tasa Pagos</th><th class="num">Dif. vs 75%</th></tr>
         </thead>
         <tbody id="tbodyLegal"></tbody>
       </table>
     </div>
-    <div class="warn-box">
-      <strong>Nota Metodológica:</strong> Los pagos del CSV corresponden a flujo de caja pagado al 30/09/2026 y <strong>no son gasto devengado</strong>. La ley refleja el <strong>presupuesto inicial</strong> (sin modificaciones posteriores). Una tasa alta o baja no prueba por sí sola eficiencia, atraso ni orientación cíclica.
+    <div class="callout warn">
+      <strong>Advertencia Metodológica:</strong> Los pagos del CSV son flujos de caja pagados al 30/09/2026 y <strong>no equivalen a gasto devengado</strong>. La ley refleja el <strong>presupuesto inicial</strong> (sin modificaciones posteriores). Una tasa superior o inferior al 75,00% no demuestra por sí sola eficiencia, atraso ni orientación cíclica.
     </div>
   </section>
 
-  <section id="macro">
-    <h2>5. Escenario Interactivo y Análisis Macroeconómico</h2>
-    <div class="card" style="background:#f0f7f1; border:2px solid #2e7d32;">
-      <h3 style="margin-top:0;">Simulador Interactivo de Meta Porcentual de Pagos</h3>
-      <p style="font-size:0.88rem; margin-bottom:0.5rem;">Elige un capítulo y ajusta la meta porcentual (inicia en <strong>75,00%</strong>) para recalcular el monto objetivo y la brecha frente a los pagos reales:</p>
+  <section class="slide" id="step-4">
+    <div class="slide-head">
+      <h2>05 · Simulador de Meta y Análisis de Demanda Agregada</h2>
+      <span class="step-badge">Estación 5 de 8</span>
+    </div>
+    <div class="info-card blue" style="background:#f8fafc;">
+      <h4 style="margin-top:0;">Simulador Interactivo de Ejecución Presupuestaria</h4>
+      <div class="toolbar" style="background:#fff;">
         <label for="simCap">Capítulo:</label>
+        <select id="simCap"></select>
         <label for="simPct">Meta (%):</label>
         <input type="number" id="simPct" value="75.00" min="0" max="150" step="0.5" style="width:90px;">
-        <input type="range" id="simRange" value="75" min="0" max="120" step="0.5" aria-label="Ajustar porcentaje meta">
-        <button type="button" id="resetSim" class="secondary">Restablecer 75,00%</button>
+        <input type="range" id="simRange" value="75" min="0" max="120" step="0.5">
+        <button type="button" class="btn-sec" id="resetSim">Meta 75,00%</button>
       </div>
       <div class="kpi-grid" id="simResults"></div>
     </div>
-
-    <div class="macro-grid">
-      <div class="card">
-        <h4>1. Demanda Agregada (Y = C + I + G + XN)</h4>
-        <p style="font-size:0.88rem;">En contabilidad nacional, el gasto directo estatal en remuneraciones, bienes/servicios e inversión pública directa integra <strong>G</strong> (ej. $3.080.937 miles en Iniciativas de Inversión de CNR, pág. PDF 688), mientras subsidios y préstamos operan vía ingreso disponible sobre <strong>C</strong> o <strong>I</strong>:</p>
-        <ul style="font-size:0.86rem; padding-left:1.1rem;">
-          <li><strong>Bonificaciones de Riego Ley 18.450 (CNR, Subt. 33, $108.688.140 miles, pág. PDF 688):</strong> <em>Transferencias de capital</em> al sector privado que cofinancian obras de riego, elevando la inversión privada (<strong>I</strong>) y las exportaciones agrícolas (<strong>XN</strong>).</li>
-          <li><strong>Préstamos de Fomento y PRODESAL/PDTI (INDAP, Subt. 32 por $135.544.523 miles y Subt. 24 por $94.387.695 miles, págs. PDF 663–664):</strong> Los préstamos son <em>operaciones financieras</em> (liquidez de capital de trabajo), mientras las transferencias corrientes aumentan el ingreso disponible rural, impulsando <strong>C</strong>.</li>
-          <li><strong>Manejo del Fuego y Control Fronterizo (CONAF Prog. 03 $129.610.649 miles, pág. PDF 681; SAG Subt. 21–22, págs. 668–678):</strong> <em>Compras gubernamentales</em> directas (<strong>G</strong>) que resguardan el patrimonio forestal y fitosanitario.</li>
+    <div class="cards-grid">
+      <div class="info-card">
+        <h4>Demanda Agregada: DA = C + I + G + XN</h4>
+        <p style="font-size:0.86rem;"><strong>Gasto directo (G):</strong> Remuneraciones, compra de bienes y control sanitario/incendios en SAG y CONAF (Subt. 21–22, págs. PDF 668–681) e inversión pública directa en CNR ($3.080.937 miles, pág. 688).<br><strong>Transferencias y Préstamos (C e I):</strong> Bonificaciones de riego Ley 18.450 (CNR Subt. 33, $108.688.140 miles) impulsan inversión privada (<strong>I</strong>) y agroexportación (<strong>XN</strong>). Transferencias corrientes y préstamos de INDAP (Subt. 24 y 32) elevan el ingreso disponible rural, dinamizando el consumo (<strong>C</strong>).</p>
+      </div>
+      <div class="info-card gold">
+        <h4>Multiplicador Keynesiano (Economía Abierta)</h4>
+        <p style="font-size:0.86rem; font-family:monospace; background:#f1f5f9; padding:0.45rem; border-radius:6px;">α_G = 1 / [1 - c(1 - t) + m] &nbsp;|&nbsp; α_TR = c / [1 - c(1 - t) + m]</p>
+        <p style="font-size:0.86rem;">Cerrar la brecha de pagos hacia el 75% genera un impulso potencial <strong>ΔY = α · ΔPagos</strong>. <em>Límite macroeconómico:</em> Predominan transferencias y préstamos (donde α_TR &lt; α_G), existen filtraciones hacia importaciones de maquinaria/fertilizantes (<em>m</em>) y posibles rezagos de caja o efectos desplazamiento (<em>crowding-out</em>).</p>
+      </div>
+    </div>
+  </section>
+<section class="slide" id="step-5">
+    <div class="slide-head">
+      <h2>06 · Financiamiento de la Partida 13 y Tesis del Grupo</h2>
+      <span class="step-badge">Estación 6 de 8</span>
+    </div>
+    <div class="cards-grid">
+      <div class="info-card blue">
+        <h4>Fuentes de Financiamiento (Ley, Pág. PDF 648)</h4>
+        <ul style="font-size:0.86rem; padding-left:1.15rem; margin:0;">
+          <li><strong>Aporte Fiscal Libre (Subt. 09):</strong> $805.940.039 miles (<strong>78,50%</strong>) — rentas generales de la Nación.</li>
+          <li><strong>Recuperación de Préstamos (Subt. 12):</strong> $116.390.928 miles (<strong>11,34%</strong>) — créditos INDAP (pág. 663).</li>
+          <li><strong>Ingresos de Operación (Subt. 07):</strong> $72.203.902 miles (<strong>7,03%</strong>) — aranceles SAG ($56.353M) y parques CONAF ($15.851M, pág. 651).</li>
+          <li><strong>Endeudamiento Externo (Subt. 14):</strong> $3.509.969 miles (<strong>0,34%</strong>) — préstamo BID Subsecretaría (pág. 659).</li>
         </ul>
+        <p style="font-size:0.84rem; margin-bottom:0;"><em>Distinción:</em> El cuadro legal es una estimación presupuestaria, no percepción de caja; ejecutar el 75% en CNR (99,94% Aporte Fiscal) requiere giros directos del Tesoro.</p>
       </div>
-      <div class="card">
-        <h4>2. Multiplicador y Escenario</h4>
-        <p style="font-size:0.88rem;">Al no existir parámetros empíricos en las fuentes oficiales, el mecanismo se modela simbólicamente en economía abierta:</p>
-        <p style="background:#edf2f7; padding:0.45rem; border-radius:5px; font-family:monospace; font-size:0.84rem;">k_G = 1 / [1 - c(1 - t) + m] &nbsp;|&nbsp; k_TR = c / [1 - c(1 - t) + m]</p>
-     <p style="font-size:0.86rem;">Donde <strong>c</strong> es la propensión marginal a consumir rural, <strong>t</strong> la tasa impositiva y <strong>m</strong> la propensión marginal a importar (fertilizantes, maquinaria). Si un capítulo cierra la brecha hacia la meta (<strong>ΔPagos</strong>), el impacto potencial es <strong>ΔY = k · ΔPagos</strong>. <em>Límite:</em> Una variación de pagos de caja no equivale automáticamente a un cambio de <strong>G</strong> o del PIB real porque predominan transferencias y préstamos (multiplicador menor que compras directas), existen filtraciones importadoras (<em>m</em>) y posibles efectos desplazamiento (<em>crowding-out</em>) vía tasa de interés.</p>
-      </div>
-      <div class="card">
-        <h4>3. Financiamiento (Cuadro de Ingresos, Pág. PDF 648)</h4>
-        <ul style="font-size:0.86rem; padding-left:1.1rem;">
-          <li><strong>Aporte Fiscal Libre (Subt. 09):</strong> $805.940.039 miles (<strong>78,50%</strong>), financiado con rentas generales de la Nación (impuestos).</li>
-          <li><strong>Recuperación de Préstamos (Subt. 12):</strong> $116.390.928 miles (<strong>11,34%</strong>), concentrado en INDAP ($116.390.828 miles, pág. PDF 663).</li>
-          <li><strong>Ingresos de Operación (Subt. 07):</strong> $72.203.902 miles (<strong>7,03%</strong>), recaudados por SAG ($56.353.009 miles en certificaciones) y CONAF ($15.850.893 miles en parques, pág. PDF 651).</li>
-          <li><strong>Endeudamiento Externo (Subt. 14):</strong> $3.509.969 miles (<strong>0,34%</strong>, préstamo BID en Subsecretaría, pág. PDF 659).</li>
-        </ul>
-        <p style="font-size:0.86rem;"><em>Vínculo con el escenario:</em> El cuadro legal es una estimación presupuestaria, no percepción efectiva de caja. Alcanzar el 75,00% en CNR (99,94% Aporte Fiscal) depende de giros del Tesoro Público, mientras en INDAP y SAG depende también de la recuperación crediticia y tarifas de exportación.</p>
-      </div>
-      <div class="card">
-        <h4>4. Tesis del Grupo</h4>
-        <p style="font-size:0.88rem;"><strong>Tesis:</strong> Al tercer trimestre de 2026, el Ministerio de Agricultura presenta una ejecución asimétrica: rápida en servicios operativos de bienes públicos (SAG y CONAF) y rezagada en instrumentos de inversión y fomento (INDAP y CNR), desplazando el impulso multiplicador sobre la inversión privada agrícola hacia el cierre del año.</p>
-        <p style="font-size:0.86rem;"><strong>Hechos, hipótesis y límites:</strong> <em>Hecho:</em> tasas de pago de 87,23% en SAG y 82,57% en CONAF frente a 48,35% en INDAP y 8,41% en CNR. <em>Hipótesis:</em> el rezago de CNR e INDAP obedece al ciclo de licitación y recepción de obras de riego (Subt. 33) antes del pago final. <em>Límites:</em> datos en base caja (no devengado) y ausencia de parámetros conductuales estimados en la ley.</p>
+      <div class="info-card">
+        <h4>Tesis Central del Grupo</h4>
+        <p style="font-size:0.88rem;"><strong>Tesis:</strong> Al tercer trimestre de 2026, la Partida 13 exhibe una ejecución dual: alta velocidad de caja en bienes públicos operativos (SAG: 87,23%; CONAF: 82,57%) frente a un marcado rezago en fomento productivo e inversión (INDAP: 48,35%; CNR: 8,41%), postergando el efecto multiplicador sobre la inversión privada agrícola hacia el cierre del año.</p>
+        <p style="font-size:0.84rem; margin-bottom:0;"><strong>Hechos vs. Hipótesis:</strong> Las tasas al 30/09/2026 son hechos verificados; su explicación por ciclos de licitación y recepción técnica de obras de riego (Glosa 07, pág. 689) constituye nuestra hipótesis, acotada al uso de datos base caja.</p>
       </div>
     </div>
   </section>
 
-  <section id="hallazgos">
-    <h2>6. Hallazgos Principales y Conclusiones</h2>
-    <div class="macro-grid">
-      <div class="card">
-        <h4>Hallazgo 1: Alta concentración en tres servicios (90,64%)</h4>
-        <p style="font-size:0.86rem;"><strong>Evidencia:</strong> INDAP (33,53%), CONAF (30,25%) y SAG (26,86%) reúnen $537.520.848.488 de los $593.049.315.574 pagados (Nivel 1).<br><strong>Interpretación y límite:</strong> Refleja el diseño legal del ministerio (juntos suman 79,01% de la Ley), pero alta participación presupuestaria no equivale a mayor eficiencia de gestión.</p>
+  <section class="slide" id="step-6">
+    <div class="slide-head">
+      <h2>07 · Tres Hallazgos Principales y Conclusiones</h2>
+      <span class="step-badge">Estación 7 de 8</span>
+    </div>
+    <div class="cards-grid">
+      <div class="info-card">
+        <h4>Hallazgo 1 · Concentración Institucional (90,64%)</h4>
+        <p style="font-size:0.86rem;"><strong>Evidencia:</strong> INDAP ($198.855M), CONAF ($179.369M) y SAG ($159.296M) suman $537.521M de los $593.049M pagados.<br><strong>Límite:</strong> Refleja la escala legal del presupuesto (79,01% de la Ley), no mayor eficiencia relativa.</p>
       </div>
-      <div class="card">
-        <h4>Hallazgo 2: Contraste entre gasto operativo y bonificaciones de riego</h4>
-        <p style="font-size:0.86rem;"><strong>Evidencia:</strong> SAG (+12,23 pp sobre 75%) y CONAF (+7,57 pp) superan el referente trimestral, mientras CNR está -66,59 pp bajo el 75% (Tabla Legal).<br><strong>Interpretación y límite:</strong> SAG y CONAF pagan sueldos y contratos continuos; CNR transfiere subsidios contra obra terminada. <em>Límite:</em> Los pagos de caja no capturan obras ya comprometidas o devengadas.</p>
+      <div class="info-card coral">
+        <h4>Hallazgo 2 · Brecha de Caja en Riego (CNR: 8,41%)</h4>
+        <p style="font-size:0.86rem;"><strong>Evidencia:</strong> CNR está -66,59 pp bajo el referente de 75%, mientras SAG (+12,23 pp) y CONAF (+7,57 pp) lo superan.<br><strong>Límite:</strong> El 86,26% de CNR son bonificaciones pagadas contra obra terminada; pagos de caja no reflejan gasto devengado.</p>
       </div>
-      <div class="card">
-        <h4>Hallazgo 3: Concentración territorial de INDAP en la zona centro-sur</h4>
-        <p style="font-size:0.86rem;"><strong>Evidencia:</strong> La Araucanía ($45.489M; 22,88%), Maule ($23.613M; 11,87%) y Los Lagos ($20.436M; 10,28%) concentran el 45,03% de INDAP (Nivel 2).<br><strong>Interpretación y límite:</strong> Responde a la concentración de pequeños productores y programas PRODESAL/PDTI. <em>Límite:</em> Nivel Central ($19.190M) ejecuta programas con alcance nacional.</p>
+      <div class="info-card gold">
+        <h4>Hallazgo 3 · Focalización Centro-Sur en INDAP</h4>
+        <p style="font-size:0.86rem;"><strong>Evidencia:</strong> La Araucanía (22,88%), Maule (11,87%) y Los Lagos (10,28%) concentran el 45,03% de INDAP, con ticket promedio de $14,20M en Araucanía.<br><strong>Límite:</strong> Nivel Central (9,65%) ejecuta transferencias de alcance nacional.</p>
       </div>
     </div>
   </section>
 
-  <section id="metodo">
-    <h2>7. Datos, Método, Validaciones e IA</h2>
+  <section class="slide" id="step-7">
+    <div class="slide-head">
+      <h2>08 · Datos, Validaciones (V1–V5) y Registro de IA</h2>
+      <span class="step-badge">Estación 8 de 8</span>
+    </div>
     <div class="toolbar">
-      <button type="button" id="downloadCsvBtn">Descargar CSV Final Limpio (agricultura_2026_limpio.csv)</button>
-      <span style="font-size:0.85rem;">Base idéntica a la incrustada en este HTML (106 filas, 8 columnas, UTF-8).</span>
+      <button type="button" class="btn-green" id="downloadCsvBtn">Descargar CSV Limpio (agricultura_2026_limpio.csv)</button>
+      <span style="font-size:0.84rem; color:var(--muted);">106 filas · 8 columnas · UTF-8 · Idéntico a la base incrustada.</span>
     </div>
-
     <details open>
-      <summary>7.1 Validaciones V1 a V5</summary>
-      <ul style="font-size:0.88rem; margin-top:0.5rem;">
-        <li><strong>V1 (Suma áreas vs. Institución A):</strong> Las 17 áreas de INDAP (Cap. 03) suman exactamente <strong>$198.855.241.997</strong> y <strong>27.431</strong> transacciones, igualando al Cap. 03 en Nivel 1 (diferencia = $0).</li>
-        <li><strong>V2 (Capítulos frente al original y limpieza):</strong> Filtrando <code>partida == "13"</code> resultan <strong>106 filas</strong> en <strong>6 capítulos</strong>. Se detectó que la fila <code>13,01,017</code> dice <code>SUBSECRETARIA DE AGRICULTURA</code> sin tilde; al agrupar por código <code>01</code> se consolidan sus 17 áreas sin alterar las 8 columnas originales.</li>
-        <li><strong>V3 (Duplicados y vacíos):</strong> 0 claves <code>partida-capitulo-area</code> duplicadas y 0 celdas vacías o nulas en las 106 filas.</li>
-        <li><strong>V4 (Unidades):</strong> CSV en pesos ($) y Ley N° 21.796 en miles de pesos (Miles de $), multiplicados exactamente por 1.000.</li>
-        <li><strong>V5 (Participaciones y redondeo):</strong> Suma exacta = 100,00000% (al redondear a 2 decimales suma 100,01% por redondeo estándar).</li>
+      <summary>Validaciones de Integridad (V1 a V5)</summary>
+      <ul style="font-size:0.86rem; margin-top:0.5rem;">
+        <li><strong>V1:</strong> Las 17 áreas de INDAP suman $198.855.241.997 y 27.431 transacciones (diferencia = $0 frente al Nivel 1).</li>
+        <li><strong>V2:</strong> Filtrar <code>partida == "13"</code> entrega 106 filas en 6 capítulos. Se detectó <code>SUBSECRETARIA DE AGRICULTURA</code> sin tilde en fila <code>13,01,017</code>; agrupar por código <code>01</code> consolida las 17 áreas sin alterar las 8 columnas.</li>
+        <li><strong>V3:</strong> 0 claves duplicadas y 0 valores nulos en las 106 filas.</li>
+        <li><strong>V4:</strong> CSV en pesos ($) y Ley N° 21.796 en miles de pesos, multiplicados por 1.000.</li>
+        <li><strong>V5:</strong> Suma exacta de participaciones = 100,00000% (100,01% visual por redondeo a 2 decimales).</li>
       </ul>
     </details>
-
     <details>
-      <summary>7.2 Registro de Uso de IA y Tres Comprobaciones Verificadas</summary>
-      <p style="font-size:0.88rem;"><strong>Encargos y Decisiones:</strong> (1) Filtrado y verificación UTF-8 del CSV nacional de Presupuesto Abierto (corte 30/09/2026), decidiendo agrupar por código numérico para evitar duplicar el Cap. 01 por falta de tilde en Ñuble. (2) Extracción de gastos e ingresos de la Partida 13 desde la Ley N° 21.796 (págs. PDF 647–689), verificando la suma de todos los programas de cada capítulo. (3) Programación de este archivo <code>index.html</code> autocontenido para uso offline y GitHub Pages.</p>
-      <p style="font-size:0.86rem;"><strong>Tres comprobaciones:</strong> (1) Suma Cap. 05 CONAF (53 áreas) = $179.369.140.709 (30,25%, coincide con el gráfico web de Presupuesto Abierto). (2) Conversión Ley Cap. 06 CNR = $125.997.568 miles × 1.000 = $125.997.568.000 (verificado en págs. PDF 651 y 688). (3) Tasa de pagos Cap. 03 INDAP = $198.855.241.997 / $411.316.153.000 = 48,35% (-26,65 pp vs 75%, verificado en págs. PDF 651 y 663).</p>
-      <p style="font-size:0.86rem;"><strong>Contraste adicional:</strong> Se corrigieron sumas preliminares de Cap. 01 y Cap. 04 ejecutando el cálculo directo sobre las 106 filas del CSV y se contrastó la baja tasa de CNR (8,41%) con la Glosa 07 (pág. PDF 689) sobre bonificaciones de riego Ley 18.450.</p>
+      <summary>Registro de Uso de IA y Tres Comprobaciones Independientes</summary>
+      <p style="font-size:0.86rem;"><strong>Decisiones adoptadas:</strong> Agrupación por códigos numéricos de capítulo para evitar duplicación por tildes; verificación de todos los programas por capítulo en la Ley N° 21.796 (págs. PDF 647–689); desarrollo autocontenido sin dependencias externas.</p>
+      <ul style="font-size:0.86rem;">
+        <li><strong>Comprobación 1 (Suma):</strong> Cap. 05 CONAF (53 áreas) = $179.369.140.709 (30,25%), coincide exactamente con el gráfico web de Presupuesto Abierto.</li>
+        <li><strong>Comprobación 2 (Conversión):</strong> Cap. 06 CNR = $125.997.568 miles × 1.000 = $125.997.568.000 (págs. PDF 651 y 688).</li>
+        <li><strong>Comprobación 3 (Tasa):</strong> Cap. 03 INDAP = $198.855.241.997 / $411.316.153.000 = 48,35% (-26,65 pp vs. 75%, págs. PDF 651 y 663).</li>
+      </ul>
     </details>
-
     <details>
-      <summary>7.3 Ver Base CSV Incorporada (106 filas)</summary>
+      <summary>Vista previa del CSV incorporado (106 filas)</summary>
       <pre id="csvPreview"></pre>
     </details>
   </section>
 </main>
 
-<footer>
-  Macroeconomía I (2026) · Partida 13: Ministerio de Agricultura · Grupo: Nadia Sepúlveda, Amaro Cruz, Danae Díaz, Karina Silva.
-</footer>
+<div class="deck-footer" id="deckFooter">
+  <div class="deck-controls">
+    <button type="button" class="btn-sec" id="prevBtn">‹ Anterior</button>
+    <span id="stepIndicator" style="font-size:0.85rem; font-weight:700; color:var(--ucn-blue);">Estación 1 de 8 · Usa ← → o los botones</span>
+    <button type="button" class="btn" id="nextBtn">Siguiente ›</button>
+  </div>
+</div>
 <script>
 const CAPS_META = {
   "01": "SUBSECRETARÍA DE AGRICULTURA",
@@ -335,7 +400,7 @@ const COMPACT_ROWS = [
   ["03","005","INDAP VALPARAÍSO",2402,9829661179],
   ["03","006","INDAP DE O´HIGGINS",1721,14117398682],
   ["03","007","INDAP DEL MAULE",2079,23613484433],
- ["03","008","INDAP DEL BÍO BÍO",2357,14179765328],
+  ["03","008","INDAP DEL BÍO BÍO",2357,14179765328],
   ["03","009","INDAP DE LA ARAUCANÍA",3203,45489298171],
   ["03","010","INDAP DE LOS LAGOS",2854,20435735216],
   ["03","011","INDAP DE AYSÉN",1296,3707263893],
@@ -426,15 +491,17 @@ const LAW_DATA = {
   "06": { name: "Comisión Nacional de Riego (CNR)", miles: 125997568, pages: "651, 688–689" }
 };
 
+const PALETTE = ["#003366", "#16a34a", "#c59b27", "#0284c7", "#ea580c", "#64748b"];
+
 const rows = COMPACT_ROWS.map(r => ({
   partida: "13",
-  capitulo: r[0],
-  area: r[1],
+  capitulo: r.at(0),
+  area: r.at(1),
   nombre_partida: "MINISTERIO DE AGRICULTURA",
-  nombre_capitulo: r[5] || CAPS_META[r[0]],
-  nombre_area: r[2],
-  count: r[3],
-  sum: r[4]
+  nombre_capitulo: r.at(5) || CAPS_META[r.at(0)],
+  nombre_area: r.at(2),
+  count: r.at(3),
+  sum: r.at(4)
 }));
 
 const FULL_CSV = "partida,capitulo,area,nombre_partida,nombre_capitulo,nombre_area,count,sum\n" +
@@ -456,23 +523,33 @@ rows.forEach(r => {
   capMap[r.capitulo].count += r.count;
   capMap[r.capitulo].sum += r.sum;
 });
-const chapters = Object.values(capMap).map(c => ({ ...c, share: (c.sum / totalPagos) * 100 }));
+const chapters = Object.values(capMap).map((c, idx) => ({ ...c, color: PALETTE[idx % PALETTE.length], share: (c.sum / totalPagos) * 100 }));
 const indapAreas = rows.filter(r => r.capitulo === "03").map(r => ({
   cod: r.area, name: r.nombre_area, count: r.count, sum: r.sum,
   share: (r.sum / capMap["03"].sum) * 100, avg: r.sum / r.count
 }));
 
+let currentStep = 0;
 let selectedCap = null;
 let selectedArea = null;
 
+function goStep(idx) {
+  currentStep = Math.max(0, Math.min(7, idx));
+  document.querySelectorAll(".slide").forEach((s, i) => s.classList.toggle("active", i === currentStep));
+  document.querySelectorAll(".pill").forEach((p, i) => p.classList.toggle("active", i === currentStep));
+  document.getElementById("progBar").style.width = ((currentStep + 1) / 8 * 100) + "%";
+  document.getElementById("stepIndicator").textContent = `Estación ${currentStep + 1} de 8 · Usa ← → o los botones`;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
 function initInicio() {
   document.getElementById("kpiInicio").innerHTML = `
-    <div class="kpi"><div class="label">Pagos Efectivos (CSV)</div><div class="val">${fmtCLP(totalPagos)}</div><div class="sub">Corte al 30/09/2026 (9 meses)</div></div>
-    <div class="kpi"><div class="label">Transacciones (count)</div><div class="val">${fmtInt(totalTx)}</div><div class="sub">En 6 capítulos y ${rows.length} áreas</div></div>
-    <div class="kpi"><div class="label">Institución A (Nivel 2)</div><div class="val">INDAP (Cap. 03)</div><div class="sub">${fmtCLP(capMap["03"].sum)} (${fmtPct(chapters.find(c=>c.cod==="03").share)})</div></div>
-    <div class="kpi"><div class="label">Presupuesto Ley 2026</div><div class="val">${fmtCLP(totalLeyPesos)}</div><div class="sub">Tasa global de pagos: ${fmtPct((totalPagos/totalLeyPesos)*100)}</div></div>
+    <div class="kpi"><div class="lbl">Pagos Efectivos (CSV)</div><div class="val">${fmtCLP(totalPagos)}</div><div class="sub">Corte al 30/09/2026 (9 meses)</div></div>
+    <div class="kpi blue"><div class="lbl">Transacciones (count)</div><div class="val">${fmtInt(totalTx)}</div><div class="sub">En 6 capítulos y ${rows.length} áreas</div></div>
+    <div class="kpi gold"><div class="lbl">Institución A (Nivel 2)</div><div class="val">INDAP (Cap. 03)</div><div class="sub">${fmtCLP(capMap["03"].sum)} (${fmtPct(chapters.find(c=>c.cod==="03").share)})</div></div>
+    <div class="kpi coral"><div class="lbl">Presupuesto Ley 2026</div><div class="val">${fmtCLP(totalLeyPesos)}</div><div class="sub">Tasa global: ${fmtPct((totalPagos/totalLeyPesos)*100)}</div></div>
   `;
-  document.getElementById("conclusionInicio").innerHTML = `<strong>Conclusión Principal:</strong> Al 30/09/2026, <strong>INDAP (33,53%), CONAF (30,25%) y SAG (26,86%)</strong> concentran el <strong>90,64%</strong> de los pagos efectivos del Ministerio. Frente al referente de 75,00%, los servicios operativos superan el umbral (SAG: 87,23%; CONAF: 82,57%), mientras los de fomento e inversión presentan rezago de caja (INDAP: 48,35%; CNR: 8,41%).`;
+  document.getElementById("concBox").innerHTML = `<strong>Conclusión Principal:</strong> Al 30/09/2026, <strong>INDAP (33,53%), CONAF (30,25%) y SAG (26,86%)</strong> concentran el <strong>90,64%</strong> de los pagos efectivos del Ministerio. Frente al referente de 75,00%, los servicios operativos superan el umbral (SAG: 87,23%; CONAF: 82,57%), mientras los de fomento e inversión presentan rezago de caja (INDAP: 48,35%; CNR: 8,41%).`;
   document.getElementById("denomN1").textContent = `${fmtCLP(totalPagos)} y ${fmtInt(totalTx)} transacciones`;
   document.getElementById("denomN2").textContent = `${fmtCLP(capMap["03"].sum)} y ${fmtInt(capMap["03"].count)} transacciones`;
 
@@ -481,6 +558,26 @@ function initInicio() {
   sorted.forEach((c, i) => { cum += c.share; if (min80 === 0 && cum >= 80) min80 = i + 1; });
   document.getElementById("paretoInfo").innerHTML = `<strong>Regla del 80,00% (Top 5 y Pareto):</strong> Los cinco capítulos principales reúnen el <strong>${fmtPct(sorted.slice(0,5).reduce((a,b)=>a+b.share,0))}</strong> del total. Se necesita un mínimo de <strong>${min80} capítulos</strong> (INDAP + CONAF + SAG = <strong>${fmtPct(sorted.slice(0,3).reduce((a,b)=>a+b.share,0))}</strong>) para superar el 80,00%.`;
 }
+function renderDonut(list) {
+  const r = 70, cx = 100, cy = 100, circ = 2 * Math.PI * r;
+  let offset = 0;
+  const circles = list.map(c => {
+    const dash = (c.share / 100) * circ;
+    const strokeW = selectedCap === c.cod ? 32 : 26;
+    const el = `<circle r="${r}" cx="${cx}" cy="${cy}" fill="transparent" stroke="${c.color}" stroke-width="${strokeW}" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" style="transition:all 0.3s;"></circle>`;
+    offset += dash;
+    return el;
+  }).join("");
+  document.getElementById("donutBox").innerHTML = `
+    <svg width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="Gráfico circular de participación por capítulo">
+      <g transform="rotate(-90 100 100)">${circles}</g>
+      <text x="100" y="96" text-anchor="middle" font-size="13" font-weight="800" fill="#003366">3 Capítulos</text>
+      <text x="100" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#16a34a">= 90,64%</text>
+    </svg>
+    <div style="font-size:0.78rem; color:#475569; font-weight:600;">Distribución de pagos por capítulo</div>
+  `;
+}
+
 function renderLevel1() {
   const q = document.getElementById("searchCap").value.trim().toLowerCase();
   const sort = document.getElementById("sortCap").value;
@@ -495,25 +592,27 @@ function renderLevel1() {
   const tbody = document.getElementById("tbodyLevel1");
   const chart = document.getElementById("chartLevel1");
   const empty = document.getElementById("emptyLevel1");
-  if (!list.length) { tbody.innerHTML = ""; chart.innerHTML = ""; empty.style.display = "block"; return; }
+  if (!list.length) { tbody.innerHTML = ""; chart.innerHTML = ""; document.getElementById("donutBox").innerHTML = ""; empty.style.display = "block"; return; }
   empty.style.display = "none";
 
+  renderDonut(list);
   let cum = 0;
   tbody.innerHTML = list.map(c => {
     cum += c.share;
-    const sel = selectedCap === c.cod ? "selected-row" : "";
+    const sel = selectedCap === c.cod ? "sel-row" : "";
     return `<tr class="${sel}" data-cod="${c.cod}" style="cursor:pointer;">
-      <td>${c.cod}</td><td>${c.name}</td><td class="num">${c.areas}</td>
+      <td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${c.color};margin-right:5px;"></span>${c.cod}</td>
+      <td>${c.name}</td><td class="num">${c.areas}</td>
       <td class="num">${fmtInt(c.count)}</td><td class="num">${fmtCLP(c.sum)}</td>
       <td class="num">${fmtPct(c.share)}</td><td class="num">${fmtPct(cum)}</td>
     </tr>`;
   }).join("");
 
   chart.innerHTML = list.map(c => {
-    const cls = selectedCap === c.cod ? "highlight" : (["03","05","04"].includes(c.cod) ? "pareto" : "");
+    const bg = selectedCap === c.cod ? "#ea580c" : c.color;
     return `<div class="bar-row">
-      <div><strong>${c.cod}</strong> ${c.name.split("(").trim()}</div>
-      <div class="bar-track"><div class="bar-fill ${cls}" style="width:${Math.min(c.share * 2.5, 100)}%"></div></div>
+      <div><strong>${c.cod}</strong> ${c.name.split("(").at(0).trim()}</div>
+      <div class="track"><div class="fill" style="width:${Math.min(c.share * 2.6, 100)}%; background:${bg};"></div></div>
       <div style="text-align:right; font-variant-numeric:tabular-nums;"><strong>${fmtPct(c.share)}</strong></div>
     </div>`;
   }).join("");
@@ -526,12 +625,13 @@ function renderLevel1() {
 
 function renderLevel2() {
   const sortedAll = [...indapAreas].sort((a,b) => b.sum - a.sum);
-  const top1 = sortedAll, top2 = sortedAll;
+  const top1 = sortedAll.at(0);
+  const top2 = sortedAll.at(1);
   const avgIndap = capMap["03"].sum / capMap["03"].count;
   document.getElementById("kpiIndap").innerHTML = `
-    <div class="kpi"><div class="label">Área Dominante</div><div class="val">${top1.name}</div><div class="sub">${fmtCLP(top1.sum)} (${fmtPct(top1.share)})</div></div>
-    <div class="kpi"><div class="label">Segunda Área</div><div class="val">${top2.name}</div><div class="sub">${fmtCLP(top2.sum)} (${fmtPct(top2.share)})</div></div>
-    <div class="kpi"><div class="label">Pago Promedio INDAP</div><div class="val">${fmtCLP(avgIndap)}</div><div class="sub">Total INDAP / ${fmtInt(capMap["03"].count)} tx</div></div>
+    <div class="kpi"><div class="lbl">Área Dominante</div><div class="val">${top1.name}</div><div class="sub">${fmtCLP(top1.sum)} (${fmtPct(top1.share)})</div></div>
+    <div class="kpi blue"><div class="lbl">Segunda Área</div><div class="val">${top2.name}</div><div class="sub">${fmtCLP(top2.sum)} (${fmtPct(top2.share)})</div></div>
+    <div class="kpi gold"><div class="lbl">Pago Promedio INDAP</div><div class="val">${fmtCLP(avgIndap)}</div><div class="sub">Total INDAP / ${fmtInt(capMap["03"].count)} tx</div></div>
   `;
 
   const q = document.getElementById("searchArea").value.trim().toLowerCase();
@@ -552,7 +652,7 @@ function renderLevel2() {
   empty.style.display = "none";
 
   tbody.innerHTML = list.map(a => {
-    const sel = selectedArea === a.cod ? "selected-row" : "";
+    const sel = selectedArea === a.cod ? "sel-row" : "";
     return `<tr class="${sel}" data-cod="${a.cod}" style="cursor:pointer;">
       <td>${a.cod}</td><td>${a.name}</td><td class="num">${fmtInt(a.count)}</td>
       <td class="num">${fmtCLP(a.sum)}</td><td class="num">${fmtPct(a.share)}</td><td class="num">${fmtCLP(a.avg)}</td>
@@ -560,11 +660,11 @@ function renderLevel2() {
   }).join("");
 
   chart.innerHTML = list.map(a => {
-    const cls = selectedArea === a.cod ? "highlight" : "";
+    const bg = selectedArea === a.cod ? "#ea580c" : "#16a34a";
     return `<div class="bar-row">
       <div><strong>${a.cod}</strong> ${a.name.replace("INDAP ","")}</div>
-      <div class="bar-track"><div class="bar-fill ${cls}" style="width:${Math.min(a.share * 3.8, 100)}%"></div></div>
-      <div style="text-align:right; font-variant-numeric:tabular-nums;">${fmtPct(a.share)} (${fmtCLP(a.avg)})</div>
+      <div class="track"><div class="fill" style="width:${Math.min(a.share * 3.8, 100)}%; background:${bg};"></div></div>
+      <div style="text-align:right; font-variant-numeric:tabular-nums;">${fmtPct(a.share)} · ${fmtCLP(a.avg)}</div>
     </div>`;
   }).join("");
 
@@ -573,11 +673,23 @@ function renderLevel2() {
     renderLevel2();
   }));
 }
-
 function renderLegal() {
   const tbody = document.getElementById("tbodyLegal");
+  const chart = document.getElementById("chartLegal");
   const ordered = ["01","02","03","04","05","06"];
   let sumMiles = 0;
+
+  chart.innerHTML = `<div style="font-size:0.84rem; font-weight:700; color:#003366; margin-bottom:0.6rem;">Tasa de Pagos Efectivos vs. Presupuesto Ley 2026 (Referente: 75,00%)</div>` + ordered.map(cod => {
+    const law = LAW_DATA[cod];
+    const tasa = (capMap[cod].sum / (law.miles * 1000)) * 100;
+    const bg = tasa >= 75 ? "#16a34a" : "#ea580c";
+    return `<div class="bar-row">
+      <div><strong>${cod}</strong> ${law.name.split("(").at(0).trim()}</div>
+      <div class="track"><div class="fill" style="width:${Math.min(tasa, 100)}%; background:${bg};"></div></div>
+      <div style="text-align:right; font-variant-numeric:tabular-nums;"><strong>${fmtPct(tasa)}</strong></div>
+    </div>`;
+  }).join("");
+
   const rowsHtml = ordered.map(cod => {
     const law = LAW_DATA[cod];
     const pagos = capMap[cod].sum;
@@ -585,7 +697,7 @@ function renderLegal() {
     sumMiles += law.miles;
     const tasa = (pagos / leyPesos) * 100;
     const diff = tasa - 75.00;
-    const badge = diff >= 0 ? `<span class="badge badge-pos">${fmtPP(diff)}</span>` : `<span class="badge badge-neg">${fmtPP(diff)}</span>`;
+    const badge = diff >= 0 ? `<span class="badge b-pos">${fmtPP(diff)}</span>` : `<span class="badge b-neg">${fmtPP(diff)}</span>`;
     return `<tr>
       <td>${cod}</td><td>${law.name}</td><td>Págs. ${law.pages}</td>
       <td class="num">${fmtInt(law.miles)}</td><td class="num">${fmtCLP(leyPesos)}</td>
@@ -595,7 +707,7 @@ function renderLegal() {
 
   const tasaTot = (totalPagos / totalLeyPesos) * 100;
   const diffTot = tasaTot - 75.00;
-  tbody.innerHTML = rowsHtml + `<tr style="background:#edf2f7; font-weight:700;">
+  tbody.innerHTML = rowsHtml + `<tr style="background:#f1f5f9; font-weight:800;">
     <td colspan="2">TOTAL PARTIDA 13 (BRUTO)</td><td>Págs. 648, 651</td>
     <td class="num">${fmtInt(sumMiles)}</td><td class="num">${fmtCLP(totalLeyPesos)}</td>
     <td class="num">${fmtCLP(totalPagos)}</td><td class="num">${fmtPct(tasaTot)}</td><td class="num">${fmtPP(diffTot)}</td>
@@ -619,12 +731,46 @@ function updateSim() {
   const brecha = objetivo - pagos;
 
   document.getElementById("simResults").innerHTML = `
-    <div class="kpi"><div class="label">Presupuesto Ley (${cod})</div><div class="val">${fmtCLP(leyPesos)}</div><div class="sub">Pág. PDF ${LAW_DATA[cod].pages}</div></div>
-    <div class="kpi"><div class="label">Monto Objetivo (${fmtPct(pct)})</div><div class="val">${fmtCLP(objetivo)}</div><div class="sub">Meta simulada seleccionada</div></div>
-    <div class="kpi"><div class="label">Pagos Efectivos CSV</div><div class="val">${fmtCLP(pagos)}</div><div class="sub">Tasa actual: ${fmtPct(tasaActual)}</div></div>
-    <div class="kpi" style="border-left-color:${brecha > 0 ? '#c53030' : '#2e7d32'};"><div class="label">Diferencia (Objetivo − Pagos)</div><div class="val">${brecha >= 0 ? "+" : ""}${fmtCLP(brecha)}</div><div class="sub">${brecha > 0 ? "Monto pendiente para alcanzar meta" : "Superávit sobre meta simulada"}</div></div>
+    <div class="kpi blue"><div class="lbl">Presupuesto Ley (${cod})</div><div class="val">${fmtCLP(leyPesos)}</div><div class="sub">Pág. PDF ${LAW_DATA[cod].pages}</div></div>
+    <div class="kpi gold"><div class="lbl">Monto Objetivo (${fmtPct(pct)})</div><div class="val">${fmtCLP(objetivo)}</div><div class="sub">Meta simulada seleccionada</div></div>
+    <div class="kpi"><div class="lbl">Pagos Efectivos CSV</div><div class="val">${fmtCLP(pagos)}</div><div class="sub">Tasa actual: ${fmtPct(tasaActual)}</div></div>
+    <div class="kpi ${brecha > 0 ? 'coral' : ''}"><div class="lbl">Diferencia (Objetivo − Pagos)</div><div class="val">${brecha >= 0 ? "+" : ""}${fmtCLP(brecha)}</div><div class="sub">${brecha > 0 ? "Monto pendiente para alcanzar meta" : "Superávit sobre meta simulada"}</div></div>
   `;
 }
+
+document.querySelectorAll(".pill").forEach(btn => btn.addEventListener("click", () => {
+  document.body.classList.remove("continuous");
+  document.getElementById("toggleModeBtn").textContent = "Ver Todo Continuo";
+  document.getElementById("deckFooter").style.display = "block";
+  goStep(Number(btn.dataset.step));
+}));
+
+document.getElementById("prevBtn").addEventListener("click", () => goStep(currentStep - 1));
+document.getElementById("nextBtn").addEventListener("click", () => goStep(currentStep + 1));
+
+document.addEventListener("keydown", e => {
+  if (["INPUT", "SELECT"].includes(document.activeElement.tagName)) return;
+  if (e.key === "ArrowRight") {
+    if (currentStep === 0 && document.getElementById("concBox").style.display === "none") {
+      document.getElementById("concBox").style.display = "block";
+    } else {
+      goStep(currentStep + 1);
+    }
+  } else if (e.key === "ArrowLeft") {
+    goStep(currentStep - 1);
+  }
+});
+
+document.getElementById("toggleModeBtn").addEventListener("click", () => {
+  const cont = document.body.classList.toggle("continuous");
+  document.getElementById("toggleModeBtn").textContent = cont ? "Modo Diapositivas" : "Ver Todo Continuo";
+  document.getElementById("deckFooter").style.display = cont ? "none" : "block";
+});
+
+document.getElementById("revealConcBtn").addEventListener("click", () => {
+  const box = document.getElementById("concBox");
+  box.style.display = box.style.display === "none" ? "block" : "none";
+});
 
 document.getElementById("searchCap").addEventListener("input", renderLevel1);
 document.getElementById("sortCap").addEventListener("change", renderLevel1);
