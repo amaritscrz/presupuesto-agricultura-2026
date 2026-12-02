@@ -1060,6 +1060,51 @@ function initGovMap() {
   showGovDetail(10); // Selecciona Agricultura por defecto al abrir
 }
 initGovMap();
+/* === PIE DE PÁGINA INSTITUCIONAL (GOBIERNO DE CHILE + UCN) === */
+(function agregarPieInstitucional() {
+  const mainEl = document.querySelector("main.container");
+  if (!mainEl) return;
+
+  const footerDiv = document.createElement("div");
+  footerDiv.innerHTML = `
+    <div style="max-width:1160px;margin:28px auto 76px;background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(15,23,42,0.05);">
+      <div style="padding:22px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;">
+        
+        <!-- Izquierda: Logo Gobierno de Chile + Texto -->
+        <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+          <div style="display:flex;flex-direction:column;width:115px;border-radius:4px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,0.12);">
+            <div style="display:flex;height:44px;">
+              <div style="width:45%;background:#0f69b4;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;">★</div>
+              <div style="width:55%;background:#eb3c46;"></div>
+            </div>
+            <div style="background:#0f69b4;color:#fff;padding:5px 8px;font-size:0.68rem;font-weight:700;line-height:1.15;letter-spacing:0.02em;">
+              Gobierno<br>de Chile
+            </div>
+          </div>
+
+          <div style="font-size:0.86rem;color:#334155;line-height:1.5;">
+            <strong style="color:#0f172a;display:block;font-size:0.92rem;">Recurso de Estudiantes de Ingeniería Comercial | Universidad Católica del Norte, 2026.</strong>
+            <span>Región de Coquimbo, Chile.</span>
+            <span style="display:block;font-size:0.76rem;color:#64748b;margin-top:2px;">Datos fiscales obtenidos de Presupuesto Abierto (DIPRES) · Ley de Presupuestos N° 21.796.</span>
+          </div>
+        </div>
+
+        <!-- Derecha: Logo UCN -->
+        <div style="width:210px;height:64px;overflow:hidden;display:flex;align-items:center;justify-content:flex-end;">
+          <img src="logo.png" alt="Logo UCN Ciencias Empresariales" style="width:100% !important;height:auto !important;">
+        </div>
+
+      </div>
+
+      <!-- Franja bicolor inferior estilo Gob.cl -->
+      <div style="display:flex;height:10px;width:180px;margin-left:28px;">
+        <div style="width:45%;background:#0f69b4;"></div>
+        <div style="width:55%;background:#eb3c46;"></div>
+      </div>
+    </div>
+  `;
+  mainEl.insertAdjacentElement("afterend", footerDiv);
+})();
 
 </script>
 </body>
