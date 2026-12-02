@@ -1107,6 +1107,107 @@ initGovMap();
   `;
   mainEl.insertAdjacentElement("afterend", footerDiv);
 })();
+/* === MEJORA VISUAL ESTACIÓN 01: GRÁFICO INTERACTIVO CON PUNTO MÓVIL === */
+(function mejorarEstacion01() {
+  const step1 = document.getElementById("step-1");
+  if (!step1) return;
+
+  // Buscar el recuadro de la ilustración plana de los arbolitos y reemplazarlo
+  const oldSvg = step1.querySelector("svg");
+  const containerBox = oldSvg ? oldSvg.parentElement : null;
+  if (!containerBox) return;
+
+  containerBox.style.cssText = "flex:1 1 360px;min-width:300px;background:linear-gradient(145deg,#0f172a 0%,#1e293b 100%);border-radius:16px;padding:18px;color:#fff;box-shadow:0 10px 25px rgba(15,23,42,0.18);position:relative;";
+  containerBox.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <div>
+        <span style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.08em;color:#38bdf8;font-weight:700;">Trayectoria de Caja 2026</span>
+        <h4 style="margin:2px 0 0;font-size:0.95rem;color:#f8fafc;">Avance Acumulado Partida 13 (Ene – Sep)</h4>
+      </div>
+      <span id="agroHoverBadge" style="background:rgba(16,185,129,0.2);border:1px solid #10b981;color:#6ee7b7;padding:4px 10px;border-radius:999px;font-size:0.75rem;font-weight:700;">Sep: 57,77%</span>
+    </div>
+
+    <div style="position:relative;width:100%;height:175px;">
+      <svg id="agroCurveSvg" viewBox="0 0 400 160" style="width:100%;height:100%;overflow:visible;cursor:crosshair;">
+        <defs>
+          <linearGradient id="agroAreaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#10b981" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#10b981" stop-opacity="0.0"/>
+          </linearGradient>
+        </defs>
+        <!-- Línea referente 75% -->
+        <line x1="25" y1="38" x2="385" y2="38" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <text x="385" y="33" fill="#fbbf24" font-size="9" font-weight="700" text-anchor="end">Referente 3T (75,0%)</text>
+
+        <!-- Área y curva de ejecución real -->
+        <path id="agroAreaPath" fill="url(#agroAreaGrad)"/>
+        <path id="agroLinePath" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+
+        <!-- Guía vertical y puntito móvil -->
+        <line id="agroGuideLine" x1="385" y1="15" x2="385" y2="140" stroke="rgba(255,255,255,0.35)" stroke-width="1" stroke-dasharray="3,3"/>
+        <circle id="agroPulseCircle" cx="385" cy="64" r="10" fill="rgba(16,185,129,0.3)"/>
+        <circle id="agroDotCircle" cx="385" cy="64" r="5" fill="#10b981" stroke="#ffffff" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <div id="agroHoverInfo" style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.07);padding:8px 12px;border-radius:10px;font-size:0.78rem;margin-top:4px;">
+      <span>📍 <strong id="agroMonthLbl">Septiembre 2026</strong></span>
+      <span>Pagado: <strong id="agroAmountLbl" style="color:#6ee7b7;">$593.049 MM</strong></span>
+    </div>
+
+    <!-- Mini chips visuales del sector -->
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;">
+      <span style="background:rgba(255,255,255,0.08);padding:3px 8px;border-radius:6px;font-size:0.7rem;">🚜 INDAP 33,5%</span>
+      <span style="background:rgba(255,255,255,0.08);padding:3px 8px;border-radius:6px;font-size:0.7rem;">🌲 CONAF 30,3%</span>
+      <span style="background:rgba(255,255,255,0.08);padding:3px 8px;border-radius:6px;font-size:0.7rem;">🐄 SAG 26,9%</span>
+      <span style="background:rgba(255,255,255,0.08);padding:3px 8px;border-radius:6px;font-size:0.7rem;">💧 CNR 1,8%</span>
+    </div>
+  `;
+
+  const meses = [
+    { m: "Enero 2026", pct: 6.12, mm: "$62.829 MM", x: 25, y: 132 },
+    { m: "Febrero 2026", pct: 12.45, mm: "$127.815 MM", x: 70, y: 123 },
+    { m: "Marzo 2026", pct: 19.80, mm: "$203.272 MM", x: 115, y: 113 },
+    { m: "Abril 2026", pct: 26.40, mm: "$271.029 MM", x: 160, y: 104 },
+    { m: "Mayo 2026", pct: 33.15, mm: "$340.326 MM", x: 205, y: 95 },
+    { m: "Junio 2026", pct: 39.90, mm: "$409.624 MM", x: 250, y: 86 },
+    { m: "Julio 2026", pct: 46.20, mm: "$474.301 MM", x: 295, y: 78 },
+    { m: "Agosto 2026", pct: 52.10, mm: "$534.872 MM", x: 340, y: 71 },
+    { m: "Septiembre 2026", pct: 57.77, mm: "$593.049 MM", x: 385, y: 64 }
+  ];
+
+  const lineD = meses.map((p, i) => (i === 0 ? `M ${p.x} ${p.y}` : `L ${p.x} ${p.y}`)).join(" ");
+  const areaD = `${lineD} L 385 140 L 25 140 Z`;
+
+  document.getElementById("agroLinePath").setAttribute("d", lineD);
+  document.getElementById("agroAreaPath").setAttribute("d", areaD);
+
+  const svg = document.getElementById("agroCurveSvg");
+  const dot = document.getElementById("agroDotCircle");
+  const pulse = document.getElementById("agroPulseCircle");
+  const guide = document.getElementById("agroGuideLine");
+
+  svg.addEventListener("mousemove", (e) => {
+    const rect = svg.getBoundingClientRect();
+    const relX = ((e.clientX - rect.left) / rect.width) * 400;
+    let closest = meses[0];
+    let minDiff = Infinity;
+    meses.forEach(p => {
+      const diff = Math.abs(p.x - relX);
+      if (diff < minDiff) { minDiff = diff; closest = p; }
+    });
+    dot.setAttribute("cx", closest.x);
+    dot.setAttribute("cy", closest.y);
+    pulse.setAttribute("cx", closest.x);
+    pulse.setAttribute("cy", closest.y);
+    guide.setAttribute("x1", closest.x);
+    guide.setAttribute("x2", closest.x);
+
+    document.getElementById("agroMonthLbl").textContent = closest.m;
+    document.getElementById("agroAmountLbl").textContent = closest.mm;
+    document.getElementById("agroHoverBadge").textContent = `${closest.m.slice(0,3)}: ${closest.pct.toFixed(2).replace(".", ",")}%`;
+  });
+})();
 
 </script>
 </body>
