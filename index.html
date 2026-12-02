@@ -1540,6 +1540,11 @@ initGovMap();
       const pctNum = parseFloat(pctStr.replace("%", "").replace(",", ".")) || 0;
       return { cod, area, tx, pagosStr, pctStr, ticketStr, pagosNum, ticketNum, pctNum, tr };
     }).filter(Boolean);
+    if (metricMode === "ticket") {
+      rows.sort((a, b) => b.ticketNum - a.ticketNum);
+    } else {
+      rows.sort((a, b) => b.pagosNum - a.pagosNum);
+    }
 
     // Localizar el contenedor de las barras antiguas y la tabla
     const tableWrap = tbody.closest("table")?.parentElement;
@@ -1645,13 +1650,24 @@ initGovMap();
         }).join("")}
       </div>
     `;
-    // Eventos de cambio de métrica
-    document.getElementById("btnModePagos").onclick = () => { metricMode = "pagos"; renderEstacion03Pro(); };
-    document.getElementById("btnModeTicket").onclick = () => { metricMode = "ticket"; renderEstacion03Pro(); };
+    // Eventos de cambio de métrica (con stopPropagation para que no dispare Restablecer)
+    document.getElementById("btnModePagos").onclick = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      metricMode = "pagos";
+      renderEstacion03Pro();
+    };
+    document.getElementById("btnModeTicket").onclick = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      metricMode = "ticket";
+      renderEstacion03Pro();
+    };
 
-    // Eventos del acordeón: al hacer clic en una barra, cierra la anterior y despliega esta
+    // Eventos del acordeón: abre la seleccionada y cierra las demás
     oldBarsWrap.querySelectorAll(".indap-bar-head").forEach(head => {
-      head.onclick = () => {
+      head.onclick = (e) => {
+        e.stopPropagation();
         const card = head.parentElement;
         const clickedCod = card.dataset.cod;
         const wasOpen = card.classList.contains("open");
@@ -1664,36 +1680,43 @@ initGovMap();
           openCod = null;
         }
 
-        // Sincronizar resaltado en la tabla inferior si está visible
         rows.forEach(r => {
-          if (r.cod === openCod) {
-            r.tr.style.backgroundColor = "#fefce8";
-          } else {
-            r.tr.style.removeProperty("background-color");
-          }
+          if (r.cod === openCod) r.tr.style.backgroundColor = "#fefce8";
+          else r.tr.style.removeProperty("background-color");
         });
       };
     });
   }
 
-  // Escuchar cambios del buscador, ordenamiento y botón Restablecer nativos
-  const inputs = step3.querySelectorAll("input, select, button");
-  inputs.forEach(inp => {
-    if (!inp.classList.contains("indap-mode-btn")) {
-      inp.addEventListener("input", () => setTimeout(renderEstacion03Pro, 50));
-      inp.addEventListener("change", () => setTimeout(renderEstacion03Pro, 50));
-      inp.addEventListener("click", () => setTimeout(renderEstacion03Pro, 50));
+  // Asegurar que al apretar "Restablecer" o filtrar jamás vuelva el gráfico verde viejo
+  const forceRefreshPro = () => {
+    setTimeout(renderEstacion03Pro, 30);
+    setTimeout(renderEstacion03Pro, 160);
+  };
+
+  step3.addEventListener("input", (e) => {
+    if (e.target.matches("input")) forceRefreshPro();
+  });
+  step3.addEventListener("change", (e) => {
+    if (e.target.matches("select")) forceRefreshPro();
+  });
+  step3.addEventListener("click", (e) => {
+    if (e.target.matches("button") && !e.target.classList.contains("indap-mode-btn")) {
+      metricMode = "pagos";
+      openCod = "009";
+      forceRefreshPro();
     }
   });
 
   document.addEventListener("click", (e) => {
     if (e.target.closest(".pill[data-step='3']") || e.target.id === "nextBtn" || e.target.id === "prevBtn") {
-      setTimeout(renderEstacion03Pro, 90);
+      forceRefreshPro();
     }
   });
 
-  setTimeout(renderEstacion03Pro, 300);
+  setTimeout(renderEstacion03Pro, 250);
 })();
+
 
 </script>
 </body>
