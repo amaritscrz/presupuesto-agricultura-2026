@@ -1208,6 +1208,101 @@ initGovMap();
     document.getElementById("agroHoverBadge").textContent = `${closest.m.slice(0,3)}: ${closest.pct.toFixed(2).replace(".", ",")}%`;
   });
 })();
+/* === PLUS INTERACTIVO ESTACIÓN 02: ANIMACIÓN AL ABRIR + TOOLTIP + FICHA === */
+(function potenciarEstacion02() {
+  const step2 = document.getElementById("step-2");
+  if (!step2) return;
+
+  const INFO_CAPS = {
+    "03": { sigla: "INDAP", rol: "Fomento productivo, créditos y asesoría a la Agricultura Familiar Campesina.", ticket: "$7.249.289" },
+    "05": { sigla: "CONAF", rol: "Manejo forestal, áreas silvestres protegidas y combate de incendios.", ticket: "$13.410.777" },
+    "04": { sigla: "SAG", rol: "Control fitozoosanitario, certificación de exportaciones y fronteras.", ticket: "$33.444.566" },
+    "01": { sigla: "Subsecretaría", rol: "Coordinación ministerial, programas transversales y gestión regional.", ticket: "$13.886.833" },
+    "06": { sigla: "CNR", rol: "Bonificaciones de riego tecnificado (Ley 18.450) e infraestructura hídrica.", ticket: "$2.727.799" },
+    "02": { sigla: "ODEPA", rol: "Estudios agrarios, estadísticas sectoriales y políticas públicas.", ticket: "$1.783.373" }
+  };
+
+  // Crear tooltip flotante pro
+  const tip = document.createElement("div");
+  tip.style.cssText = "position:fixed;pointer-events:none;z-index:9999;background:#0f172a;color:#f8fafc;padding:10px 14px;border-radius:10px;font-size:0.78rem;box-shadow:0 10px 25px rgba(0,0,0,0.28);border:1px solid #334155;opacity:0;transition:opacity 0.15s ease;max-width:250px;";
+  document.body.appendChild(tip);
+
+  // Crear micro-ficha dinámica debajo de los gráficos
+  const chartCard = step2.querySelector("svg")?.closest("div")?.parentElement;
+  const ficha = document.createElement("div");
+  ficha.style.cssText = "margin-top:14px;padding:12px 16px;border-radius:12px;background:#f8fafc;border:1px solid #cbd5e1;border-left:5px solid #0284c7;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:0.84rem;";
+  ficha.innerHTML = `<span style="color:#475569;">💡 <strong>Pasa el mouse o haz clic</strong> sobre cualquier barra o fila de la tabla para inspeccionar su ticket promedio y rol institucional.</span>`;
+  if (chartCard) chartCard.appendChild(ficha);
+
+  function animarEstacion02() {
+    // Animar barras horizontales desde width 0
+    const bars = step2.querySelectorAll("div[style*='width:'], rect");
+    bars.forEach(b => {
+      const targetW = b.style?.width || b.getAttribute("width");
+      if (targetW && targetW.includes("%")) {
+        b.style.transition = "none";
+        b.style.width = "0%";
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            b.style.transition = "width 0.9s cubic-bezier(0.22, 1, 0.36, 1)";
+            b.style.width = targetW;
+          }, 60);
+        });
+      }
+    });
+
+    // Conectar filas de la tabla con tooltip y ficha
+    const rows = step2.querySelectorAll("tbody tr");
+    rows.forEach(tr => {
+      const cells = tr.querySelectorAll("td");
+      if (cells.length < 7) return;
+      const cod = cells[0].textContent.trim().replace(/[^0-9]/g, "");
+      const nombre = cells[1].textContent.trim();
+      const areas = cells[2].textContent.trim();
+      const tx = cells[3].textContent.trim();
+      const pagos = cells[4].textContent.trim();
+      const pct = cells[5].textContent.trim();
+      const extra = INFO_CAPS[cod] || { sigla: nombre, rol: "Institución de la Partida 13.", ticket: "-" };
+
+      tr.style.cursor = "pointer";
+      tr.style.transition = "background 0.2s";
+
+      tr.addEventListener("mousemove", (e) => {
+        tip.style.opacity = "1";
+        tip.style.left = (e.clientX + 14) + "px";
+        tip.style.top = (e.clientY - 18) + "px";
+        tip.innerHTML = `
+          <div style="font-weight:800;color:#38bdf8;margin-bottom:4px;">${cod} · ${extra.sigla} (${pct})</div>
+          <div>💰 Pagos: <strong>${pagos}</strong></div>
+          <div>🧾 Transacciones: <strong>${tx}</strong> (${areas} áreas)</div>
+          <div>🎫 Ticket prom.: <strong>${extra.ticket}</strong></div>
+        `;
+      });
+
+      tr.addEventListener("mouseleave", () => { tip.style.opacity = "0"; });
+
+      tr.addEventListener("click", () => {
+        ficha.innerHTML = `
+          <div>
+            <strong style="color:#0f172a;font-size:0.92rem;">📌 ${cod} · ${nombre} (${pct})</strong>
+            <div style="color:#475569;margin-top:2px;">${extra.rol}</div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center;">
+            <span style="background:#e0f2fe;color:#0369a1;padding:5px 10px;border-radius:8px;font-weight:700;">Ticket Promedio: ${extra.ticket}</span>
+          </div>
+        `;
+      });
+    });
+  }
+
+  // Ejecutar cada vez que se haga clic en la pestaña 02 o en Siguiente
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".pill[data-step='2']") || e.target.id === "nextBtn" || e.target.id === "prevBtn") {
+      setTimeout(animarEstacion02, 80);
+    }
+  });
+  setTimeout(animarEstacion02, 300);
+})();
 
 </script>
 </body>
