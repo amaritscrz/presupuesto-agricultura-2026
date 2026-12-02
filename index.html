@@ -1042,11 +1042,17 @@ function initGovMap() {
             <div style="font-size:0.7rem;color:#64748b;font-weight:700;">TRANSACCIONES</div>
             <div style="font-size:1.05rem;font-weight:800;color:#0f172a;">${m.count.toLocaleString("es-CL")}</div>
           </div>
-          ${m.isAgro ? `<button type="button" class="btn" style="background:#15803d;color:#fff;font-weight:700;" onclick="document.querySelector('.pill[data-step=\\'1\\']').click()">Entrar a Agricultura →</button>` : ""}
+        ${m.isAgro ? '<button type="button" class="btn" style="background:#15803d;color:#fff;font-weight:700;" id="btnGoAgro">Entrar a Agricultura →</button>' : ""}
         </div>
       </div>`;
+    const btnGoAgro = document.getElementById("btnGoAgro");
+    if (btnGoAgro) {
+      btnGoAgro.addEventListener("click", () => {
+        const pill1 = document.querySelector('.pill[data-step="1"]');
+        if (pill1) pill1.click();
+      });
+    }
   }
-
   grid.querySelectorAll(".gov-node").forEach(el => {
     el.addEventListener("click", () => showGovDetail(Number(el.dataset.idx)));
   });
