@@ -1283,7 +1283,7 @@ initGovMap();
     document.getElementById("agroHoverBadge").textContent = `${closest.short}: ${closest.pct.toFixed(2).replace(".", ",")}%`;
   });
 })();
-/* === ESTACIÓN 02 PRO: SINCRONIZACIÓN TOTAL + FICHA BEIGE LEGIBLE === */
+/* === ESTACIÓN 02 DEFINITIVA: SIN CONGELAMIENTO + SINCRONIZACIÓN TOTAL === */
 (function potenciarEstacion02() {
   const step2 = document.getElementById("step-2");
   if (!step2) return;
@@ -1299,73 +1299,73 @@ initGovMap();
 
   let activeCod = null;
 
+  // Limpiar tooltips viejos
   document.querySelectorAll(".est02-tip").forEach(el => el.remove());
-  const tip = document.createElement("div");
+  const tip = document.createElement("aside");
   tip.className = "est02-tip";
-  tip.style.cssText = "position:fixed;pointer-events:none;z-index:9999;background:#0f172a;color:#f8fafc;padding:10px 14px;border-radius:10px;font-size:0.78rem;box-shadow:0 10px 25px rgba(0,0,0,0.28);border:1px solid #334155;display:none;max-width:255px;";
+  tip.style.cssText = "position:fixed;pointer-events:none;z-index:9999;background:#0f172a;color:#f8fafc;padding:9px 13px;border-radius:10px;font-size:0.78rem;box-shadow:0 8px 20px rgba(0,0,0,0.25);border:1px solid #334155;display:none;max-width:250px;";
   document.body.appendChild(tip);
 
+  const hideTip = () => { tip.style.display = "none"; };
   const showTip = (e, d) => {
     tip.style.display = "block";
     tip.style.borderColor = d.color;
-    tip.style.left = Math.min(e.clientX + 16, window.innerWidth - 275) + "px";
-    tip.style.top = Math.max(e.clientY - 16, 12) + "px";
+    tip.style.left = Math.min(e.clientX + 16, window.innerWidth - 270) + "px";
+    tip.style.top = Math.max(e.clientY - 14, 10) + "px";
     tip.innerHTML = `
-      <div style="font-weight:800;color:${d.color};margin-bottom:4px;">● ${d.cod} · ${d.sigla} (${d.pct})</div>
+      <div style="font-weight:800;color:${d.color};margin-bottom:3px;">● ${d.cod} · ${d.sigla} (${d.pct})</div>
       <div>💰 Pagos: <strong>${d.pagos}</strong></div>
       <div>🧾 Transacciones: <strong>${d.tx}</strong> (${d.areas} áreas)</div>
       <div>🎫 Ticket prom.: <strong>${d.ticket}</strong></div>
     `;
   };
-  const hideTip = () => { tip.style.display = "none"; };
 
-  document.addEventListener("click", hideTip, true);
-  window.addEventListener("scroll", hideTip, true);
+  window.addEventListener("scroll", hideTip, { passive: true });
+  step2.addEventListener("mouseleave", hideTip);
 
+  // Crear ficha blanca con borde azul delgado (usando <aside> para que no herede el verde)
   const chartSvg = step2.querySelector("svg");
   const chartCard = chartSvg ? chartSvg.closest("div")?.parentElement : null;
-  let ficha = step2.querySelector(".est02-ficha");
+  let ficha = step2.querySelector("aside.est02-ficha");
   if (!ficha && chartCard) {
-    ficha = document.createElement("div");
+    ficha = document.createElement("aside");
     ficha.className = "est02-ficha";
-    ficha.style.cssText = "margin-top:16px;padding:15px 18px;border-radius:12px;background:#faf6ee !important;color:#1e293b !important;border:1px solid #e7dcc8 !important;border-left:5px solid #0284c7 !important;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:0.86rem;box-shadow:0 2px 8px rgba(15,23,42,0.04);";
-    ficha.innerHTML = `<span style="color:#334155 !important;">💡 <strong>Haz clic en la dona, en una barra o en la tabla</strong> para iluminar los 3 elementos sincronizados y ver el detalle institucional aquí.</span>`;
+    ficha.style.cssText = "margin-top:14px;padding:12px 16px;border-radius:10px;background:#ffffff;color:#1e293b;border:1.5px solid #0284c7;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:0.84rem;box-shadow:0 2px 8px rgba(2,132,199,0.08);";
+    ficha.innerHTML = `<span style="color:#334155;">💡 <strong>Haz clic en la dona, en una barra o en la tabla</strong> para expandir su segmento y ver su ficha institucional.</span>`;
     chartCard.appendChild(ficha);
   }
-  function seleccionarCapitulo(cod) {
-    activeCod = cod;
+  function aplicarVisualSeleccion(cod) {
     const d = CAP_DATA[cod];
     if (!d) return;
-    hideTip();
 
-    // 1. Ficha ejecutiva en tono beige neutro (#faf6ee) con alto contraste
+    // 1. Ficha blanca limpia con borde azul delgadito
     if (ficha) {
-      ficha.style.setProperty("background", "#faf6ee", "important");
-      ficha.style.setProperty("background-color", "#faf6ee", "important");
-      ficha.style.setProperty("color", "#1e293b", "important");
-      ficha.style.setProperty("border", "1px solid #e7dcc8", "important");
-      ficha.style.setProperty("border-left", `6px solid ${d.color}`, "important");
+      ficha.style.background = "#ffffff";
+      ficha.style.border = "1.5px solid #0284c7";
       ficha.innerHTML = `
-        <div style="background:transparent !important;">
-          <strong style="color:#0f172a !important;font-size:0.96rem;display:block;"><span style="color:${d.color};">●</span> ${d.cod} · ${d.nombre} (${d.pct})</strong>
-          <div style="color:#334155 !important;margin-top:4px;line-height:1.45;">${d.rol}</div>
+        <div>
+          <strong style="color:#0f172a;font-size:0.92rem;display:block;"><span style="color:${d.color};">●</span> ${d.cod} · ${d.nombre} (${d.pct})</strong>
+          <span style="color:#475569;font-size:0.81rem;">${d.rol}</span>
         </div>
-        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:transparent !important;">
-          <span style="background:#ffffff !important;color:${d.color} !important;border:1.5px solid ${d.color};padding:6px 12px;border-radius:8px;font-weight:800;">Pagos: ${d.pagos}</span>
-          <span style="background:#ffffff !important;color:#0f172a !important;border:1px solid #d6cbb5;padding:6px 12px;border-radius:8px;font-weight:700;">Ticket Promedio: ${d.ticket}</span>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span style="background:#f8fafc;color:${d.color};border:1px solid ${d.color};padding:4px 10px;border-radius:7px;font-weight:800;font-size:0.8rem;">Pagos: ${d.pagos}</span>
+          <span style="background:#f8fafc;color:#0f172a;border:1px solid #cbd5e1;padding:4px 10px;border-radius:7px;font-weight:700;font-size:0.8rem;">Ticket: ${d.ticket}</span>
         </div>
       `;
     }
 
-    // 2. Resaltar tajada en la dona
+    // 2. Expandir tajada de la dona hacia afuera
     const svg = step2.querySelector("svg");
     if (svg) {
+      svg.style.width = "235px";
+      svg.style.height = "235px";
+      svg.style.overflow = "visible";
       const slices = svg.querySelectorAll("path, circle");
       slices.forEach((s, idx) => {
-        s.style.transition = "transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease";
+        s.style.transition = "transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease";
         s.style.transformOrigin = "center";
         if (idx === d.sliceIdx) {
-          s.style.transform = "scale(1.10)";
+          s.style.transform = "scale(1.12)";
           s.style.filter = `drop-shadow(0 6px 12px ${d.color}88)`;
         } else {
           s.style.transform = "scale(0.96)";
@@ -1374,27 +1374,20 @@ initGovMap();
       });
     }
 
-    // 3. Resaltar barra horizontal correspondiente
+    // 3. Marcar barra horizontal correspondiente
     step2.querySelectorAll("div[style*='width:']").forEach(bar => {
       const rowBox = bar.parentElement?.parentElement;
       if (!rowBox) return;
       const txt = rowBox.textContent || "";
       const esEsta = txt.includes(d.cod + " ") || txt.includes(d.sigla);
-      rowBox.style.transition = "all 0.25s ease";
       rowBox.style.padding = "4px 8px";
       rowBox.style.borderRadius = "8px";
-      if (esEsta) {
-        rowBox.style.backgroundColor = d.rowBg;
-        rowBox.style.boxShadow = `inset 4px 0 0 ${d.color}`;
-        bar.style.filter = "brightness(1.05)";
-      } else {
-        rowBox.style.backgroundColor = "transparent";
-        rowBox.style.boxShadow = "none";
-        bar.style.filter = "opacity(0.65)";
-      }
+      rowBox.style.backgroundColor = esEsta ? d.rowBg : "transparent";
+      rowBox.style.boxShadow = esEsta ? `inset 4px 0 0 ${d.color}` : "none";
+      bar.style.filter = esEsta ? "brightness(1.05)" : "opacity(0.65)";
     });
 
-    // 4. Resaltar fila en la tabla inferior con su color oficial
+    // 4. Marcar fila en la tabla inferior con su color oficial
     step2.querySelectorAll("tbody tr").forEach(tr => {
       const rowCod = tr.cells[0]?.textContent.trim().replace(/[^0-9]/g, "");
       if (rowCod === cod) {
@@ -1407,22 +1400,22 @@ initGovMap();
     });
   }
 
-  function enlazarTodoEstacion02() {
+  function enlazarEventos() {
+    hideTip();
     const svg = step2.querySelector("svg");
     if (svg) {
       svg.style.width = "235px";
       svg.style.height = "235px";
       svg.style.overflow = "visible";
-      const slices = svg.querySelectorAll("path, circle");
       const codsBySlice = ["03", "05", "04", "01", "06", "02"];
-      slices.forEach((s, idx) => {
+      svg.querySelectorAll("path, circle").forEach((s, idx) => {
         const c = codsBySlice[idx];
         const d = CAP_DATA[c];
         if (!d) return;
         s.style.cursor = "pointer";
         s.onmousemove = (e) => showTip(e, d);
         s.onmouseleave = hideTip;
-        s.onclick = (e) => { e.stopPropagation(); seleccionarCapitulo(c); };
+        s.onclick = () => { activeCod = c; hideTip(); setTimeout(() => aplicarVisualSeleccion(c), 40); };
       });
     }
 
@@ -1430,14 +1423,13 @@ initGovMap();
       const rowBox = bar.parentElement?.parentElement;
       if (!rowBox) return;
       const txt = rowBox.textContent || "";
-      const matched = Object.values(CAP_DATA).find(d => txt.includes(d.cod + " ") || txt.includes(d.sigla));
-      if (!matched) return;
-      bar.style.background = matched.color;
-      bar.style.backgroundColor = matched.color;
+      const d = Object.values(CAP_DATA).find(item => txt.includes(item.cod + " ") || txt.includes(item.sigla));
+      if (!d) return;
+      bar.style.backgroundColor = d.color;
       rowBox.style.cursor = "pointer";
-      rowBox.onmousemove = (e) => showTip(e, matched);
+      rowBox.onmousemove = (e) => showTip(e, d);
       rowBox.onmouseleave = hideTip;
-      rowBox.onclick = (e) => { e.stopPropagation(); seleccionarCapitulo(matched.cod); };
+      rowBox.onclick = () => { activeCod = d.cod; hideTip(); setTimeout(() => aplicarVisualSeleccion(d.cod), 40); };
     });
 
     const tbody = step2.querySelector("tbody");
@@ -1452,25 +1444,35 @@ initGovMap();
         tr.style.cursor = "pointer";
         tr.onmousemove = (e) => showTip(e, d);
         tr.onmouseleave = hideTip;
-        tr.onclick = (e) => { e.stopPropagation(); seleccionarCapitulo(cod); };
+        tr.onclick = () => {
+          activeCod = cod;
+          hideTip();
+          // Esperar 60ms a que el script nativo termine su redibujo y luego expandir dona + barras + fila
+          setTimeout(() => { enlazarEventos(); aplicarVisualSeleccion(cod); }, 60);
+        };
       });
     }
 
-    if (activeCod) seleccionarCapitulo(activeCod);
+    if (activeCod) aplicarVisualSeleccion(activeCod);
   }
 
-  const observer = new MutationObserver(() => { hideTip(); enlazarTodoEstacion02(); });
-  observer.observe(step2, { childList: true, subtree: true });
+  // Re-enlazar solo cuando el usuario escribe en el buscador, ordena o cambia de estación (cero bucles)
+  step2.querySelectorAll("input, select, button").forEach(ctrl => {
+    ctrl.addEventListener("input", () => setTimeout(enlazarEventos, 60));
+    ctrl.addEventListener("change", () => setTimeout(enlazarEventos, 60));
+    ctrl.addEventListener("click", () => setTimeout(enlazarEventos, 60));
+  });
 
   document.addEventListener("click", (e) => {
     if (e.target.closest(".pill[data-step='2']") || e.target.id === "nextBtn" || e.target.id === "prevBtn") {
       hideTip();
-      setTimeout(enlazarTodoEstacion02, 90);
+      setTimeout(enlazarEventos, 90);
     }
   });
 
-  setTimeout(enlazarTodoEstacion02, 250);
+  setTimeout(enlazarEventos, 250);
 })();
+
   /* === ESTACIÓN 03 PRO: EXPLORADOR INDAP CON ACORDEÓN DESLIZABLE Y MACROZONAS === */
 (function potenciarEstacion03() {
   const step3 = document.getElementById("step-3");
