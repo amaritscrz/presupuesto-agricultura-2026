@@ -1283,30 +1283,44 @@ initGovMap();
     document.getElementById("agroHoverBadge").textContent = `${closest.short}: ${closest.pct.toFixed(2).replace(".", ",")}%`;
   });
 })();
-/* === PLUS INTERACTIVO ESTACIÓN 02: COLORES UNIFICADOS + DONA EXPANDIBLE === */
+/* === ESTACIÓN 02 PRO: SINCRONIZACIÓN TOTAL + FICHA BEIGE LEGIBLE === */
 (function potenciarEstacion02() {
   const step2 = document.getElementById("step-2");
   if (!step2) return;
 
-  const CAP_STYLES = {
-    "03": { sigla: "INDAP", rol: "Fomento productivo, créditos y asesoría a la Agricultura Familiar Campesina.", ticket: "$7.249.289", color: "#b59410", bg: "rgba(181, 148, 16, 0.14)" },
-    "05": { sigla: "CONAF", rol: "Manejo forestal, áreas silvestres protegidas y combate de incendios.", ticket: "$13.410.777", color: "#ea580c", bg: "rgba(234, 88, 12, 0.14)" },
-    "04": { sigla: "SAG", rol: "Control fitozoosanitario, certificación de exportaciones y fronteras.", ticket: "$33.444.566", color: "#0284c7", bg: "rgba(2, 132, 199, 0.15)" },
-    "01": { sigla: "Subsecretaría", rol: "Coordinación ministerial, programas transversales y gestión regional.", ticket: "$13.886.833", color: "#0f2942", bg: "rgba(15, 41, 66, 0.13)" },
-    "06": { sigla: "CNR", rol: "Bonificaciones de riego tecnificado (Ley 18.450) e infraestructura hídrica.", ticket: "$2.727.799", color: "#64748b", bg: "rgba(100, 116, 139, 0.15)" },
-    "02": { sigla: "ODEPA", rol: "Estudios agrarios, estadísticas sectoriales y políticas públicas.", ticket: "$1.783.373", color: "#16a34a", bg: "rgba(22, 163, 74, 0.14)" }
+  const CAP_DATA = {
+    "03": { cod: "03", sigla: "INDAP", nombre: "Instituto de Desarrollo Agropecuario (INDAP)", rol: "Fomento productivo, créditos y asesoría a la Agricultura Familiar Campesina.", pagos: "$198.855.241.997", pct: "33,53%", tx: "27.431", areas: "17", ticket: "$7.249.289", color: "#b59410", rowBg: "#fefce8", sliceIdx: 0 },
+    "05": { cod: "05", sigla: "CONAF", nombre: "Corporación Nacional Forestal (CONAF)", rol: "Manejo forestal, áreas silvestres protegidas y combate de incendios.", pagos: "$179.369.140.709", pct: "30,25%", tx: "13.375", areas: "53", ticket: "$13.410.777", color: "#ea580c", rowBg: "#fff7ed", sliceIdx: 1 },
+    "04": { cod: "04", sigla: "SAG", nombre: "Servicio Agrícola y Ganadero (SAG)", rol: "Control fitozoosanitario, certificación de exportaciones y fronteras.", pagos: "$159.296.467.782", pct: "26,86%", tx: "4.763", areas: "17", ticket: "$33.444.566", color: "#0284c7", rowBg: "#f0f9ff", sliceIdx: 2 },
+    "01": { cod: "01", sigla: "Subsecretaría", nombre: "Subsecretaría de Agricultura", rol: "Coordinación ministerial, programas transversales y gestión regional.", pagos: "$39.841.324.451", pct: "6,72%", tx: "2.869", areas: "17", ticket: "$13.886.833", color: "#0f2942", rowBg: "#f1f5f9", sliceIdx: 3 },
+    "06": { cod: "06", sigla: "CNR", nombre: "Comisión Nacional de Riego (CNR)", rol: "Bonificaciones de riego tecnificado (Ley 18.450) e infraestructura hídrica.", pagos: "$10.592.045.182", pct: "1,79%", tx: "3.883", areas: "1", ticket: "$2.727.799", color: "#64748b", rowBg: "#f8fafc", sliceIdx: 4 },
+    "02": { cod: "02", sigla: "ODEPA", nombre: "Oficina de Estudios y Políticas Agrarias (ODEPA)", rol: "Estudios agrarios, estadísticas sectoriales y políticas públicas.", pagos: "$5.095.095.453", pct: "0,86%", tx: "2.857", areas: "1", ticket: "$1.783.373", color: "#16a34a", rowBg: "#f0fdf4", sliceIdx: 5 }
   };
 
-  let selectedCod = null;
+  let activeCod = null;
 
   document.querySelectorAll(".est02-tip").forEach(el => el.remove());
   const tip = document.createElement("div");
   tip.className = "est02-tip";
-  tip.style.cssText = "position:fixed;pointer-events:none;z-index:9999;background:#0f172a;color:#f8fafc;padding:10px 14px;border-radius:10px;font-size:0.78rem;box-shadow:0 10px 25px rgba(0,0,0,0.28);border:1px solid #334155;display:none;max-width:250px;";
+  tip.style.cssText = "position:fixed;pointer-events:none;z-index:9999;background:#0f172a;color:#f8fafc;padding:10px 14px;border-radius:10px;font-size:0.78rem;box-shadow:0 10px 25px rgba(0,0,0,0.28);border:1px solid #334155;display:none;max-width:255px;";
   document.body.appendChild(tip);
 
-  document.addEventListener("click", () => { tip.style.display = "none"; }, true);
-  window.addEventListener("scroll", () => { tip.style.display = "none"; }, true);
+  const showTip = (e, d) => {
+    tip.style.display = "block";
+    tip.style.borderColor = d.color;
+    tip.style.left = Math.min(e.clientX + 16, window.innerWidth - 275) + "px";
+    tip.style.top = Math.max(e.clientY - 16, 12) + "px";
+    tip.innerHTML = `
+      <div style="font-weight:800;color:${d.color};margin-bottom:4px;">● ${d.cod} · ${d.sigla} (${d.pct})</div>
+      <div>💰 Pagos: <strong>${d.pagos}</strong></div>
+      <div>🧾 Transacciones: <strong>${d.tx}</strong> (${d.areas} áreas)</div>
+      <div>🎫 Ticket prom.: <strong>${d.ticket}</strong></div>
+    `;
+  };
+  const hideTip = () => { tip.style.display = "none"; };
+
+  document.addEventListener("click", hideTip, true);
+  window.addEventListener("scroll", hideTip, true);
 
   const chartSvg = step2.querySelector("svg");
   const chartCard = chartSvg ? chartSvg.closest("div")?.parentElement : null;
@@ -1314,133 +1328,369 @@ initGovMap();
   if (!ficha && chartCard) {
     ficha = document.createElement("div");
     ficha.className = "est02-ficha";
-    ficha.style.cssText = "margin-top:16px;padding:14px 18px;border-radius:12px;background:#f8fafc;border:1px solid #cbd5e1;border-left:5px solid #0284c7;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:0.86rem;";
-    ficha.innerHTML = `<span style="color:#475569;">💡 <strong>Haz clic en cualquier capítulo</strong> para expandir su tajada en la dona y resaltarlo con su mismo color oficial.</span>`;
+    ficha.style.cssText = "margin-top:16px;padding:15px 18px;border-radius:12px;background:#faf6ee !important;color:#1e293b !important;border:1px solid #e7dcc8 !important;border-left:5px solid #0284c7 !important;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:0.86rem;box-shadow:0 2px 8px rgba(15,23,42,0.04);";
+    ficha.innerHTML = `<span style="color:#334155 !important;">💡 <strong>Haz clic en la dona, en una barra o en la tabla</strong> para iluminar los 3 elementos sincronizados y ver el detalle institucional aquí.</span>`;
     chartCard.appendChild(ficha);
   }
-  function sincronizarColoresYEventos() {
+  function seleccionarCapitulo(cod) {
+    activeCod = cod;
+    const d = CAP_DATA[cod];
+    if (!d) return;
+    hideTip();
+
+    // 1. Ficha ejecutiva en tono beige neutro (#faf6ee) con alto contraste
+    if (ficha) {
+      ficha.style.setProperty("background", "#faf6ee", "important");
+      ficha.style.setProperty("background-color", "#faf6ee", "important");
+      ficha.style.setProperty("color", "#1e293b", "important");
+      ficha.style.setProperty("border", "1px solid #e7dcc8", "important");
+      ficha.style.setProperty("border-left", `6px solid ${d.color}`, "important");
+      ficha.innerHTML = `
+        <div style="background:transparent !important;">
+          <strong style="color:#0f172a !important;font-size:0.96rem;display:block;"><span style="color:${d.color};">●</span> ${d.cod} · ${d.nombre} (${d.pct})</strong>
+          <div style="color:#334155 !important;margin-top:4px;line-height:1.45;">${d.rol}</div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:transparent !important;">
+          <span style="background:#ffffff !important;color:${d.color} !important;border:1.5px solid ${d.color};padding:6px 12px;border-radius:8px;font-weight:800;">Pagos: ${d.pagos}</span>
+          <span style="background:#ffffff !important;color:#0f172a !important;border:1px solid #d6cbb5;padding:6px 12px;border-radius:8px;font-weight:700;">Ticket Promedio: ${d.ticket}</span>
+        </div>
+      `;
+    }
+
+    // 2. Resaltar tajada en la dona
+    const svg = step2.querySelector("svg");
+    if (svg) {
+      const slices = svg.querySelectorAll("path, circle");
+      slices.forEach((s, idx) => {
+        s.style.transition = "transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease";
+        s.style.transformOrigin = "center";
+        if (idx === d.sliceIdx) {
+          s.style.transform = "scale(1.10)";
+          s.style.filter = `drop-shadow(0 6px 12px ${d.color}88)`;
+        } else {
+          s.style.transform = "scale(0.96)";
+          s.style.filter = "opacity(0.65)";
+        }
+      });
+    }
+
+    // 3. Resaltar barra horizontal correspondiente
+    step2.querySelectorAll("div[style*='width:']").forEach(bar => {
+      const rowBox = bar.parentElement?.parentElement;
+      if (!rowBox) return;
+      const txt = rowBox.textContent || "";
+      const esEsta = txt.includes(d.cod + " ") || txt.includes(d.sigla);
+      rowBox.style.transition = "all 0.25s ease";
+      rowBox.style.padding = "4px 8px";
+      rowBox.style.borderRadius = "8px";
+      if (esEsta) {
+        rowBox.style.backgroundColor = d.rowBg;
+        rowBox.style.boxShadow = `inset 4px 0 0 ${d.color}`;
+        bar.style.filter = "brightness(1.05)";
+      } else {
+        rowBox.style.backgroundColor = "transparent";
+        rowBox.style.boxShadow = "none";
+        bar.style.filter = "opacity(0.65)";
+      }
+    });
+
+    // 4. Resaltar fila en la tabla inferior con su color oficial
+    step2.querySelectorAll("tbody tr").forEach(tr => {
+      const rowCod = tr.cells[0]?.textContent.trim().replace(/[^0-9]/g, "");
+      if (rowCod === cod) {
+        tr.style.setProperty("background-color", d.rowBg, "important");
+        tr.style.setProperty("box-shadow", `inset 4px 0 0 ${d.color}`, "important");
+      } else {
+        tr.style.removeProperty("background-color");
+        tr.style.removeProperty("box-shadow");
+      }
+    });
+  }
+
+  function enlazarTodoEstacion02() {
     const svg = step2.querySelector("svg");
     if (svg) {
       svg.style.width = "235px";
       svg.style.height = "235px";
       svg.style.overflow = "visible";
+      const slices = svg.querySelectorAll("path, circle");
+      const codsBySlice = ["03", "05", "04", "01", "06", "02"];
+      slices.forEach((s, idx) => {
+        const c = codsBySlice[idx];
+        const d = CAP_DATA[c];
+        if (!d) return;
+        s.style.cursor = "pointer";
+        s.onmousemove = (e) => showTip(e, d);
+        s.onmouseleave = hideTip;
+        s.onclick = (e) => { e.stopPropagation(); seleccionarCapitulo(c); };
+      });
     }
 
-    const barRows = step2.querySelectorAll("div[style*='width:']");
-    barRows.forEach(bar => {
-      const container = bar.parentElement?.parentElement;
-      const labelText = container ? container.textContent : "";
-      let matchedStyle = null;
-      Object.entries(CAP_STYLES).forEach(([cod, st]) => {
-        if (labelText.includes(cod + " ") || labelText.includes(st.sigla)) matchedStyle = st;
-      });
-      if (matchedStyle) {
-        bar.style.background = matchedStyle.color;
-        bar.style.backgroundColor = matchedStyle.color;
-      }
+    step2.querySelectorAll("div[style*='width:']").forEach(bar => {
+      const rowBox = bar.parentElement?.parentElement;
+      if (!rowBox) return;
+      const txt = rowBox.textContent || "";
+      const matched = Object.values(CAP_DATA).find(d => txt.includes(d.cod + " ") || txt.includes(d.sigla));
+      if (!matched) return;
+      bar.style.background = matched.color;
+      bar.style.backgroundColor = matched.color;
+      rowBox.style.cursor = "pointer";
+      rowBox.onmousemove = (e) => showTip(e, matched);
+      rowBox.onmouseleave = hideTip;
+      rowBox.onclick = (e) => { e.stopPropagation(); seleccionarCapitulo(matched.cod); };
     });
 
     const tbody = step2.querySelector("tbody");
-    if (!tbody) return;
+    if (tbody) {
+      tbody.onmouseleave = hideTip;
+      tbody.querySelectorAll("tr").forEach(tr => {
+        const cod = tr.cells[0]?.textContent.trim().replace(/[^0-9]/g, "");
+        const d = CAP_DATA[cod];
+        if (!d) return;
+        const dot = tr.cells[0].querySelector("span, i, div");
+        if (dot) dot.style.backgroundColor = d.color;
+        tr.style.cursor = "pointer";
+        tr.onmousemove = (e) => showTip(e, d);
+        tr.onmouseleave = hideTip;
+        tr.onclick = (e) => { e.stopPropagation(); seleccionarCapitulo(cod); };
+      });
+    }
 
-    tbody.onmouseleave = () => { tip.style.display = "none"; };
-
-    tbody.querySelectorAll("tr").forEach((tr, rowIdx) => {
-      const cells = tr.querySelectorAll("td");
-      if (cells.length < 7) return;
-      const cod = cells[0].textContent.trim().replace(/[^0-9]/g, "");
-      const nombre = cells[1].textContent.trim();
-      const areas = cells[2].textContent.trim();
-      const tx = cells[3].textContent.trim();
-      const pagos = cells[4].textContent.trim();
-      const pct = cells[5].textContent.trim();
-      const st = CAP_STYLES[cod] || { sigla: nombre, rol: "Institución de la Partida 13.", ticket: "-", color: "#0284c7", bg: "rgba(2,132,199,0.12)" };
-
-      const dot = cells[0].querySelector("span, i, div");
-      if (dot) {
-        dot.style.background = st.color;
-        dot.style.backgroundColor = st.color;
-      }
-
-      if (selectedCod === cod) {
-        tr.style.setProperty("background-color", st.bg, "important");
-        tr.style.setProperty("box-shadow", `inset 4px 0 0 ${st.color}`, "important");
-      } else {
-        tr.style.removeProperty("background-color");
-        tr.style.removeProperty("box-shadow");
-      }
-
-      tr.style.cursor = "pointer";
-
-      tr.onmousemove = (e) => {
-        tip.style.display = "block";
-        tip.style.borderColor = st.color;
-        tip.style.left = Math.min(e.clientX + 16, window.innerWidth - 270) + "px";
-        tip.style.top = (e.clientY - 14) + "px";
-        tip.innerHTML = `
-          <div style="font-weight:800;color:${st.color};margin-bottom:4px;">● ${cod} · ${st.sigla} (${pct})</div>
-          <div>💰 Pagos: <strong>${pagos}</strong></div>
-          <div>🧾 Transacciones: <strong>${tx}</strong> (${areas} áreas)</div>
-          <div>🎫 Ticket prom.: <strong>${st.ticket}</strong></div>
-        `;
-      };
-
-      tr.onmouseleave = () => { tip.style.display = "none"; };
-
-      tr.onclick = () => {
-        selectedCod = cod;
-        tip.style.display = "none";
-
-        if (ficha) {
-          ficha.style.borderLeftColor = st.color;
-          ficha.style.background = st.bg;
-          ficha.innerHTML = `
-            <div>
-              <strong style="color:#0f172a;font-size:0.95rem;"><span style="color:${st.color};">●</span> ${cod} · ${nombre} (${pct})</strong>
-              <div style="color:#334155;margin-top:3px;">${st.rol}</div>
-            </div>
-            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-              <span style="background:#ffffff;color:${st.color};border:1px solid ${st.color};padding:6px 12px;border-radius:8px;font-weight:800;">Pagos: ${pagos}</span>
-              <span style="background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;padding:6px 12px;border-radius:8px;font-weight:700;">Ticket Promedio: ${st.ticket}</span>
-            </div>
-          `;
-        }
-
-        setTimeout(() => {
-          sincronizarColoresYEventos();
-          const currentSvg = step2.querySelector("svg");
-          if (!currentSvg) return;
-          const slices = currentSvg.querySelectorAll("path, circle");
-          slices.forEach((s, idx) => {
-            s.style.transition = "transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease";
-            s.style.transformOrigin = "center";
-            if (idx === rowIdx) {
-              s.style.transform = "scale(1.09)";
-              s.style.filter = `drop-shadow(0 6px 12px ${st.color}66)`;
-            } else {
-              s.style.transform = "scale(0.97)";
-              s.style.filter = "opacity(0.82)";
-            }
-          });
-        }, 30);
-      };
-    });
+    if (activeCod) seleccionarCapitulo(activeCod);
   }
 
-  const observer = new MutationObserver(() => {
-    tip.style.display = "none";
-    sincronizarColoresYEventos();
-  });
+  const observer = new MutationObserver(() => { hideTip(); enlazarTodoEstacion02(); });
   observer.observe(step2, { childList: true, subtree: true });
 
   document.addEventListener("click", (e) => {
     if (e.target.closest(".pill[data-step='2']") || e.target.id === "nextBtn" || e.target.id === "prevBtn") {
-      tip.style.display = "none";
-      setTimeout(sincronizarColoresYEventos, 90);
+      hideTip();
+      setTimeout(enlazarTodoEstacion02, 90);
     }
   });
 
-  setTimeout(sincronizarColoresYEventos, 250);
+  setTimeout(enlazarTodoEstacion02, 250);
+})();
+  /* === ESTACIÓN 03 PRO: EXPLORADOR INDAP CON ACORDEÓN DESLIZABLE Y MACROZONAS === */
+(function potenciarEstacion03() {
+  const step3 = document.getElementById("step-3");
+  if (!step3) return;
+
+  // Inyectar estilos del acordeón y barras con relieve
+  if (!document.getElementById("est03-styles")) {
+    const st = document.createElement("style");
+    st.id = "est03-styles";
+    st.textContent = `
+      .indap-bar-item { background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; margin-bottom:8px; overflow:hidden; transition:all 0.25s ease; box-shadow:0 2px 6px rgba(15,23,42,0.03); }
+      .indap-bar-item:hover { border-color:#94a3b8; transform:translateX(3px); }
+      .indap-bar-item.open { border-color:#15803d; box-shadow:0 8px 20px rgba(21,128,61,0.12); }
+      .indap-bar-head { padding:11px 15px; cursor:pointer; display:grid; grid-template-columns:230px 1fr 150px; align-items:center; gap:12px; }
+      @media (max-width:768px) { .indap-bar-head { grid-template-columns:1fr; gap:6px; } }
+      .indap-track { background:#f1f5f9; height:14px; border-radius:999px; overflow:hidden; position:relative; }
+      .indap-fill { height:100%; border-radius:999px; transition:width 0.7s cubic-bezier(0.22,1,0.36,1); }
+      .indap-acc-body { max-height:0; overflow:hidden; transition:max-height 0.35s ease, padding 0.3s ease; background:#faf6ee; border-top:0 solid #e7dcc8; padding:0 16px; }
+      .indap-bar-item.open .indap-acc-body { max-height:240px; padding:14px 16px; border-top-width:1px; }
+      .indap-mode-btn { padding:6px 12px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; font-size:0.78rem; font-weight:700; cursor:pointer; color:#334155; transition:all 0.2s; }
+      .indap-mode-btn.active { background:#15803d; color:#fff; border-color:#15803d; }
+    `;
+    document.head.appendChild(st);
+  }
+
+  const MACROZONAS = {
+    "009": { mz: "Centro-Sur", icon: "🌾", color: "#15803d", nota: "Área dominante de INDAP (22,88%): alta concentración de comunidades mapuche, convenios PDTI/PRODESAL e inversión productiva." },
+    "007": { mz: "Centro-Sur", icon: "🍇", color: "#15803d", nota: "Segunda región en ejecución (11,87%): fuerte peso de riego asociativo y agricultura familiar frutícola-hortícola." },
+    "010": { mz: "Sur Austral", icon: "🐄", color: "#0284c7", nota: "Tercera región (10,28%): predominio de ganadería bovina, praderas y programas de sustentabilidad agroambiental." },
+    "014": { mz: "Nivel Central", icon: "🏛️", color: "#0f2942", nota: "Dirección Nacional (9,65%): transferencias centrales, convenios nacionales y gestión institucional." },
+    "008": { mz: "Centro-Sur", icon: "🌲", color: "#15803d", nota: "Cuarta región operativa (7,13%): alto número de pequeños productores silvoagropecuarios." },
+    "006": { mz: "Zona Central", icon: "🍎", color: "#d97706", nota: "Zona Central (7,10%): apoyo a fruticultura, apicultura y modernización de riego intrapredial." },
+    "024": { mz: "Centro-Sur", icon: "🌾", color: "#15803d", nota: "Región de Ñuble (6,27%): alta ruralidad y focalización en cultivos tradicionales y berries." },
+    "022": { mz: "Sur Austral", icon: "🥛", color: "#0284c7", nota: "Región de Los Ríos (6,14%): lechería familiar campesina y turismo rural." },
+    "005": { mz: "Zona Central", icon: "🥑", color: "#d97706", nota: "Región de Valparaíso (4,94%): fuerte componente de emergencia hídrica y rehabilitación de pozos." },
+    "004": { mz: "Norte Chico", icon: "🐐", color: "#ea580c", nota: "Región de Coquimbo (3,60%): crianceros caprinos, programas PADIS/PRODESAL y adaptación a sequía estructural." },
+    "013": { mz: "Zona Central", icon: "🥬", color: "#d97706", nota: "Región Metropolitana (3,28%): cinturón hortícola y florícola periurbano." },
+    "011": { mz: "Sur Austral", icon: "🐑", color: "#0284c7", nota: "Región de Aysén (1,86%): ganadería ovina/bovina extensiva y conectividad rural." },
+    "003": { mz: "Norte Chico", icon: "🫒", color: "#ea580c", nota: "Región de Atacama (1,13%): agricultura de valles transversales y eficiencia hídrica." },
+    "001": { mz: "Norte Grande", icon: "🌵", color: "#b91c1c", nota: "Región de Tarapacá (1,07%): agricultura en quebradas y oasis del altiplano." },
+    "023": { mz: "Norte Grande", icon: "🌽", color: "#b91c1c", nota: "Arica y Parinacota (1,06%): cultivos de primores en valles de Azapa y Lluta." },
+    "002": { mz: "Norte Grande", icon: "🏔️", color: "#b91c1c", nota: "Región de Antofagasta (0,99%): agricultura atacameña y altoandina (PDTI San Pedro de Atacama)." },
+    "012": { mz: "Sur Austral", icon: "❄️", color: "#0284c7", nota: "Magallanes (0,76%): horticultura bajo invernadero y ganadería austral." }
+  };
+  let metricMode = "pagos"; // "pagos" o "ticket"
+  let openCod = "009"; // Inicia con La Araucanía abierta como ejemplo didáctico
+  let showFullTable = false;
+
+  function renderEstacion03Pro() {
+    const tbody = step3.querySelector("tbody");
+    if (!tbody) return;
+
+    // Leer filas actuales (ya filtradas y ordenadas por tus controles nativos)
+    const rows = Array.from(tbody.querySelectorAll("tr")).map(tr => {
+      const c = tr.querySelectorAll("td");
+      if (c.length < 6) return null;
+      const cod = c[0].textContent.trim();
+      const area = c[1].textContent.trim();
+      const tx = c[2].textContent.trim();
+      const pagosStr = c[3].textContent.trim();
+      const pctStr = c[4].textContent.trim();
+      const ticketStr = c[5].textContent.trim();
+      const pagosNum = Number(pagosStr.replace(/[^0-9]/g, "")) || 0;
+      const ticketNum = Number(ticketStr.replace(/[^0-9]/g, "")) || 0;
+      const pctNum = parseFloat(pctStr.replace("%", "").replace(",", ".")) || 0;
+      return { cod, area, tx, pagosStr, pctStr, ticketStr, pagosNum, ticketNum, pctNum, tr };
+    }).filter(Boolean);
+
+    // Localizar el contenedor de las barras antiguas y la tabla
+    const tableWrap = tbody.closest("table")?.parentElement;
+    const oldBarsWrap = tableWrap ? tableWrap.previousElementSibling : null;
+    if (!oldBarsWrap || !tableWrap) return;
+
+    // Ocultar tabla por defecto y agregar botón desplegable limpio
+    let toggleTableBar = step3.querySelector(".indap-table-toggle");
+    if (!toggleTableBar) {
+      toggleTableBar = document.createElement("div");
+      toggleTableBar.className = "indap-table-toggle";
+      toggleTableBar.style.cssText = "margin:14px 0 8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;";
+      tableWrap.parentElement.insertBefore(toggleTableBar, tableWrap);
+    }
+    tableWrap.style.display = showFullTable ? "block" : "none";
+    toggleTableBar.innerHTML = `
+      <span style="font-size:0.82rem;color:#475569;">📋 Mostrando <strong>${rows.length}</strong> de 17 áreas operativas de INDAP (Promedio nacional: <strong>$7.249.289</strong>).</span>
+      <button type="button" class="indap-mode-btn" id="btnToggleIndapTable">${showFullTable ? "▲ Ocultar Tabla Completa" : "▼ Ver Tabla Completa de Datos (17 Áreas)"}</button>
+    `;
+    document.getElementById("btnToggleIndapTable").onclick = () => {
+      showFullTable = !showFullTable;
+      tableWrap.style.display = showFullTable ? "block" : "none";
+      document.getElementById("btnToggleIndapTable").textContent = showFullTable ? "▲ Ocultar Tabla Completa" : "▼ Ver Tabla Completa de Datos (17 Áreas)";
+    };
+
+    if (rows.length === 0) {
+      oldBarsWrap.innerHTML = `<div style="padding:18px;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;color:#9a3412;font-weight:600;">⚠️ Ningún área regional coincide con tu búsqueda actual. Haz clic en "Restablecer".</div>`;
+      return;
+    }
+
+    const maxPagos = Math.max(...rows.map(r => r.pagosNum), 1);
+    const maxTicket = Math.max(...rows.map(r => r.ticketNum), 1);
+    const promNacional = 7249289;
+
+    // Construir cabecera con switch de métrica + acordeón interactivo
+    oldBarsWrap.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;padding:10px 14px;background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:0.74rem;font-weight:700;">
+          <span style="color:#15803d;">● Centro-Sur</span>
+          <span style="color:#0284c7;">● Sur Austral</span>
+          <span style="color:#d97706;">● Zona Central</span>
+          <span style="color:#ea580c;">● Norte Chico</span>
+          <span style="color:#b91c1c;">● Norte Grande</span>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <span style="font-size:0.75rem;color:#64748b;font-weight:600;">Comparar barras por:</span>
+          <button type="button" class="indap-mode-btn ${metricMode === "pagos" ? "active" : ""}" id="btnModePagos">💰 Pagos Totales (%)</button>
+          <button type="button" class="indap-mode-btn ${metricMode === "ticket" ? "active" : ""}" id="btnModeTicket">🎫 Pago Promedio ($)</button>
+        </div>
+      </div>
+      <div id="indapAccordionList">
+        ${rows.map(r => {
+          const info = MACROZONAS[r.cod] || { mz: "Regional", icon: "📍", color: "#15803d", nota: "Dirección Regional de INDAP." };
+          const barW = metricMode === "pagos" ? ((r.pagosNum / maxPagos) * 100).toFixed(1) : ((r.ticketNum / maxTicket) * 100).toFixed(1);
+          const diffProm = (((r.ticketNum - promNacional) / promNacional) * 100).toFixed(1).replace(".", ",");
+          const sign = r.ticketNum >= promNacional ? "+" : "";
+          const isOpen = openCod === r.cod;
+
+          return `
+            <div class="indap-bar-item ${isOpen ? "open" : ""}" data-cod="${r.cod}">
+              <div class="indap-bar-head">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span style="background:${info.color}18;color:${info.color};padding:3px 7px;border-radius:6px;font-size:0.72rem;font-weight:800;">${r.cod}</span>
+                  <div>
+                    <div style="font-size:0.83rem;font-weight:700;color:#0f172a;line-height:1.2;">${info.icon} ${r.area.replace("INDAP DE ", "").replace("INDAP DEL ", "").replace("INDAP ", "")}</div>
+                    <span style="font-size:0.68rem;color:${info.color};font-weight:700;">${info.mz}</span>
+                  </div>
+                </div>
+
+                <div class="indap-track">
+                  <div class="indap-fill" style="width:${barW}%;background:linear-gradient(90deg,${info.color}cc,${info.color});"></div>
+                </div>
+
+                <div style="text-align:right;font-size:0.8rem;">
+                  <strong style="color:#0f172a;">${metricMode === "pagos" ? r.pctStr : r.ticketStr}</strong>
+                  <span style="display:block;font-size:0.7rem;color:#64748b;">${metricMode === "pagos" ? r.pagosStr : r.tx + " tx"} ${isOpen ? "▲" : "▼"}</span>
+                </div>
+              </div>
+
+              <div class="indap-acc-body">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+                  <div style="flex:1 1 320px;">
+                    <strong style="color:#0f172a;font-size:0.9rem;">${info.icon} ${r.area} · Macrozona ${info.mz}</strong>
+                    <p style="margin:4px 0 0;font-size:0.82rem;color:#334155;line-height:1.45;">${info.nota}</p>
+                  </div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <div style="background:#fff;padding:7px 11px;border-radius:9px;border:1px solid #e7dcc8;font-size:0.76rem;">
+                      <span style="color:#64748b;display:block;font-size:0.66rem;">PAGOS EFECTIVOS</span>
+                      <strong style="color:${info.color};">${r.pagosStr} (${r.pctStr})</strong>
+                    </div>
+                    <div style="background:#fff;padding:7px 11px;border-radius:9px;border:1px solid #e7dcc8;font-size:0.76rem;">
+                      <span style="color:#64748b;display:block;font-size:0.66rem;">TRANSACCIONES</span>
+                      <strong style="color:#0f172a;">${r.tx} operaciones</strong>
+                    </div>
+                    <div style="background:#fff;padding:7px 11px;border-radius:9px;border:1px solid #e7dcc8;font-size:0.76rem;">
+                      <span style="color:#64748b;display:block;font-size:0.66rem;">PAGO PROMEDIO VS. INDAP</span>
+                      <strong style="color:${r.ticketNum >= promNacional ? "#15803d" : "#b45309"};">${r.ticketStr} (${sign}${diffProm}%)</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>`;
+        }).join("")}
+      </div>
+    `;
+    // Eventos de cambio de métrica
+    document.getElementById("btnModePagos").onclick = () => { metricMode = "pagos"; renderEstacion03Pro(); };
+    document.getElementById("btnModeTicket").onclick = () => { metricMode = "ticket"; renderEstacion03Pro(); };
+
+    // Eventos del acordeón: al hacer clic en una barra, cierra la anterior y despliega esta
+    oldBarsWrap.querySelectorAll(".indap-bar-head").forEach(head => {
+      head.onclick = () => {
+        const card = head.parentElement;
+        const clickedCod = card.dataset.cod;
+        const wasOpen = card.classList.contains("open");
+
+        oldBarsWrap.querySelectorAll(".indap-bar-item").forEach(el => el.classList.remove("open"));
+        if (!wasOpen) {
+          card.classList.add("open");
+          openCod = clickedCod;
+        } else {
+          openCod = null;
+        }
+
+        // Sincronizar resaltado en la tabla inferior si está visible
+        rows.forEach(r => {
+          if (r.cod === openCod) {
+            r.tr.style.backgroundColor = "#fefce8";
+          } else {
+            r.tr.style.removeProperty("background-color");
+          }
+        });
+      };
+    });
+  }
+
+  // Escuchar cambios del buscador, ordenamiento y botón Restablecer nativos
+  const inputs = step3.querySelectorAll("input, select, button");
+  inputs.forEach(inp => {
+    if (!inp.classList.contains("indap-mode-btn")) {
+      inp.addEventListener("input", () => setTimeout(renderEstacion03Pro, 50));
+      inp.addEventListener("change", () => setTimeout(renderEstacion03Pro, 50));
+      inp.addEventListener("click", () => setTimeout(renderEstacion03Pro, 50));
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".pill[data-step='3']") || e.target.id === "nextBtn" || e.target.id === "prevBtn") {
+      setTimeout(renderEstacion03Pro, 90);
+    }
+  });
+
+  setTimeout(renderEstacion03Pro, 300);
 })();
 
 </script>
