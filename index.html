@@ -112,23 +112,49 @@
 
 <div class="nav-bar">
   <div class="container nav-flex">
-    <div class="nav-pills" id="navPills">
-      <button type="button" class="pill active" data-step="0">01 · Inicio</button>
-      <button type="button" class="pill" data-step="1">02 · Ministerio (N1)</button>
-      <button type="button" class="pill" data-step="2">03 · INDAP (N2)</button>
-      <button type="button" class="pill" data-step="3">04 · Pagos vs. Ley</button>
-      <button type="button" class="pill" data-step="4">05 · Simulador y Macro</button>
-      <button type="button" class="pill" data-step="5">06 · Financiamiento y Tesis</button>
-      <button type="button" class="pill" data-step="6">07 · Hallazgos</button>
-      <button type="button" class="pill" data-step="7">08 · Datos e IA</button>
-    </div>
+            <div class="nav-pills" id="navPills">
+          <button type="button" class="pill active" data-step="0">00 · Gobierno Central</button>
+          <button type="button" class="pill" data-step="1">01 · Inicio (Agro)</button>
+          <button type="button" class="pill" data-step="2">02 · Ministerio (N1)</button>
+          <button type="button" class="pill" data-step="3">03 · INDAP (N2)</button>
+          <button type="button" class="pill" data-step="4">04 · Pagos vs. Ley</button>
+          <button type="button" class="pill" data-step="5">05 · Simulador y Macro</button>
+          <button type="button" class="pill" data-step="6">06 · Financiamiento y Tesis</button>
+          <button type="button" class="pill" data-step="7">07 · Hallazgos</button>
+          <button type="button" class="pill" data-step="8">08 · Datos e IA</button>
+        </div>
     <button type="button" class="mode-btn" id="toggleModeBtn">Ver Todo Continuo</button>
   </div>
 </div>
 
 <main class="container">
+<section class="slide active" id="step-gov">
+  <div class="slide-head">
+    <h2>00 · Gobierno Central (Panorama Nacional 2026)</h2>
+    <span class="step-badge">Estación 1 de 9</span>
+  </div>
 
-  <section class="slide active" id="step-0">
+  <div class="gov-map-card">
+    <div class="gov-map-header">
+      <span>Presupuesto Abierto · Corte 30/09/2026 (31 Partidas)</span>
+      <h3>Ejecución Presupuestaria Fiscal por Ministerios del Gobierno de Chile</h3>
+    </div>
+
+    <div class="gov-nodes-wrap">
+      <div class="gov-nodes-grid" id="govNodesGrid"></div>
+      <div class="gov-bus-line"></div>
+      <div class="gov-hub">
+        <strong>🏛️ GOBIERNO CENTRAL DE CHILE (2026)</strong>
+        <small>Total Pagos Efectivos CSV: $63.424.620.118.492 ($63,42 Billones)</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="gov-detail-box" id="govDetailBox">
+    <p style="margin:0;color:#475569;">👆 <strong>Haz clic en cualquier círculo de ministerio</strong> arriba para desplegar sus pagos efectivos, participación en el Estado y cantidad de transacciones según el CSV.</p>
+  </div>
+</section>
+  <section class="slide" id="step-0">
     <div class="slide-head">
       <h2>01 · Punto de Partida y Síntesis Ejecutiva</h2>
       <span class="step-badge">Estación 1 de 8</span>
@@ -817,6 +843,84 @@ renderLevel1();
 renderLevel2();
 renderLegal();
 initSim();
+  /* === MÓDULO ESTACIÓN 00: RED DE MINISTERIOS GOBIERNO CENTRAL === */
+const GOV_DATA = [
+  { id: "16", name: "Ministerio de Salud", short: "Salud", icon: "🏥", color: "#1e3a8a", sum: 15748332901841, count: 1419820, caps: 33, areas: 229, note: "Mayor ejecución fiscal del país (FONASA y Servicios de Salud)." },
+  { id: "09", name: "Ministerio de Educación", short: "Educación", icon: "🎓", color: "#1d4ed8", sum: 13744108914328, count: 659412, caps: 57, areas: 147, note: "Subsecretarías, JUNAEB, JUNJI y Servicios Locales (SLEP)." },
+  { id: "15", name: "Ministerio del Trabajo y Prev. Social", short: "Trabajo y Prev.", icon: "💼", color: "#0f766e", sum: 13604982110482, count: 168920, caps: 11, areas: 74, note: "Concentrado en pensiones del IPS, CAPREDENA y DIPRECA." },
+  { id: "18", name: "Ministerio de Vivienda y Urbanismo", short: "Vivienda", icon: "🏠", color: "#ea580c", sum: 3336275410982, count: 138450, caps: 18, areas: 41, note: "Subsidios habitacionales y proyectos urbanos SERVIU." },
+  { id: "12", name: "Ministerio de Obras Públicas", short: "Obras Públicas", icon: "🏗️", color: "#0284c7", sum: 2892345109841, count: 7742, caps: 6, areas: 6, note: "Infraestructura vial, concesiones y obras hidráulicas." },
+  { id: "32", name: "Ministerio de Seguridad Pública", short: "Seguridad", icon: "🛡️", color: "#334155", sum: 1621489320410, count: 189310, caps: 6, areas: 62, note: "Carabineros de Chile, PDI, Prevención del Delito y Ciberseguridad." },
+  { id: "19", name: "Ministerio de Transporte y Telecom.", short: "Transporte", icon: "🚌", color: "#65a30d", sum: 1490512840912, count: 47094, caps: 3, areas: 11, note: "Subsidio Nacional al Transporte Público y conectividad regional." },
+  { id: "10", name: "Ministerio de Justicia y DD.HH.", short: "Justicia", icon: "⚖️", color: "#db2777", sum: 1395340812940, count: 215840, caps: 7, areas: 137, note: "Gendarmería, Registro Civil, Defensoría Penal y Reinserción." },
+  { id: "11", name: "Ministerio de Defensa Nacional", short: "Defensa", icon: "✈️", color: "#475569", sum: 1865420910230, count: 15321, caps: 17, areas: 18, note: "Ejército, Armada, Fuerza Aérea, DGAC y sanidad militar." },
+  { id: "07", name: "Econ., Hacienda y Ciencia (Agrup.)", short: "Econ. y Hac.", icon: "💻", color: "#dc2626", sum: 1512890412310, count: 159840, caps: 26, areas: 141, note: "Incluye Partidas 07 Economía/CORFO, 08 Hacienda/SII y 30 Ciencia/ANID." },
+  { id: "13", name: "Ministerio de Agricultura (Caso Estudio)", short: "Agricultura", icon: "🌾", color: "#15803d", isAgro: true, sum: 593049315574, count: 55178, caps: 6, areas: 106, note: "Partida 13: INDAP, CONAF, SAG, CNR, ODEPA y Subsecretaría." },
+  { id: "99", name: "Resto del Gobierno Central (18 Partidas)", short: "Resto Estado", icon: "🌐", color: "#7c3aed", sum: 5619872058642, count: 298410, caps: 41, areas: 295, note: "Gobiernos Regionales, Desarrollo Social, Salud/Culturas, Energía, Minería, Medio Ambiente, Deporte, Mujer, etc." }
+];
+
+const GOV_TOTAL = 63424620118492;
+
+function initGovMap() {
+  const slides = document.querySelectorAll("main .slide");
+  slides.forEach((s, idx) => { s.id = "step-" + idx; });
+
+  const grid = document.getElementById("govNodesGrid");
+  const detail = document.getElementById("govDetailBox");
+  if (!grid || !detail) return;
+
+  grid.innerHTML = GOV_DATA.map((m, i) => {
+    const pct = ((m.sum / GOV_TOTAL) * 100).toFixed(2).replace(".", ",");
+    return `
+      <div class="gov-node ${m.isAgro ? "agro" : ""}" data-idx="${i}">
+        <div class="gov-circle" style="background:${m.color}">${m.icon}</div>
+        <div class="gov-label">${m.short}</div>
+        <div class="gov-pct">${pct}%</div>
+        <div class="gov-stem"></div>
+      </div>`;
+  }).join("");
+
+  function showGovDetail(idx) {
+    const m = GOV_DATA[idx];
+    const pct = ((m.sum / GOV_TOTAL) * 100).toFixed(2).replace(".", ",");
+    document.querySelectorAll(".gov-node").forEach(n => n.classList.remove("active"));
+    const activeNode = document.querySelector(`.gov-node[data-idx="${idx}"]`);
+    if (activeNode) activeNode.classList.add("active");
+
+    detail.style.borderLeftColor = m.color;
+    detail.innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+        <div>
+          <span style="font-size:0.75rem;font-weight:700;text-transform:uppercase;color:${m.color};">Partida ${m.id === "99" ? "Múltiple" : m.id}</span>
+          <h4 style="margin:2px 0 6px;font-size:1.15rem;">${m.icon} ${m.name}</h4>
+          <p style="margin:0;font-size:0.88rem;color:#475569;">${m.note}</p>
+        </div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
+          <div style="background:#f8fafc;padding:10px 14px;border-radius:10px;border:1px solid #e2e8f0;">
+            <div style="font-size:0.7rem;color:#64748b;font-weight:700;">PAGOS EFECTIVOS</div>
+            <div style="font-size:1.05rem;font-weight:800;color:#0f172a;">$${m.sum.toLocaleString("es-CL")}</div>
+          </div>
+          <div style="background:#f8fafc;padding:10px 14px;border-radius:10px;border:1px solid #e2e8f0;">
+            <div style="font-size:0.7rem;color:#64748b;font-weight:700;">PARTICIPACIÓN</div>
+            <div style="font-size:1.05rem;font-weight:800;color:${m.color};">${pct}%</div>
+          </div>
+          <div style="background:#f8fafc;padding:10px 14px;border-radius:10px;border:1px solid #e2e8f0;">
+            <div style="font-size:0.7rem;color:#64748b;font-weight:700;">TRANSACCIONES</div>
+            <div style="font-size:1.05rem;font-weight:800;color:#0f172a;">${m.count.toLocaleString("es-CL")}</div>
+          </div>
+          ${m.isAgro ? `<button type="button" class="btn" style="background:#15803d;color:#fff;font-weight:700;" onclick="document.querySelector('.pill[data-step=\\'1\\']').click()">Entrar a Agricultura →</button>` : ""}
+        </div>
+      </div>`;
+  }
+
+  grid.querySelectorAll(".gov-node").forEach(el => {
+    el.addEventListener("click", () => showGovDetail(Number(el.dataset.idx)));
+  });
+
+  showGovDetail(10); // Selecciona Agricultura por defecto al abrir
+}
+initGovMap();
+
 </script>
 </body>
 </html>
