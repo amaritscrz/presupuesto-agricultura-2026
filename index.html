@@ -83,6 +83,140 @@
   .deck-footer { position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-top: 1px solid var(--border); padding: 0.6rem 1rem; z-index: 150; }
   .deck-controls { max-width: 1160px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
 </style>
+  <style>
+  .gov-map-card {
+    background: linear-gradient(180deg, #1e2433 0%, #262e40 100%);
+    border-radius: 18px;
+    padding: 24px 20px 18px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+    margin-bottom: 18px;
+  }
+  .gov-map-header {
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .gov-map-header span {
+    display: inline-block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background: rgba(255,255,255,0.12);
+    padding: 4px 12px;
+    border-radius: 999px;
+    color: #cbd5e1;
+    margin-bottom: 6px;
+  }
+  .gov-map-header h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: #f8fafc;
+    font-weight: 700;
+  }
+  .gov-nodes-wrap {
+    position: relative;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 10px 0 0;
+  }
+  .gov-nodes-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px 10px;
+    position: relative;
+    z-index: 2;
+  }
+  @media (max-width: 768px) {
+    .gov-nodes-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .gov-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    text-align: center;
+  }
+  .gov-node:hover { transform: translateY(-4px) scale(1.05); }
+  .gov-circle {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+    position: relative;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .gov-node.active .gov-circle {
+    box-shadow: 0 0 0 4px #facc15, 0 8px 20px rgba(0,0,0,0.45);
+    transform: scale(1.08);
+  }
+  .gov-node.agro .gov-circle {
+    border-color: #facc15;
+    box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.35), 0 6px 16px rgba(0,0,0,0.35);
+  }
+  .gov-stem {
+    width: 2px;
+    height: 22px;
+    border-left: 2px dotted rgba(255,255,255,0.55);
+    margin-top: 4px;
+  }
+  .gov-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-top: 6px;
+    line-height: 1.2;
+    max-width: 110px;
+  }
+  .gov-pct {
+    font-size: 0.68rem;
+    color: #94a3b8;
+    font-weight: 700;
+  }
+  .gov-bus-line {
+    border-top: 2px dotted rgba(255,255,255,0.55);
+    margin: 0 8%;
+    height: 14px;
+    position: relative;
+  }
+  .gov-bus-line::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    height: 14px;
+    border-left: 2px dotted rgba(255,255,255,0.75);
+  }
+  .gov-hub {
+    background: linear-gradient(135deg, #cbd5e1 0%, #94a3b8 100%);
+    color: #0f172a;
+    max-width: 440px;
+    margin: 0 auto;
+    border-radius: 14px 14px 4px 4px;
+    padding: 12px 18px;
+    text-align: center;
+    box-shadow: 0 -4px 18px rgba(0,0,0,0.25);
+    border-top: 3px solid #f8fafc;
+  }
+  .gov-hub strong { display: block; font-size: 0.95rem; }
+  .gov-hub small { font-size: 0.78rem; color: #1e293b; font-weight: 600; }
+  .gov-detail-box {
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-top: 16px;
+    border-left: 5px solid #0284c7;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+  }
+</style>
 </head>
 <body>
 <div class="progress-wrap"><div class="progress-bar" id="progBar"></div></div>
