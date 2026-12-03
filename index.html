@@ -1472,13 +1472,11 @@ initGovMap();
 
   setTimeout(enlazarEventos, 250);
 })();
-
-  /* === ESTACIÓN 03 PRO: EXPLORADOR INDAP CON ACORDEÓN DESLIZABLE Y MACROZONAS === */
+/* === ESTACIÓN 03 DEFINITIVA: BUSCAR REGIÓN + SIN DUPLICADOS + FILTRO PAGOS/PROMEDIO === */
 (function potenciarEstacion03() {
   const step3 = document.getElementById("step-3");
   if (!step3) return;
 
-  // Inyectar estilos del acordeón y barras con relieve
   if (!document.getElementById("est03-styles")) {
     const st = document.createElement("style");
     st.id = "est03-styles";
@@ -1488,10 +1486,10 @@ initGovMap();
       .indap-bar-item.open { border-color:#15803d; box-shadow:0 8px 20px rgba(21,128,61,0.12); }
       .indap-bar-head { padding:11px 15px; cursor:pointer; display:grid; grid-template-columns:230px 1fr 150px; align-items:center; gap:12px; }
       @media (max-width:768px) { .indap-bar-head { grid-template-columns:1fr; gap:6px; } }
-      .indap-track { background:#f1f5f9; height:14px; border-radius:999px; overflow:hidden; position:relative; }
-      .indap-fill { height:100%; border-radius:999px; transition:width 0.7s cubic-bezier(0.22,1,0.36,1); }
-      .indap-acc-body { max-height:0; overflow:hidden; transition:max-height 0.35s ease, padding 0.3s ease; background:#faf6ee; border-top:0 solid #e7dcc8; padding:0 16px; }
-      .indap-bar-item.open .indap-acc-body { max-height:240px; padding:14px 16px; border-top-width:1px; }
+      .indap-track { background:#f1f5f9; height:14px; border-radius:999px; overflow:hidden; }
+      .indap-fill { height:100%; border-radius:999px; transition:width 0.65s cubic-bezier(0.22,1,0.36,1); }
+      .indap-acc-body { max-height:0; overflow:hidden; transition:max-height 0.35s ease, padding 0.3s ease; background:#ffffff; border-top:0 solid #e2e8f0; padding:0 16px; }
+      .indap-bar-item.open .indap-acc-body { max-height:240px; padding:14px 16px; border-top-width:1px; border-top-color:#cbd5e1; }
       .indap-mode-btn { padding:6px 12px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; font-size:0.78rem; font-weight:700; cursor:pointer; color:#334155; transition:all 0.2s; }
       .indap-mode-btn.active { background:#15803d; color:#fff; border-color:#15803d; }
     `;
@@ -1517,15 +1515,18 @@ initGovMap();
     "002": { mz: "Norte Grande", icon: "🏔️", color: "#b91c1c", nota: "Región de Antofagasta (0,99%): agricultura atacameña y altoandina (PDTI San Pedro de Atacama)." },
     "012": { mz: "Sur Austral", icon: "❄️", color: "#0284c7", nota: "Magallanes (0,76%): horticultura bajo invernadero y ganadería austral." }
   };
-  let metricMode = "pagos"; // "pagos" o "ticket"
-  let openCod = "009"; // Inicia con La Araucanía abierta como ejemplo didáctico
-  let showFullTable = false;
 
+  let metricMode = "pagos";
+  let openCod = "009";
+  let showFullTable = false;
   function renderEstacion03Pro() {
     const tbody = step3.querySelector("tbody");
     if (!tbody) return;
 
-    // Leer filas actuales (ya filtradas y ordenadas por tus controles nativos)
+    step3.querySelectorAll("label, span, strong").forEach(el => {
+      if (el.textContent.trim() === "Buscar área:") el.textContent = "Buscar región:";
+    });
+
     const rows = Array.from(tbody.querySelectorAll("tr")).map(tr => {
       const c = tr.querySelectorAll("td");
       if (c.length < 6) return null;
@@ -1537,21 +1538,31 @@ initGovMap();
       const ticketStr = c[5].textContent.trim();
       const pagosNum = Number(pagosStr.replace(/[^0-9]/g, "")) || 0;
       const ticketNum = Number(ticketStr.replace(/[^0-9]/g, "")) || 0;
-      const pctNum = parseFloat(pctStr.replace("%", "").replace(",", ".")) || 0;
-      return { cod, area, tx, pagosStr, pctStr, ticketStr, pagosNum, ticketNum, pctNum, tr };
+      return { cod, area, tx, pagosStr, pctStr, ticketStr, pagosNum, ticketNum, tr };
     }).filter(Boolean);
+
     if (metricMode === "ticket") {
       rows.sort((a, b) => b.ticketNum - a.ticketNum);
     } else {
       rows.sort((a, b) => b.pagosNum - a.pagosNum);
     }
 
-    // Localizar el contenedor de las barras antiguas y la tabla
     const tableWrap = tbody.closest("table")?.parentElement;
-    const oldBarsWrap = tableWrap ? tableWrap.previousElementSibling : null;
-    if (!oldBarsWrap || !tableWrap) return;
+    if (!tableWrap) return;
 
-    // Ocultar tabla por defecto y agregar botón desplegable limpio
+    Array.from(tableWrap.parentElement.children).forEach(el => {
+      if (el !== tableWrap && el.id !== "indapProBox" && !el.classList.contains("indap-table-toggle") && el.textContent.includes("DE LA ARAUCANÍA")) {
+        el.style.display = "none";
+      }
+    });
+
+    let proBox = document.getElementById("indapProBox");
+    if (!proBox) {
+      proBox = document.createElement("div");
+      proBox.id = "indapProBox";
+      tableWrap.parentElement.insertBefore(proBox, tableWrap);
+    }
+
     let toggleTableBar = step3.querySelector(".indap-table-toggle");
     if (!toggleTableBar) {
       toggleTableBar = document.createElement("div");
@@ -1561,26 +1572,25 @@ initGovMap();
     }
     tableWrap.style.display = showFullTable ? "block" : "none";
     toggleTableBar.innerHTML = `
-      <span style="font-size:0.82rem;color:#475569;">📋 Mostrando <strong>${rows.length}</strong> de 17 áreas operativas de INDAP (Promedio nacional: <strong>$7.249.289</strong>).</span>
-      <button type="button" class="indap-mode-btn" id="btnToggleIndapTable">${showFullTable ? "▲ Ocultar Tabla Completa" : "▼ Ver Tabla Completa de Datos (17 Áreas)"}</button>
+      <span style="font-size:0.82rem;color:#475569;">📋 Mostrando <strong>${rows.length}</strong> de 17 regiones operativas de INDAP (Promedio nacional: <strong>$7.249.289</strong>).</span>
+      <button type="button" class="indap-mode-btn" id="btnToggleIndapTable">${showFullTable ? "▲ Ocultar Tabla Completa" : "▼ Ver Tabla Completa de Datos (17 Regiones)"}</button>
     `;
-    document.getElementById("btnToggleIndapTable").onclick = () => {
+    toggleTableBar.querySelector("#btnToggleIndapTable").onclick = (e) => {
+      e.stopPropagation();
       showFullTable = !showFullTable;
       tableWrap.style.display = showFullTable ? "block" : "none";
-      document.getElementById("btnToggleIndapTable").textContent = showFullTable ? "▲ Ocultar Tabla Completa" : "▼ Ver Tabla Completa de Datos (17 Áreas)";
+      toggleTableBar.querySelector("#btnToggleIndapTable").textContent = showFullTable ? "▲ Ocultar Tabla Completa" : "▼ Ver Tabla Completa de Datos (17 Regiones)";
     };
 
     if (rows.length === 0) {
-      oldBarsWrap.innerHTML = `<div style="padding:18px;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;color:#9a3412;font-weight:600;">⚠️ Ningún área regional coincide con tu búsqueda actual. Haz clic en "Restablecer".</div>`;
+      proBox.innerHTML = `<div style="padding:18px;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;color:#9a3412;font-weight:600;">⚠️ Ninguna región coincide con tu búsqueda actual. Haz clic en "Restablecer".</div>`;
       return;
     }
-
     const maxPagos = Math.max(...rows.map(r => r.pagosNum), 1);
     const maxTicket = Math.max(...rows.map(r => r.ticketNum), 1);
     const promNacional = 7249289;
 
-    // Construir cabecera con switch de métrica + acordeón interactivo
-    oldBarsWrap.innerHTML = `
+    proBox.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;padding:10px 14px;background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0;">
         <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:0.74rem;font-weight:700;">
           <span style="color:#15803d;">● Centro-Sur</span>
@@ -1591,11 +1601,11 @@ initGovMap();
         </div>
         <div style="display:flex;gap:6px;align-items:center;">
           <span style="font-size:0.75rem;color:#64748b;font-weight:600;">Comparar barras por:</span>
-          <button type="button" class="indap-mode-btn ${metricMode === "pagos" ? "active" : ""}" id="btnModePagos">💰 Pagos Totales (%)</button>
-          <button type="button" class="indap-mode-btn ${metricMode === "ticket" ? "active" : ""}" id="btnModeTicket">🎫 Pago Promedio ($)</button>
+          <button type="button" class="indap-mode-btn ${metricMode === "pagos" ? "active" : ""}" data-mode="pagos">💰 Pagos Totales (%)</button>
+          <button type="button" class="indap-mode-btn ${metricMode === "ticket" ? "active" : ""}" data-mode="ticket">🎫 Pago Promedio ($)</button>
         </div>
       </div>
-      <div id="indapAccordionList">
+      <div>
         ${rows.map(r => {
           const info = MACROZONAS[r.cod] || { mz: "Regional", icon: "📍", color: "#15803d", nota: "Dirección Regional de INDAP." };
           const barW = metricMode === "pagos" ? ((r.pagosNum / maxPagos) * 100).toFixed(1) : ((r.ticketNum / maxTicket) * 100).toFixed(1);
@@ -1613,17 +1623,14 @@ initGovMap();
                     <span style="font-size:0.68rem;color:${info.color};font-weight:700;">${info.mz}</span>
                   </div>
                 </div>
-
                 <div class="indap-track">
                   <div class="indap-fill" style="width:${barW}%;background:linear-gradient(90deg,${info.color}cc,${info.color});"></div>
                 </div>
-
                 <div style="text-align:right;font-size:0.8rem;">
                   <strong style="color:#0f172a;">${metricMode === "pagos" ? r.pctStr : r.ticketStr}</strong>
-                  <span style="display:block;font-size:0.7rem;color:#64748b;">${metricMode === "pagos" ? r.pagosStr : r.tx + " tx"} ${isOpen ? "▲" : "▼"}</span>
+                  <span style="display:block;font-size:0.7rem;color:#64748b;">${metricMode === "pagos" ? r.pagosStr : r.tx + " tx (" + r.pctStr + ")"} ${isOpen ? "▲" : "▼"}</span>
                 </div>
               </div>
-
               <div class="indap-acc-body">
                 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
                   <div style="flex:1 1 320px;">
@@ -1631,15 +1638,15 @@ initGovMap();
                     <p style="margin:4px 0 0;font-size:0.82rem;color:#334155;line-height:1.45;">${info.nota}</p>
                   </div>
                   <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                    <div style="background:#fff;padding:7px 11px;border-radius:9px;border:1px solid #e7dcc8;font-size:0.76rem;">
+                    <div style="background:#f8fafc;padding:7px 11px;border-radius:9px;border:1px solid #cbd5e1;font-size:0.76rem;">
                       <span style="color:#64748b;display:block;font-size:0.66rem;">PAGOS EFECTIVOS</span>
                       <strong style="color:${info.color};">${r.pagosStr} (${r.pctStr})</strong>
                     </div>
-                    <div style="background:#fff;padding:7px 11px;border-radius:9px;border:1px solid #e7dcc8;font-size:0.76rem;">
+                    <div style="background:#f8fafc;padding:7px 11px;border-radius:9px;border:1px solid #cbd5e1;font-size:0.76rem;">
                       <span style="color:#64748b;display:block;font-size:0.66rem;">TRANSACCIONES</span>
                       <strong style="color:#0f172a;">${r.tx} operaciones</strong>
                     </div>
-                    <div style="background:#fff;padding:7px 11px;border-radius:9px;border:1px solid #e7dcc8;font-size:0.76rem;">
+                    <div style="background:#f8fafc;padding:7px 11px;border-radius:9px;border:1px solid #cbd5e1;font-size:0.76rem;">
                       <span style="color:#64748b;display:block;font-size:0.66rem;">PAGO PROMEDIO VS. INDAP</span>
                       <strong style="color:${r.ticketNum >= promNacional ? "#15803d" : "#b45309"};">${r.ticketStr} (${sign}${diffProm}%)</strong>
                     </div>
@@ -1650,73 +1657,50 @@ initGovMap();
         }).join("")}
       </div>
     `;
-    // Eventos de cambio de métrica (con stopPropagation para que no dispare Restablecer)
-    document.getElementById("btnModePagos").onclick = (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      metricMode = "pagos";
-      renderEstacion03Pro();
-    };
-    document.getElementById("btnModeTicket").onclick = (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      metricMode = "ticket";
-      renderEstacion03Pro();
-    };
 
-    // Eventos del acordeón: abre la seleccionada y cierra las demás
-    oldBarsWrap.querySelectorAll(".indap-bar-head").forEach(head => {
+    proBox.querySelectorAll("button[data-mode]").forEach(btn => {
+      btn.onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        metricMode = btn.dataset.mode;
+        renderEstacion03Pro();
+      };
+    });
+
+    proBox.querySelectorAll(".indap-bar-head").forEach(head => {
       head.onclick = (e) => {
         e.stopPropagation();
         const card = head.parentElement;
         const clickedCod = card.dataset.cod;
         const wasOpen = card.classList.contains("open");
-
-        oldBarsWrap.querySelectorAll(".indap-bar-item").forEach(el => el.classList.remove("open"));
-        if (!wasOpen) {
-          card.classList.add("open");
-          openCod = clickedCod;
-        } else {
-          openCod = null;
-        }
-
-        rows.forEach(r => {
-          if (r.cod === openCod) r.tr.style.backgroundColor = "#fefce8";
-          else r.tr.style.removeProperty("background-color");
-        });
+        proBox.querySelectorAll(".indap-bar-item").forEach(el => el.classList.remove("open"));
+        if (!wasOpen) { card.classList.add("open"); openCod = clickedCod; }
+        else { openCod = null; }
       };
     });
   }
 
-  // Asegurar que al apretar "Restablecer" o filtrar jamás vuelva el gráfico verde viejo
-  const forceRefreshPro = () => {
-    setTimeout(renderEstacion03Pro, 30);
-    setTimeout(renderEstacion03Pro, 160);
+  const refreshPro = () => {
+    setTimeout(renderEstacion03Pro, 20);
+    setTimeout(renderEstacion03Pro, 140);
   };
 
-  step3.addEventListener("input", (e) => {
-    if (e.target.matches("input")) forceRefreshPro();
-  });
-  step3.addEventListener("change", (e) => {
-    if (e.target.matches("select")) forceRefreshPro();
-  });
+  step3.addEventListener("input", (e) => { if (e.target.matches("input")) refreshPro(); });
+  step3.addEventListener("change", (e) => { if (e.target.matches("select")) refreshPro(); });
   step3.addEventListener("click", (e) => {
     if (e.target.matches("button") && !e.target.classList.contains("indap-mode-btn")) {
       metricMode = "pagos";
       openCod = "009";
-      forceRefreshPro();
+      refreshPro();
     }
   });
 
   document.addEventListener("click", (e) => {
-    if (e.target.closest(".pill[data-step='3']") || e.target.id === "nextBtn" || e.target.id === "prevBtn") {
-      forceRefreshPro();
-    }
+    if (e.target.closest(".pill[data-step='3']") || e.target.id === "nextBtn" || e.target.id === "prevBtn") refreshPro();
   });
 
-  setTimeout(renderEstacion03Pro, 250);
+  setTimeout(renderEstacion03Pro, 200);
 })();
-
 
 </script>
 </body>
