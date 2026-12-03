@@ -1750,33 +1750,75 @@ initGovMap();
     setTimeout(aplicarOrdenSelect, 180);
   });
 })();
-/* === EXPERIENCIA WEB CONTINUA EN CELULARES (OCULTA BOTONES DE DIAPOSITIVAS EN MÓVIL) === */
-(function webContinuaCelular() {
-  if (!document.getElementById("mobile-web-css")) {
+/* === NAVEGACIÓN MÓVIL COMPACTA: FLECHAS ABAJO + BARRA DESPLEGABLE QUE NO TAPA === */
+(function navegacionMovilLimpia() {
+  if (!document.getElementById("mobile-nav-css")) {
     const st = document.createElement("style");
-    st.id = "mobile-web-css";
+    st.id = "mobile-nav-css";
     st.textContent = `
       @media (max-width: 768px) {
-        /* Ocultar barra de botones de estaciones, botón de modo y pie de diapositivas en celular */
-        #navPills, #toggleModeBtn, .deck-footer, footer.deck-footer {
+        /* Despegar la barra superior para que suba con el scroll y no tape el contenido */
+        header, .topbar, .sticky-nav, nav {
+          position: relative !important;
+          top: auto !important;
+        }
+        /* Ocultar botón "Ver Todo Continuo" en celular */
+        #toggleModeBtn {
           display: none !important;
         }
-        /* Mostrar todas las secciones como página web continua con separación limpia */
-        main .slide {
-          display: block !important;
-          opacity: 1 !important;
-          margin-bottom: 26px !important;
-          padding-bottom: 22px !important;
-          border-bottom: 2px solid #e2e8f0 !important;
+        /* Barra de botones colapsable en móvil */
+        #navPills.mobile-collapsed {
+          display: none !important;
         }
-        /* Ajustar margen inferior del pie institucional en celular ya que no hay barra flotante */
-        main.container + div > div {
-          margin-bottom: 20px !important;
+        #mobileMenuToggle {
+          display: flex !important;
+          align-items: center;
+          justify-content: space-between;
+          width: 100%;
+          padding: 9px 14px;
+          margin-top: 8px;
+          background: #0f2942;
+          color: #ffffff;
+          border: none;
+          border-radius: 10px;
+          font-size: 0.82rem;
+          font-weight: 700;
+          cursor: pointer;
         }
+      }
+      @media (min-width: 769px) {
+        #mobileMenuToggle { display: none !important; }
       }
     `;
     document.head.appendChild(st);
   }
+
+  const navPills = document.getElementById("navPills");
+  if (!navPills || document.getElementById("mobileMenuToggle")) return;
+
+  // Iniciar colapsada en celular para dejar la pantalla limpia
+  if (window.innerWidth <= 768) {
+    navPills.classList.add("mobile-collapsed");
+  }
+
+  const btnMenu = document.createElement("button");
+  btnMenu.type = "button";
+  btnMenu.id = "mobileMenuToggle";
+  btnMenu.innerHTML = `<span>☰ Índice de Estaciones (00 – 08)</span><span>▼</span>`;
+  navPills.parentElement.insertBefore(btnMenu, navPills);
+
+  btnMenu.onclick = () => {
+    const collapsed = navPills.classList.toggle("mobile-collapsed");
+    btnMenu.querySelector("span:last-child").textContent = collapsed ? "▼" : "▲";
+  };
+
+  // Cerrar el menú automáticamente al elegir una estación en el celular
+  navPills.addEventListener("click", (e) => {
+    if (window.innerWidth <= 768 && e.target.classList.contains("pill")) {
+      navPills.classList.add("mobile-collapsed");
+      btnMenu.querySelector("span:last-child").textContent = "▼";
+    }
+  });
 })();
 
 </script>
