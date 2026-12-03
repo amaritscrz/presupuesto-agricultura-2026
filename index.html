@@ -2219,6 +2219,18 @@ initGovMap();
   renderBarrasTerritorio();
   window.actualizarDueloMinagri();
   sincronizarEstaciones10();
+    // Actualizar títulos 06 a 09 y badges automáticamente
+  const renombre = { "05 ·": "06 ·", "06 ·": "07 ·", "07 ·": "08 ·", "08 ·": "09 ·" };
+  document.querySelectorAll("main .slide h2").forEach(h2 => {
+    for (const [viejo, nuevo] of Object.entries(renombre)) {
+      if (h2.textContent.startsWith(viejo)) h2.textContent = h2.textContent.replace(viejo, nuevo);
+    }
+  });
+  document.querySelectorAll("main .slide").forEach((s, i, arr) => {
+    const b = s.querySelector(".step-badge");
+    if (b) b.textContent = `Estación ${i + 1} de ${arr.length}`;
+  });
+
 })();
 
 </script>
