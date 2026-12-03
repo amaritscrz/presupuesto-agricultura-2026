@@ -1750,6 +1750,34 @@ initGovMap();
     setTimeout(aplicarOrdenSelect, 180);
   });
 })();
+/* === EXPERIENCIA WEB CONTINUA EN CELULARES (OCULTA BOTONES DE DIAPOSITIVAS EN MÓVIL) === */
+(function webContinuaCelular() {
+  if (!document.getElementById("mobile-web-css")) {
+    const st = document.createElement("style");
+    st.id = "mobile-web-css";
+    st.textContent = `
+      @media (max-width: 768px) {
+        /* Ocultar barra de botones de estaciones, botón de modo y pie de diapositivas en celular */
+        #navPills, #toggleModeBtn, .deck-footer, footer.deck-footer {
+          display: none !important;
+        }
+        /* Mostrar todas las secciones como página web continua con separación limpia */
+        main .slide {
+          display: block !important;
+          opacity: 1 !important;
+          margin-bottom: 26px !important;
+          padding-bottom: 22px !important;
+          border-bottom: 2px solid #e2e8f0 !important;
+        }
+        /* Ajustar margen inferior del pie institucional en celular ya que no hay barra flotante */
+        main.container + div > div {
+          margin-bottom: 20px !important;
+        }
+      }
+    `;
+    document.head.appendChild(st);
+  }
+})();
 
 </script>
 </body>
