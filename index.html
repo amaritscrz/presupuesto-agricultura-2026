@@ -2283,24 +2283,14 @@ initGovMap();
       .join("");
   }
 
-  // 5. Escribir los números reales de forma directa y estática (sin animación)
-  function pintarNumerosFijos() {
-    const elRival = document.getElementById("rival-pagos");
-    const elRatio = document.getElementById("duelo-ratio");
-    if (elRival && elRival.dataset.target) {
-      elRival.textContent = "$" + Number(elRival.dataset.target).toLocaleString("es-CL") + " MM";
-    }
-    if (elRatio && elRatio.dataset.target) {
-      elRatio.textContent = Number(elRatio.dataset.target).toLocaleString("es-CL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "x";
-    }
-  }
-
+  // 5. Actualizar tarjetas al instante al cambiar cualquier ministerio en el selector
   window.actualizarDueloMinagri = function() {
     const sel = document.getElementById("select-rival");
     if (!sel) return;
     const cod = sel.value;
     const agro = MINISTERIOS_CSV["13"];
     const rival = MINISTERIOS_CSV[cod] || MINISTERIOS_CSV["07"];
+
     const pagosRivalMM = Math.round(rival.pagos / 1e6);
     const partRival = ((rival.pagos / TOTAL_ESTADO_CSV) * 100).toFixed(2).replace(".", ",");
     const ticketAgro = (agro.pagos / agro.tx / 1e6).toFixed(2).replace(".", ",");
@@ -2308,9 +2298,9 @@ initGovMap();
     const ratio = agro.pagos / rival.pagos;
 
     document.getElementById("rival-title").textContent = `🏛 ${rival.nombre} (P.${cod}) — Pagos`;
+    document.getElementById("rival-pagos").textContent = "$" + pagosRivalMM.toLocaleString("es-CL") + " MM";
     document.getElementById("rival-sub").innerHTML = `<strong>${partRival}%</strong> del Estado · <strong>${rival.areas} áreas</strong> operativas`;
-    document.getElementById("rival-pagos").dataset.target = pagosRivalMM;
-    document.getElementById("duelo-ratio").dataset.target = ratio.toFixed(2);
+    document.getElementById("duelo-ratio").textContent = ratio.toLocaleString("es-CL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "x";
 
     const comparacionTexto = ratio >= 1
       ? `Minagri ejecuta <strong>${ratio.toFixed(2).replace(".", ",")} veces</strong> lo pagado por ${rival.nombre}.`
@@ -2318,9 +2308,11 @@ initGovMap();
 
     document.getElementById("duelo-detalle").innerHTML =
       `${comparacionTexto}<br>Ticket promedio: <strong>$${ticketAgro}M</strong> (Agro) vs. <strong>$${ticketRival}M</strong> (Rival).`;
-
-    pintarNumerosFijos();
   };
+
+  if (selRival) {
+    selRival.addEventListener("change", window.actualizarDueloMinagri);
+  }
 
   function renderBarrasTerritorio() {
     const cont = document.getElementById("barras-territorio");
