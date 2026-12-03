@@ -614,9 +614,50 @@
       </div>
       <div class="info-card gold">
         <h4>Multiplicador Keynesiano (Economía Abierta)</h4>
-        <p style="font-size:0.86rem; font-family:monospace; background:#f1f5f9; padding:0.45rem; border-radius:6px;">α_G = 1 / [1 - c(1 - t) + m] &nbsp;|&nbsp; α_TR = c / [1 - c(1 - t) + m]</p>
-        <p style="font-size:0.86rem;">Cerrar la brecha de pagos hacia el 75% genera un impulso potencial <strong>ΔY = α · ΔPagos</strong>. <em>Límite macroeconómico:</em> Predominan transferencias y préstamos (donde α_TR &lt; α_G), existen filtraciones hacia importaciones de maquinaria/fertilizantes (<em>m</em>) y posibles rezagos de caja o efectos desplazamiento (<em>crowding-out</em>).</p>
-      </div>
+
+        <!-- Fórmulas matemáticas reales con fracciones y subíndices -->
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-around; align-items:center; gap:1rem; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:0.75rem 1rem; margin:0.6rem 0; font-family:'Cambria Math', 'Times New Roman', Georgia, serif; font-size:1.05rem; color:#0f172a;">
+          <div style="display:flex; align-items:center; gap:0.45rem;">
+            <span><i>&alpha;</i><sub>G</sub> =</span>
+            <span style="display:inline-flex; flex-direction:column; align-items:center; text-align:center; line-height:1.15;">
+              <span style="border-bottom:1.5px solid #0f172a; padding:0 0.4rem 2px;">1</span>
+              <span style="padding-top:2px;">1 &minus; <i>c</i>(1 &minus; <i>t</i>) + <i>m</i></span>
+            </span>
+          </div>
+          <div style="width:1px; height:34px; background:#cbd5e1;"></div>
+          <div style="display:flex; align-items:center; gap:0.45rem;">
+            <span><i>&alpha;</i><sub>TR</sub> =</span>
+            <span style="display:inline-flex; flex-direction:column; align-items:center; text-align:center; line-height:1.15;">
+              <span style="border-bottom:1.5px solid #0f172a; padding:0 0.4rem 2px;"><i>c</i></span>
+              <span style="padding-top:2px;">1 &minus; <i>c</i>(1 &minus; <i>t</i>) + <i>m</i></span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Panel interactivo de parámetros macroeconómicos -->
+        <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:0.7rem 0.85rem; margin-bottom:0.65rem; font-size:0.82rem;">
+          <div style="font-weight:700; color:#166534; margin-bottom:0.45rem;">🎛️ Simula los parámetros macroeconómicos en vivo:</div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:0.55rem;">
+            <div>
+              <label for="param-c" style="display:flex; justify-content:space-between; font-weight:600;"><span>Consumo (<i>c</i>):</span><strong id="val-c">0,75</strong></label>
+              <input type="range" id="param-c" min="0.40" max="0.90" step="0.05" value="0.75" style="width:100%;">
+            </div>
+            <div>
+              <label for="param-t" style="display:flex; justify-content:space-between; font-weight:600;"><span>Impuestos (<i>t</i>):</span><strong id="val-t">0,20</strong></label>
+              <input type="range" id="param-t" min="0.10" max="0.35" step="0.05" value="0.20" style="width:100%;">
+            </div>
+            <div>
+              <label for="param-m" style="display:flex; justify-content:space-between; font-weight:600;"><span>Importac. (<i>m</i>):</span><strong id="val-m">0,25</strong></label>
+              <input type="range" id="param-m" min="0.10" max="0.45" step="0.05" value="0.25" style="width:100%;">
+            </div>
+          </div>
+          <div id="resultado-multiplicador" style="margin-top:0.55rem; padding-top:0.5rem; border-top:1px dashed #86efac; color:#0f172a; line-height:1.45;"></div>
+        </div>
+
+        <p style="margin:0; font-size:0.84rem; color:#334155;">
+          <strong>Límite macroeconómico:</strong> Predominan transferencias y capital (donde <i>&alpha;</i><sub>TR</sub> &lt; <i>&alpha;</i><sub>G</sub>), existen filtraciones hacia importaciones de maquinaria/fertilizantes (<i>m</i>) y posibles rezagos de caja o efectos desplazamiento (<em>crowding-out</em>).
+        </p>
+
     </div>
   </section>
 <section class="slide" id="step-5">
@@ -2877,6 +2918,87 @@ initGovMap();
   })();
 
 })();
+  // === MEJORA ESTACIÓN 06: SIMULADOR INTERACTIVO MULTIPLICADOR Y ESCENARIOS ===
+  (function() {
+    const inpC = document.getElementById("param-c");
+    const inpT = document.getElementById("param-t");
+    const inpM = document.getElementById("param-m");
+    const boxRes = document.getElementById("resultado-multiplicador");
+    if (!inpC || !inpT || !inpM || !boxRes) return;
+
+    // 1. Agregar botones de escenarios rápidos y barra visual en la toolbar superior del simulador
+    const stepSim = inpC.closest(".slide");
+    const toolbar = stepSim ? stepSim.querySelector(".toolbar") : null;
+    if (toolbar && !toolbar.querySelector(".escenarios-rapidos")) {
+      const wrapBtns = document.createElement("div");
+      wrapBtns.className = "escenarios-rapidos";
+      wrapBtns.style.cssText = "display:flex; flex-wrap:wrap; gap:0.35rem; align-items:center; width:100%; padding-top:0.45rem; border-top:1px dashed #cbd5e1; margin-top:0.25rem;";
+      wrapBtns.innerHTML = `
+        <span style="font-size:0.78rem; font-weight:700; color:#475569;">Escenarios rápidos:</span>
+        <button type="button" class="btn-sec" data-meta="65" style="font-size:0.76rem; padding:0.25rem 0.6rem;">Conservador (65%)</button>
+        <button type="button" class="btn-sec" data-meta="75" style="font-size:0.76rem; padding:0.25rem 0.6rem; border-color:#003366; color:#003366;">Referente 3 Trim. (75%)</button>
+        <button type="button" class="btn-sec" data-meta="100" style="font-size:0.76rem; padding:0.25rem 0.6rem; border-color:#16a34a; color:#166534;">Ejecución Total (100%)</button>
+      `;
+      toolbar.appendChild(wrapBtns);
+
+      wrapBtns.querySelectorAll("button[data-meta]").forEach(b => {
+        b.addEventListener("click", () => {
+          const val = b.dataset.meta;
+          toolbar.querySelectorAll("input").forEach(inp => {
+            inp.value = val;
+            inp.dispatchEvent(new Event("input", { bubbles: true }));
+            inp.dispatchEvent(new Event("change", { bubbles: true }));
+          });
+          setTimeout(calcularMultiplicadorEnVivo, 40);
+        });
+      });
+    }
+
+    // 2. Calcular multiplicadores y efecto sobre el PIB (ΔY) en tiempo real
+    function calcularMultiplicadorEnVivo() {
+      const c = parseFloat(inpC.value);
+      const t = parseFloat(inpT.value);
+      const m = parseFloat(inpM.value);
+
+      document.getElementById("val-c").textContent = c.toFixed(2).replace(".", ",");
+      document.getElementById("val-t").textContent = t.toFixed(2).replace(".", ",");
+      document.getElementById("val-m").textContent = m.toFixed(2).replace(".", ",");
+
+      const denom = 1 - c * (1 - t) + m;
+      const alphaG = 1 / denom;
+      const alphaTR = c / denom;
+
+      // Leer la brecha actual de la 4ta tarjeta KPI del simulador (DIFERENCIA)
+      let brechaPesos = 0;
+      if (stepSim) {
+        const kpis = stepSim.querySelectorAll(".kpi .val");
+        if (kpis.length >= 4) {
+          const raw = kpis[3].textContent.replace(/[^0-9-]/g, "");
+          brechaPesos = parseInt(raw, 10) || 0;
+        }
+      }
+
+      const signo = brechaPesos >= 0 ? "+" : "−";
+      const absBrecha = Math.abs(brechaPesos);
+      const deltaY_TR = Math.round(absBrecha * alphaTR);
+      const deltaY_G = Math.round(absBrecha * alphaG);
+
+      boxRes.innerHTML = `
+        <div>• Multiplicadores resultantes: <strong><i>&alpha;</i><sub>G</sub> = ${alphaG.toFixed(2).replace(".", ",")}</strong> &nbsp;|&nbsp; <strong><i>&alpha;</i><sub>TR</sub> = ${alphaTR.toFixed(2).replace(".", ",")}</strong></div>
+        <div>• Impulso estimado sobre PIB (<i>&Delta;Y</i> = <i>&alpha;</i><sub>TR</sub> &middot; <i>&Delta;Pagos</i>): <strong style="color:#15803d;">${signo}$${deltaY_TR.toLocaleString("es-CL")}</strong> <span style="color:#475569;">(hasta ${signo}$${deltaY_G.toLocaleString("es-CL")} si fuera 100% gasto directo <i>G</i>)</span></div>
+      `;
+    }
+
+    [inpC, inpT, inpM].forEach(el => el.addEventListener("input", calcularMultiplicadorEnVivo));
+    if (stepSim) {
+      stepSim.querySelectorAll("select, input").forEach(el => {
+        el.addEventListener("input", () => setTimeout(calcularMultiplicadorEnVivo, 30));
+        el.addEventListener("change", () => setTimeout(calcularMultiplicadorEnVivo, 30));
+      });
+    }
+
+    calcularMultiplicadorEnVivo();
+  })();
 
 </script>
 </body>
