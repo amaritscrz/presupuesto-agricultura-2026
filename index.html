@@ -557,93 +557,6 @@
     </div>
   </div>
 </section>
-  <section class="slide" id="step-comp">
-  <div class="slide-head">
-    <h2>05 · Comparación del Minagri v/s los demás Ministerios</h2>
-    <span class="step-badge">Estación 6 de 10</span>
-  </div>
-  <p>Contraste de escala presupuestaria, presencia territorial y ticket por transacción frente al resto del Gobierno Central (CSV al 30/09/2026; Universo = 31 Partidas).</p>
-
-  <div class="comp-wrapper">
-    <div class="duelo-header">
-      <div>
-        <strong>⚔️ Duelo Directo 1 vs. 1:</strong>
-        <span style="color:#475569; font-size:0.9rem;">Compara Agricultura (Partida 13) contra cualquier ministerio</span>
-      </div>
-      <div>
-        <label for="select-rival" style="font-size:0.84rem; font-weight:700;">Comparar con: </label>
-        <select id="select-rival" class="duelo-select" onchange="actualizarDueloMinagri()">
-          <option value="12">Ministerio de Obras Públicas (Partida 12)</option>
-          <option value="07" selected>Ministerio de Economía, Fomento y Turismo (Partida 07)</option>
-          <option value="25">Ministerio del Medio Ambiente (Partida 25)</option>
-          <option value="17">Ministerio de Minería (Partida 17)</option>
-          <option value="24">Ministerio de Energía (Partida 24)</option>
-          <option value="21">Ministerio de Desarrollo Social (Partida 21)</option>
-          <option value="16">Ministerio de Salud (Partida 16)</option>
-          <option value="09">Ministerio de Educación (Partida 09)</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="duelo-cards-grid">
-      <div class="stat-card agro">
-        <div class="stat-label">🌱 Minagri (Partida 13) — Pagos</div>
-        <div class="stat-num count-up" data-target="593049" data-prefix="$" data-suffix=" MM">$0 MM</div>
-        <div class="stat-sub"><strong>0,94%</strong> del gasto pagado del Estado · <strong>106 áreas</strong> operativas</div>
-      </div>
-
-      <div class="stat-card rival">
-        <div class="stat-label" id="rival-title">🏛 Ministerio Rival — Pagos</div>
-        <div class="stat-num count-up" id="rival-pagos" data-target="0" data-prefix="$" data-suffix=" MM">$0 MM</div>
-        <div class="stat-sub" id="rival-sub">—</div>
-      </div>
-
-      <div class="stat-card diff">
-        <div class="stat-label">⚖️ Relación de Escala y Ticket</div>
-        <div class="stat-num count-up" id="duelo-ratio" data-target="0" data-decimals="2" data-suffix="x">0,00x</div>
-        <div class="stat-sub" id="duelo-detalle">—</div>
-      </div>
-    </div>
-
-    <div class="bar-chart-box">
-      <h3 style="margin-top:0; font-size:1.05rem; color:var(--ucn-blue);">📍 Ranking de Capilaridad Territorial (Top Ministerios por Áreas Pagadoras en el CSV)</h3>
-      <p style="font-size:0.85rem; color:#475569; margin-bottom:1rem;">
-        Aunque Minagri representa menos del 1% del gasto fiscal, es el <strong>4° ministerio con mayor despliegue de oficinas/áreas pagadoras</strong> en el territorio nacional (106 unidades entre INDAP, SAG y CONAF).
-      </p>
-      <div id="barras-territorio"></div>
-    </div>
-
-    <div>
-      <h3 style="font-size:1.05rem; margin-bottom:0.6rem; color:var(--ucn-blue);">🏭 Clúster de Fomento Productivo y Recursos Naturales (Comparación entre Pares)</h3>
-      <div class="cluster-grid">
-        <div class="cluster-item highlight">
-          <div class="stat-label">Partida 13 · Agricultura</div>
-          <div class="stat-num count-up" style="font-size:1.35rem;" data-target="593049" data-prefix="$" data-suffix=" MM">$0 MM</div>
-          <div class="stat-sub">46.774 transacciones · Ticket: <strong>$12,68M</strong> · 106 áreas</div>
-        </div>
-        <div class="cluster-item">
-          <div class="stat-label">Partida 07 · Economía</div>
-          <div class="stat-num count-up" style="font-size:1.35rem;" data-target="323251" data-prefix="$" data-suffix=" MM">$0 MM</div>
-          <div class="stat-sub">69.088 transacciones · Ticket: <strong>$4,68M</strong> · 64 áreas</div>
-        </div>
-        <div class="cluster-item">
-          <div class="stat-label">Partida 25 · Medio Ambiente</div>
-          <div class="stat-num count-up" style="font-size:1.35rem;" data-target="57364" data-prefix="$" data-suffix=" MM">$0 MM</div>
-          <div class="stat-sub">16.382 transacciones · Ticket: <strong>$3,50M</strong> · 36 áreas</div>
-        </div>
-        <div class="cluster-item">
-          <div class="stat-label">Partida 17 · Minería</div>
-          <div class="stat-num count-up" style="font-size:1.35rem;" data-target="41597" data-prefix="$" data-suffix=" MM">$0 MM</div>
-          <div class="stat-sub">12.780 transacciones · Ticket: <strong>$3,25M</strong> · 17 áreas</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="macro-callout">
-      <strong>💡 Lectura Macroeconómica (Criterios B1 y C1):</strong> Un mayor volumen de pagos no implica mayor eficiencia institucional, sino distinta naturaleza económica del gasto. Mientras carteras sociales como <em>Salud</em> ($11,83 billones) o <em>Educación</em> ($11,43 billones) ejecutan transferencias masivas continuas (Subt. 24) y dotaciones gigantescas (Subt. 21), el <strong>Ministerio de Agricultura</strong> combina bienes públicos sanitarios y forestales de alta ejecución (SAG/CONAF) con subsidios de inversión de capital (riego en CNR) sujetos a ciclos estacionales y recepción de obras.
-    </div>
-  </div>
-</section>
 
   <section class="slide" id="step-4">
     <div class="slide-head">
@@ -2073,31 +1986,28 @@ initGovMap();
     }
   });
 })();
-// === LÓGICA ESTACIÓN 05: COMPARACIÓN INTERMINISTERIAL Y EFECTO CASCADA ===
+// === ESCUDO DE NAVEGACIÓN: CADA BOTÓN ABRE SU CONTENIDO EXACTO ===
 (function() {
-  const MINISTERIOS_CSV = {
-    "13": { nombre: "Min. de Agricultura", pagos: 593048850164, tx: 46774, areas: 106 },
-    "07": { nombre: "Min. de Economía", pagos: 323251073882, tx: 69088, areas: 64 },
-    "12": { nombre: "Min. de Obras Públicas", pagos: 2889553870822, tx: 7742, areas: 6 },
-    "25": { nombre: "Min. del Medio Ambiente", pagos: 57364015403, tx: 16382, areas: 36 },
-    "17": { nombre: "Min. de Minería", pagos: 41596783281, tx: 12780, areas: 17 },
-    "24": { nombre: "Min. de Energía", pagos: 88688970627, tx: 12820, areas: 7 },
-    "21": { nombre: "Min. de Desarrollo Social", pagos: 731654809644, tx: 100353, areas: 86 },
-    "16": { nombre: "Min. de Salud", pagos: 11834598515250, tx: 1295341, areas: 193 },
-    "09": { nombre: "Min. de Educación", pagos: 11430381371232, tx: 686495, areas: 147 }
+  // 1. Eliminar cualquier copia duplicada de la estación de comparación
+  const comps = document.querySelectorAll("#step-comp");
+  for (let i = 1; i < comps.length; i++) comps[i].remove();
+
+  // 2. Renombrar los títulos h2 de las últimas 4 estaciones para que coincidan con el menú
+  const mapaTitulos = {
+    "05 · Simulador": "06 · Simulador",
+    "06 · Financiamiento": "07 · Financiamiento",
+    "07 · Tres Hallazgos": "08 · Tres Hallazgos",
+    "08 · Datos": "09 · Datos"
   };
-  const TOTAL_ESTADO_CSV = 63424620118492;
+  document.querySelectorAll("main .slide h2").forEach(h2 => {
+    for (const [viejo, nuevo] of Object.entries(mapaTitulos)) {
+      if (h2.textContent.includes(viejo)) {
+        h2.textContent = h2.textContent.replace(viejo, nuevo);
+      }
+    }
+  });
 
-  const TOP_AREAS = [
-    { nombre: "1. Min. de Salud", areas: 193, agro: false },
-    { nombre: "2. Min. de Educación", areas: 147, agro: false },
-    { nombre: "3. Min. de Justicia y DD.HH.", areas: 129, agro: false },
-    { nombre: "4. Min. de Agricultura (P.13)", areas: 106, agro: true },
-    { nombre: "5. Min. de Desarrollo Social", areas: 86, agro: false },
-    { nombre: "6. Min. del Trabajo y Prev.", areas: 73, agro: false },
-    { nombre: "7. Min. de Economía", areas: 64, agro: false }
-  ];
-
+  // 3. Animación en cascada de números
   function animarNumero(el, target, prefix = "", suffix = "", decimals = 0, duration = 950) {
     const startTime = performance.now();
     function step(now) {
@@ -2122,6 +2032,29 @@ initGovMap();
       setTimeout(() => animarNumero(el, target, prefix, suffix, decimals, 1000), idx * 120);
     });
   };
+
+  const MINISTERIOS_CSV = {
+    "13": { nombre: "Min. de Agricultura", pagos: 593048850164, tx: 46774, areas: 106 },
+    "07": { nombre: "Min. de Economía", pagos: 323251073882, tx: 69088, areas: 64 },
+    "12": { nombre: "Min. de Obras Públicas", pagos: 2889553870822, tx: 7742, areas: 6 },
+    "25": { nombre: "Min. del Medio Ambiente", pagos: 57364015403, tx: 16382, areas: 36 },
+    "17": { nombre: "Min. de Minería", pagos: 41596783281, tx: 12780, areas: 17 },
+    "24": { nombre: "Min. de Energía", pagos: 88688970627, tx: 12820, areas: 7 },
+    "21": { nombre: "Min. de Desarrollo Social", pagos: 731654809644, tx: 100353, areas: 86 },
+    "16": { nombre: "Min. de Salud", pagos: 11834598515250, tx: 1295341, areas: 193 },
+    "09": { nombre: "Min. de Educación", pagos: 11430381371232, tx: 686495, areas: 147 }
+  };
+  const TOTAL_ESTADO_CSV = 63424620118492;
+
+  const TOP_AREAS = [
+    { nombre: "1. Min. de Salud", areas: 193, agro: false },
+    { nombre: "2. Min. de Educación", areas: 147, agro: false },
+    { nombre: "3. Min. de Justicia y DD.HH.", areas: 129, agro: false },
+    { nombre: "4. Min. de Agricultura (P.13)", areas: 106, agro: true },
+    { nombre: "5. Min. de Desarrollo Social", areas: 86, agro: false },
+    { nombre: "6. Min. del Trabajo y Prev.", areas: 73, agro: false },
+    { nombre: "7. Min. de Economía", areas: 64, agro: false }
+  ];
 
   window.actualizarDueloMinagri = function() {
     const sel = document.getElementById("select-rival");
@@ -2171,66 +2104,105 @@ initGovMap();
     }, 150);
   }
 
-  function sincronizarEstaciones10() {
-    const slides = Array.from(document.querySelectorAll("main .slide"));
-    const pills = Array.from(document.querySelectorAll("#navPills .pill"));
-    if (slides.length !== 10 || pills.length !== 10) return;
+  // 4. Mapeo exacto por orden visual de las secciones reales en <main>
+  const slides = Array.from(document.querySelectorAll("main > section.slide"));
+  const pills = Array.from(document.querySelectorAll("#navPills .pill"));
+  const total = slides.length;
 
-    function activarIndice(idx) {
-      if (idx < 0 || idx >= slides.length) return;
-      slides.forEach((s, i) => s.classList.toggle("active", i === idx));
-      pills.forEach((p, i) => p.classList.toggle("active", i === idx));
-      const prog = document.getElementById("progBar");
-      if (prog) prog.style.width = (((idx + 1) / slides.length) * 100) + "%";
-      const badge = slides[idx].querySelector(".step-badge");
-      if (badge) badge.textContent = `Estación ${idx + 1} de ${slides.length}`;
-      if (slides[idx].id === "step-comp") {
-        renderBarrasTerritorio();
-        window.dispararCascadaEstacion05();
+  slides.forEach((s, i) => {
+    const b = s.querySelector(".step-badge");
+    if (b) b.textContent = `Estación ${i + 1} de ${total}`;
+  });
+
+  function abrirEstacionExacta(idx) {
+    if (idx < 0 || idx >= total) return;
+
+    slides.forEach((s, i) => {
+      if (i === idx) {
+        s.classList.add("active");
+        s.style.display = "block";
+      } else {
+        s.classList.remove("active");
+        s.style.display = "";
       }
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    pills.forEach((pill, i) => {
-      pill.onclick = (e) => {
-        e.stopImmediatePropagation();
-        activarIndice(i);
-      };
     });
 
-    const prevBtn = document.getElementById("prevBtn");
-    const nextBtn = document.getElementById("nextBtn");
-    if (prevBtn) {
-      prevBtn.onclick = (e) => {
-        e.stopImmediatePropagation();
-        const curr = slides.findIndex(s => s.classList.contains("active"));
-        if (curr > 0) activarIndice(curr - 1);
-      };
+    pills.forEach((p, i) => p.classList.toggle("active", i === idx));
+
+    const prog = document.getElementById("progBar");
+    if (prog) prog.style.width = (((idx + 1) / total) * 100) + "%";
+
+    const footerSpan = document.querySelector(".deck-controls span");
+    if (footerSpan) {
+      footerSpan.textContent = `Estación ${idx + 1} de ${total} · Usa ← → o los botones Siguiente ›`;
     }
-    if (nextBtn) {
-      nextBtn.onclick = (e) => {
-        e.stopImmediatePropagation();
-        const curr = slides.findIndex(s => s.classList.contains("active"));
-        if (curr < slides.length - 1) activarIndice(curr + 1);
-      };
+
+    const btnMenu = document.getElementById("universalMenuToggle");
+    if (btnMenu && pills[idx]) {
+      btnMenu.querySelector("span:first-child").textContent = `☰ Estación: ${pills[idx].textContent.trim()}`;
     }
+
+    if (slides[idx].id === "step-comp") {
+      renderBarrasTerritorio();
+      window.dispararCascadaEstacion05();
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
+
+  // Interceptar clics en fase de captura (true) para bloquear el script antiguo
+  document.addEventListener("click", function(e) {
+    const pill = e.target.closest("#navPills .pill");
+    if (pill) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const idx = pills.indexOf(pill);
+      if (idx !== -1) {
+        abrirEstacionExacta(idx);
+        const navPills = document.getElementById("navPills");
+        if (navPills) navPills.classList.add("nav-collapsed");
+        const btnMenu = document.getElementById("universalMenuToggle");
+        if (btnMenu) btnMenu.querySelector("span:last-child").textContent = "▼";
+      }
+      return;
+    }
+
+    const prev = e.target.closest("#prevBtn");
+    if (prev) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const actual = slides.findIndex(s => s.classList.contains("active"));
+      if (actual > 0) abrirEstacionExacta(actual - 1);
+      return;
+    }
+
+    const next = e.target.closest("#nextBtn");
+    if (next) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const actual = slides.findIndex(s => s.classList.contains("active"));
+      if (actual < total - 1) abrirEstacionExacta(actual + 1);
+      return;
+    }
+  }, true);
+
+  // Interceptar flechas del teclado (← →)
+  document.addEventListener("keydown", function(e) {
+    if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+    if (e.key === "ArrowRight") {
+      e.stopImmediatePropagation();
+      const actual = slides.findIndex(s => s.classList.contains("active"));
+      if (actual < total - 1) abrirEstacionExacta(actual + 1);
+    } else if (e.key === "ArrowLeft") {
+      e.stopImmediatePropagation();
+      const actual = slides.findIndex(s => s.classList.contains("active"));
+      if (actual > 0) abrirEstacionExacta(actual - 1);
+    }
+  }, true);
 
   renderBarrasTerritorio();
   window.actualizarDueloMinagri();
-  sincronizarEstaciones10();
-    // Actualizar títulos 06 a 09 y badges automáticamente
-  const renombre = { "05 ·": "06 ·", "06 ·": "07 ·", "07 ·": "08 ·", "08 ·": "09 ·" };
-  document.querySelectorAll("main .slide h2").forEach(h2 => {
-    for (const [viejo, nuevo] of Object.entries(renombre)) {
-      if (h2.textContent.startsWith(viejo)) h2.textContent = h2.textContent.replace(viejo, nuevo);
-    }
-  });
-  document.querySelectorAll("main .slide").forEach((s, i, arr) => {
-    const b = s.querySelector(".step-badge");
-    if (b) b.textContent = `Estación ${i + 1} de ${arr.length}`;
-  });
-
+  const inicio = slides.findIndex(s => s.classList.contains("active"));
+  abrirEstacionExacta(inicio >= 0 ? inicio : 0);
 })();
 
 </script>
