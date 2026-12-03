@@ -1303,20 +1303,22 @@ initGovMap();
   document.querySelectorAll(".est02-tip").forEach(el => el.remove());
   const tip = document.createElement("aside");
   tip.className = "est02-tip";
-  tip.style.cssText = "position:fixed;pointer-events:none;z-index:9999;background:#0f172a;color:#f8fafc;padding:9px 13px;border-radius:10px;font-size:0.78rem;box-shadow:0 8px 20px rgba(0,0,0,0.25);border:1px solid #334155;display:none;max-width:250px;";
+  tip.style.cssText = "position:fixed;pointer-events:none;z-index:9999;background:#fffbeb;color:#1e293b;padding:11px 15px;border-radius:12px;font-size:0.8rem;box-shadow:0 10px 25px rgba(15,23,42,0.14);border:1.5px solid #cbd5e1;display:none;max-width:265px;";
   document.body.appendChild(tip);
 
   const hideTip = () => { tip.style.display = "none"; };
   const showTip = (e, d) => {
     tip.style.display = "block";
+    tip.style.backgroundColor = d.rowBg || "#fffbeb";
     tip.style.borderColor = d.color;
-    tip.style.left = Math.min(e.clientX + 16, window.innerWidth - 270) + "px";
+    tip.style.color = "#1e293b";
+    tip.style.left = Math.min(e.clientX + 16, window.innerWidth - 280) + "px";
     tip.style.top = Math.max(e.clientY - 14, 10) + "px";
     tip.innerHTML = `
-      <div style="font-weight:800;color:${d.color};margin-bottom:3px;">● ${d.cod} · ${d.sigla} (${d.pct})</div>
-      <div>💰 Pagos: <strong>${d.pagos}</strong></div>
-      <div>🧾 Transacciones: <strong>${d.tx}</strong> (${d.areas} áreas)</div>
-      <div>🎫 Ticket prom.: <strong>${d.ticket}</strong></div>
+      <div style="font-weight:800;color:${d.color};margin-bottom:5px;font-size:0.84rem;">● ${d.cod} · ${d.sigla} (${d.pct})</div>
+      <div style="color:#334155;margin-bottom:2px;">💰 Pagos: <strong style="color:#0f172a;">${d.pagos}</strong></div>
+      <div style="color:#334155;margin-bottom:2px;">🧾 Transacciones: <strong style="color:#0f172a;">${d.tx}</strong> (${d.areas} áreas)</div>
+      <div style="color:#334155;">🎫 Ticket prom.: <strong style="color:#0f172a;">${d.ticket}</strong></div>
     `;
   };
 
@@ -1700,6 +1702,53 @@ initGovMap();
   });
 
   setTimeout(renderEstacion03Pro, 200);
+})();
+/* === CONEXIÓN DEL SELECTOR "ORDENAR:" EN ESTACIÓN 03 === */
+(function conectarOrdenEstacion03() {
+  const step3 = document.getElementById("step-3");
+  if (!step3) return;
+  const sel = step3.querySelector("select");
+  if (!sel) return;
+
+  function aplicarOrdenSelect() {
+    const list = document.querySelector("#indapProBox > div:last-child");
+    const tbody = step3.querySelector("tbody");
+    if (!list || !tbody) return;
+
+    const mapData = {};
+    tbody.querySelectorAll("tr").forEach(tr => {
+      const c = tr.querySelectorAll("td");
+      if (c.length < 6) return;
+      const cod = c[0].textContent.trim();
+      mapData[cod] = {
+        tx: Number(c[2].textContent.replace(/[^0-9]/g, "")) || 0,
+        pagos: Number(c[3].textContent.replace(/[^0-9]/g, "")) || 0,
+        ticket: Number(c[5].textContent.replace(/[^0-9]/g, "")) || 0
+      };
+    });
+
+    const cards = Array.from(list.children);
+    const val = (sel.value + " " + sel.options[sel.selectedIndex]?.text).toLowerCase();
+
+    cards.sort((a, b) => {
+      const ca = a.dataset.cod, cb = b.dataset.cod;
+      const da = mapData[ca] || { tx: 0, pagos: 0, ticket: 0 };
+      const db = mapData[cb] || { tx: 0, pagos: 0, ticket: 0 };
+
+      if (val.includes("menor a mayor")) return da.pagos - db.pagos;
+      if (val.includes("promedio")) return db.ticket - da.ticket;
+      if (val.includes("transacciones")) return db.tx - da.tx;
+      if (val.includes("código") || val.includes("codigo")) return Number(ca) - Number(cb);
+      return db.pagos - da.pagos;
+    });
+
+    cards.forEach(card => list.appendChild(card));
+  }
+
+  sel.addEventListener("change", () => {
+    setTimeout(aplicarOrdenSelect, 50);
+    setTimeout(aplicarOrdenSelect, 180);
+  });
 })();
 
 </script>
