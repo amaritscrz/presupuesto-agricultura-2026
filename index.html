@@ -498,22 +498,23 @@
     <div class="duelo-cards-grid">
       <div class="stat-card agro">
         <div class="stat-label">🌱 Minagri (Partida 13) — Pagos</div>
-        <div class="stat-num count-up" data-target="593049" data-prefix="$" data-suffix=" MM">$0 MM</div>
+        <div class="stat-num" id="agro-pagos-fijo">$593.049 MM</div>
         <div class="stat-sub"><strong>0,94%</strong> del gasto pagado del Estado · <strong>106 áreas</strong> operativas</div>
       </div>
 
       <div class="stat-card rival">
-        <div class="stat-label" id="rival-title">🏛 Ministerio Rival — Pagos</div>
-        <div class="stat-num count-up" id="rival-pagos" data-target="0" data-prefix="$" data-suffix=" MM">$0 MM</div>
-        <div class="stat-sub" id="rival-sub">—</div>
+        <div class="stat-label" id="rival-title">🏛 Min. de Economía (P.07) — Pagos</div>
+        <div class="stat-num" id="rival-pagos">$323.251 MM</div>
+        <div class="stat-sub" id="rival-sub"><strong>0,51%</strong> del Estado · <strong>64 áreas</strong> operativas</div>
       </div>
 
       <div class="stat-card diff">
         <div class="stat-label">⚖️ Relación de Escala y Ticket</div>
-        <div class="stat-num count-up" id="duelo-ratio" data-target="0" data-decimals="2" data-suffix="x">0,00x</div>
-        <div class="stat-sub" id="duelo-detalle">—</div>
+        <div class="stat-num" id="duelo-ratio">1,83x</div>
+        <div class="stat-sub" id="duelo-detalle">Minagri ejecuta <strong>1,83 veces</strong> lo pagado por Min. de Economía.<br>Ticket promedio: <strong>$12,68M</strong> (Agro) vs. <strong>$4,68M</strong> (Rival).</div>
       </div>
     </div>
+
 
     <!-- BLOQUE 2: ÚNICO GRÁFICO (BARRAS DE COBERTURA TERRITORIAL) -->
     <div class="bar-chart-box">
@@ -530,25 +531,26 @@
       <div class="cluster-grid">
         <div class="cluster-item highlight">
           <div class="stat-label">Partida 13 · Agricultura</div>
-          <div class="stat-num count-up" style="font-size:1.35rem;" data-target="593049" data-prefix="$" data-suffix=" MM">$0 MM</div>
+          <div class="stat-num" style="font-size:1.35rem;">$593.049 MM</div>
           <div class="stat-sub">46.774 transacciones · Ticket: <strong>$12,68M</strong> · 106 áreas</div>
         </div>
         <div class="cluster-item">
           <div class="stat-label">Partida 07 · Economía</div>
-          <div class="stat-num count-up" style="font-size:1.35rem;" data-target="323251" data-prefix="$" data-suffix=" MM">$0 MM</div>
+          <div class="stat-num" style="font-size:1.35rem;">$323.251 MM</div>
           <div class="stat-sub">69.088 transacciones · Ticket: <strong>$4,68M</strong> · 64 áreas</div>
         </div>
         <div class="cluster-item">
           <div class="stat-label">Partida 25 · Medio Ambiente</div>
-          <div class="stat-num count-up" style="font-size:1.35rem;" data-target="57364" data-prefix="$" data-suffix=" MM">$0 MM</div>
+          <div class="stat-num" style="font-size:1.35rem;">$57.364 MM</div>
           <div class="stat-sub">16.382 transacciones · Ticket: <strong>$3,50M</strong> · 36 áreas</div>
         </div>
         <div class="cluster-item">
           <div class="stat-label">Partida 17 · Minería</div>
-          <div class="stat-num count-up" style="font-size:1.35rem;" data-target="41597" data-prefix="$" data-suffix=" MM">$0 MM</div>
+          <div class="stat-num" style="font-size:1.35rem;">$41.597 MM</div>
           <div class="stat-sub">12.780 transacciones · Ticket: <strong>$3,25M</strong> · 17 áreas</div>
         </div>
       </div>
+
     </div>
 
     <!-- BLOQUE 4: NOTA METODOLÓGICA Y MACROECONÓMICA -->
@@ -2283,16 +2285,14 @@ initGovMap();
 
   // 5. Escribir los números reales de forma directa y estática (sin animación)
   function pintarNumerosFijos() {
-    document.querySelectorAll("#step-comp .count-up").forEach(el => {
-      const target = parseFloat(el.dataset.target || "0");
-      const prefix = el.dataset.prefix || "";
-      const suffix = el.dataset.suffix || "";
-      const decimals = parseInt(el.dataset.decimals || "0", 10);
-      el.textContent = `${prefix}${target.toLocaleString("es-CL", {
-        minimumFractionDigits: decimals,
-        maximumFractionDigits: decimals
-      })}${suffix}`;
-    });
+    const elRival = document.getElementById("rival-pagos");
+    const elRatio = document.getElementById("duelo-ratio");
+    if (elRival && elRival.dataset.target) {
+      elRival.textContent = "$" + Number(elRival.dataset.target).toLocaleString("es-CL") + " MM";
+    }
+    if (elRatio && elRatio.dataset.target) {
+      elRatio.textContent = Number(elRatio.dataset.target).toLocaleString("es-CL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "x";
+    }
   }
 
   window.actualizarDueloMinagri = function() {
