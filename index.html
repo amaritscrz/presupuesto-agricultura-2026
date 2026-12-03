@@ -2119,21 +2119,240 @@ initGovMap();
     const cont = document.getElementById("barras-territorio");
     if (!cont) return;
     const maxAreas = 193;
-    cont.innerHTML = TOP_AREAS.map(item => `
-      <div class="bar-row" style="grid-template-columns: 200px 1fr 75px;">
-        <div class="bar-name" style="${item.agro ? 'color:#15803d;font-weight:800;' : ''}">${item.nombre}</div>
-        <div class="bar-track" style="background:#e2e8f0;height:20px;border-radius:999px;overflow:hidden;">
-          <div class="bar-fill ${item.agro ? 'is-agro' : ''}" data-width="${(item.areas / maxAreas * 100).toFixed(1)}%" style="height:100%;width:0%;border-radius:999px;transition:width 1s ease;background:${item.agro ? '#16a34a' : '#94a3b8'};"></div>
-        </div>
-        <div class="bar-val" style="${item.agro ? 'color:#15803d;font-weight:800;' : ''}">${item.areas} áreas</div>
-      </div>
-    `).join("");
 
-    setTimeout(() => {
-      cont.querySelectorAll(".bar-fill").forEach((bar, i) => {
-        setTimeout(() => { bar.style.width = bar.dataset.width; }, i * 90);
+    const HEX_DATA = [
+      {
+        cod: "16", nombre: "Min. de Salud", corto: "Salud", areas: 193, agro: false, color: "#0284c7",
+        resumen: "1° en despliegue territorial (+87 áreas sobre Minagri). Opera mediante 29 Servicios de Salud, hospitales de alta complejidad y redes asistenciales.",
+        unidades: ["Arica · Servicio de Salud Arica", "Tarapacá · Servicio de Salud Tarapacá", "Antofagasta · Servicio de Salud Antofagasta", "Atacama · Servicio de Salud Atacama (Copiapó / Vallenar)", "Coquimbo · Servicio de Salud Coquimbo (La Serena / Ovalle / Illapel)", "Valparaíso · Servicio de Salud Valparaíso-San Antonio / Viña del Mar-Quillota / Aconcagua", "Metropolitana · Servicios de Salud Norte, Occidente, Central, Oriente, Sur y Sur Oriente", "O'Higgins · Servicio de Salud O'Higgins (Rancagua)", "Maule · Servicio de Salud Maule (Talca / Curicó / Linares)", "Ñuble · Servicio de Salud Ñuble (Chillán)", "Biobío · Servicios de Salud Concepción, Talcahuano, Biobío y Arauco", "Araucanía · Servicios de Salud Araucanía Norte y Sur (Temuco / Angol)", "Los Ríos · Servicio de Salud Valdivia", "Los Lagos · Servicios de Salud Osorno, Reloncaví y Chiloé", "Aysén · Servicio de Salud Aysén (Coyhaique)", "Magallanes · Servicio de Salud Magallanes (Punta Arenas)", "Nivel Central · Subsecretarías, FONASA, ISP, CENABAST y Superintendencia"]
+      },
+      {
+        cod: "09", nombre: "Min. de Educación", corto: "Educación", areas: 147, agro: false, color: "#2563eb",
+        resumen: "2° en despliegue territorial (+41 áreas sobre Minagri). Articula SEREMIs, Departamentos Provinciales, JUNJI y Servicios Locales de Educación Pública (SLEP).",
+        unidades: ["Arica · SLEP Chinchorro y SEREMI", "Antofagasta · SEREMI y Departamentos Provinciales (Calama / San Pedro de Atacama)", "Atacama · SLEP Atacama y SLEP Huasco (Copiapó / Vallenar)", "Coquimbo · SLEP Puerto Cordillera (Coquimbo / Andacollo) y SEREMI La Serena", "Valparaíso · SLEP Valparaíso y Departamentos Provinciales", "Metropolitana · SLEP Gabriela Mistral, Barrancas y Direcciones Provinciales", "O'Higgins · SLEP Colchagua y SEREMI Rancagua", "Biobío · SLEP Andalién Sur (Concepción / Chiguayante / Hualqui) y Coelemu", "Araucanía · SLEP Costa Araucanía y SEREMI Temuco", "Los Lagos · SLEP Llanquihue y Chiloé", "Magallanes · SLEP Magallanes (Punta Arenas)", "Nivel Central · Subsecretarías, DEP, JUNJI, JUNAEB y Agencia de Calidad"]
+      },
+      {
+        cod: "10", nombre: "Min. de Justicia y DD.HH.", corto: "Justicia", areas: 129, agro: false, color: "#4f46e5",
+        resumen: "3° en despliegue territorial (+23 áreas sobre Minagri). Sustenta su red en Gendarmería, Registro Civil, Defensoría Penal y Servicio Médico Legal.",
+        unidades: ["Arica y Parinacota · Dirección Regional Gendarmería y Registro Civil", "Antofagasta · Unidades Penales Antofagasta, Calama y Tocopilla", "Atacama · Dirección Regional Copiapó y Vallenar", "Coquimbo · Complejo Penitenciario La Serena, Ovalle e Illapel", "Valparaíso · Unidades Penales Valparaíso, Quillota y Los Andes", "Metropolitana · Unidades Penales Santiago, Colina, Puente Alto y SML", "Biobío · Dirección Regional Concepción, Coronel y Los Ángeles", "Araucanía · Dirección Regional Temuco, Angol y Villarrica", "Los Lagos · Dirección Regional Puerto Montt, Osorno y Castro", "Aysén y Magallanes · Direcciones Regionales Coyhaique y Punta Arenas"]
+      },
+      {
+        cod: "13", nombre: "Min. de Agricultura (P.13)", corto: "Minagri", areas: 106, agro: true, color: "#16a34a",
+        resumen: "4° mayor despliegue territorial de Chile (106 unidades ejecutoras en el CSV) pese a representar solo el 0,94% del gasto fiscal. Combina agencias campesinas (INDAP), controles fronterizos (SAG) y brigadas/parques (CONAF).",
+        unidades: [
+          "Arica y Parinacota · INDAP Arica, SAG Chacalluta y CONAF Putre",
+          "Tarapacá · INDAP Pozo Almonte, SAG Colchane y CONAF Iquique",
+          "Antofagasta · INDAP Calama, San Pedro de Atacama, SAG Ollagüe y CONAF",
+          "Atacama · INDAP Copiapó, Vallenar, SAG Paso San Francisco y CONAF",
+          "Coquimbo · INDAP La Serena, Coquimbo, Ovalle, Monte Patria, Combarbalá, Illapel y Salamanca",
+          "Valparaíso · INDAP La Ligua, Petorca, San Felipe, Los Andes, Quillota y SAG Los Libertadores",
+          "Metropolitana · Subsecretaría, ODEPA, CNR, INDAP Melipilla, Talagante, Buin y SAG/CONAF",
+          "O'Higgins · INDAP Rancagua, San Vicente, San Fernando, Santa Cruz y Marchigüe",
+          "Maule · INDAP Curicó, Talca, Linares, Parral, Cauquenes y SAG Paso Pehuenche",
+          "Ñuble · INDAP Chillán, San Carlos, Quirihue y CONAF Ñuble",
+          "Biobío · INDAP Los Ángeles, Cañete, Concepción, Coelemu y CONAF Biobío",
+          "Araucanía · INDAP Angol, Victoria, Temuco, Villarrica, Nueva Imperial y SAG Pino Hachado",
+          "Los Ríos · INDAP Valdivia, La Unión, Panguipulli y CONAF Los Ríos",
+          "Los Lagos · INDAP Osorno, Puerto Montt, Castro, Ancud, Chaitén y SAG Cardenal Samoré",
+          "Aysén · INDAP Coyhaique, Chile Chico, Cochrane y CONAF Aysén",
+          "Magallanes · INDAP Punta Arenas, Puerto Natales, Porvenir y CONAF Torres del Paine"
+        ]
+      },
+      {
+        cod: "21", nombre: "Min. de Desarrollo Social", corto: "Des. Social", areas: 86, agro: false, color: "#0d9488",
+        resumen: "5° en presencia regional (20 áreas menos que Minagri). Despliega SEREMIs, CONADI, FOSIS, SENADIS, INJUV y Mejor Niñez.",
+        unidades: ["Arica y Tarapacá · SEREMIs, CONADI Iquique y FOSIS", "Antofagasta y Atacama · Oficina Asuntos Indígenas San Pedro de Atacama, Copiapó y SEREMIs", "Coquimbo · SEREMI La Serena, FOSIS Coquimbo, SENADIS y Mejor Niñez", "Valparaíso y Metropolitana · Direcciones Regionales FOSIS, SENAMA, INJUV y CONADI", "Biobío y Araucanía · Subdirección Nacional CONADI Temuco, Cañete y Concepción", "Los Lagos, Aysén y Magallanes · Direcciones Regionales Osorno, Castro, Coyhaique y Punta Arenas"]
+      },
+      {
+        cod: "15", nombre: "Min. del Trabajo y Prev.", corto: "Trabajo", areas: 73, agro: false, color: "#64748b",
+        resumen: "6° en presencia regional (33 áreas menos que Minagri). Opera a través de la Dirección del Trabajo, IPS, SENCE y Superintendencias.",
+        unidades: ["Norte Grande · Inspecciones del Trabajo Arica, Iquique, Antofagasta y Calama", "Norte Chico · Direcciones Regionales Copiapó, Vallenar, La Serena, Coquimbo y Ovalle", "Zona Centro · IPS ChileAtiende Valparaíso, Viña del Mar, Santiago y Rancagua", "Zona Sur · Direcciones Regionales Talca, Chillán, Concepción, Temuco y Valdivia", "Zona Austral · Direcciones Regionales Puerto Montt, Coyhaique y Punta Arenas"]
+      },
+      {
+        cod: "07", nombre: "Min. de Economía", corto: "Economía", areas: 64, agro: false, color: "#475569",
+        resumen: "7° en presencia regional (42 áreas menos que Minagri). Ejecuta fomento productivo mediante CORFO, SERCOTEC, SERNATUR, SERNAC y SERNAPESCA.",
+        unidades: ["Norte Grande · CORFO, SERCOTEC y SERNAPESCA Arica, Iquique y Antofagasta", "Norte Chico · Direcciones Regionales Copiapó, Caldera, La Serena, Coquimbo y Los Vilos", "Zona Centro · Subsecretarías Pesca y Turismo (Valparaíso), CORFO y INE Santiago", "Zona Sur · Direcciones Regionales Talcahuano, Concepción, Coelemu, Temuco y Valdivia", "Zona Austral · Direcciones Regionales Puerto Montt, Castro, Aysén y Punta Arenas"]
+      }
+    ];
+    const estiloHex = `
+      <style>
+        .hex-arena { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 1.15rem; padding: 1rem 0.5rem 0.75rem; }
+        .hex-node { display: flex; flex-direction: column; align-items: center; cursor: pointer; transition: transform 0.22s ease; }
+        .hex-node:hover { transform: translateY(-5px) scale(1.04); }
+        .hex-wrap-gold {
+          clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+          display: flex; align-items: center; justify-content: center;
+          background: transparent; padding: 4px; transition: all 0.25s ease;
+        }
+        .hex-node.active .hex-wrap-gold {
+          background: linear-gradient(135deg, #facc15, #d97706);
+          transform: scale(1.1);
+          filter: drop-shadow(0 6px 14px rgba(217, 119, 6, 0.45));
+        }
+        .hex-shape {
+          clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+          width: 100%; height: 100%;
+          display: flex; flex-direction: column; align-items: center; justify-content: center;
+          color: #ffffff; font-weight: 800; text-align: center; padding: 0.3rem;
+        }
+        .hex-caption { margin-top: 0.45rem; font-size: 0.8rem; font-weight: 700; color: #1e293b; text-align: center; max-width: 115px; line-height: 1.2; }
+        .hex-detail-panel { margin-top: 0.85rem; background: #f8fafc; border: 1px solid #cbd5e1; border-left: 5px solid #16a34a; border-radius: 10px; padding: 0.95rem 1.1rem; }
+        .sugerencias-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.45rem; }
+        .chip-sug { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; border-radius: 999px; padding: 0.18rem 0.65rem; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+        .chip-sug:hover { background: #0284c7; color: #ffffff; }
+        .hex-list-box { max-height: 190px; overflow-y: auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.55rem 0.8rem; margin-top: 0.5rem; font-size: 0.82rem; }
+        .hex-list-box li { padding: 0.28rem 0; border-bottom: 1px dashed #e2e8f0; color: #334155; }
+        .hex-list-box li:last-child { border-bottom: none; }
+      </style>
+    `;
+
+    const hexHTML = HEX_DATA.map(item => {
+      const size = Math.round(76 + (item.areas / maxAreas) * 58);
+      const fontNum = Math.round(14 + (item.areas / maxAreas) * 9);
+      return `
+        <div class="hex-node ${item.agro ? 'active' : ''}" data-cod="${item.cod}">
+          <div class="hex-wrap-gold" style="width:${size}px; height:${Math.round(size * 1.1)}px;">
+            <div class="hex-shape" style="background:${item.color};">
+              <span style="font-size:${fontNum}px; line-height:1;">${item.areas}</span>
+              <span style="font-size:0.68rem; font-weight:600; opacity:0.92;">áreas</span>
+            </div>
+          </div>
+          <div class="hex-caption" style="${item.agro ? 'color:#15803d; font-weight:800;' : ''}">${item.corto}</div>
+        </div>
+      `;
+    }).join("");
+
+    cont.innerHTML = estiloHex + `
+      <div style="font-size:0.8rem; color:#475569; text-align:center; margin-bottom:0.25rem;">
+        ⬡ <strong>Tamaño proporcional a las áreas pagadoras:</strong> Pincha cualquier hexágono para iluminarlo en dorado, desplegar sus comunas/regiones y sincronizar el duelo superior.
+      </div>
+      <div class="hex-arena">${hexHTML}</div>
+      <div class="hex-detail-panel" id="hex-detail-panel"></div>
+    `;
+
+    const nodos = cont.querySelectorAll(".hex-node");
+    const panel = document.getElementById("hex-detail-panel");
+
+    const LUGARES_CLAVE = [
+      "Arica", "Iquique", "Antofagasta", "Calama", "San Pedro de Atacama",
+      "Atacama", "Copiapó", "Vallenar", "Coquimbo", "La Serena",
+      "Ovalle", "Combarbalá", "Illapel", "Valparaíso", "Santiago",
+      "Rancagua", "Talca", "Chillán", "Concepción", "Coelemu",
+      "Temuco", "Valdivia", "Puerto Montt", "Chiloé", "Coyhaique", "Punta Arenas"
+    ];
+
+    function pintarPanelHex(info, fueraDeTop7 = false) {
+      panel.style.borderLeftColor = info.color || "#64748b";
+
+      if (fueraDeTop7) {
+        panel.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.4rem;">
+            <strong style="font-size:0.95rem; color:#0f172a;">ℹ️ ${info.nombre} (${info.areas} ${info.areas === 1 ? 'área' : 'áreas'} en CSV)</strong>
+            <span style="font-size:0.75rem; background:#fef3c7; color:#92400e; padding:0.18rem 0.6rem; border-radius:999px; font-weight:700;">Fuera del Top 7 Territorial</span>
+          </div>
+          <p style="margin:0; font-size:0.85rem; color:#334155;">
+            Este organismo <strong>no aparece entre los 7 hexágonos mayores</strong> porque posee una estructura centralizada o acotada (<strong>${info.areas} ${info.areas === 1 ? 'unidad pagadora' : 'unidades pagadoras'}</strong> frente a las <strong>106 áreas regionales</strong> de Minagri). Pincha cualquiera de los 7 hexágonos de arriba para explorar su red regional.
+          </p>
+        `;
+        return;
+      }
+
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.4rem;">
+          <strong style="font-size:0.96rem; color:#0f172a;">⬡ Partida ${info.cod} · ${info.nombre} (${info.areas} áreas en CSV)</strong>
+          <span style="font-size:0.75rem; background:#dcfce7; color:#166534; padding:0.18rem 0.6rem; border-radius:999px; font-weight:700;">
+            ${info.cod === "13" ? "Ministerio Base (Referencia)" : (info.areas > 106 ? `+${info.areas - 106} áreas que Minagri` : `${info.areas - 106} áreas vs. Minagri`)}
+          </span>
+        </div>
+        <p style="margin:0 0 0.65rem 0; font-size:0.86rem; color:#334155;">${info.resumen}</p>
+        <details open>
+          <summary style="font-size:0.84rem; color:var(--ucn-blue); cursor:pointer;">
+            📋 Buscador y listado desplegable de regiones/áreas (${info.areas} registradas)
+          </summary>
+          <input type="text" id="filtro-hex-areas" placeholder="🔍 Escribe las primeras letras (ej. Co, Atac, Oval, San)..." style="width:100%; margin-top:0.5rem; padding:0.42rem 0.65rem; font-size:0.83rem;">
+          <div class="sugerencias-chips" id="chips-sugerencias"></div>
+          <ul class="hex-list-box" id="lista-hex-unidades" style="list-style:none; margin-left:0;">
+            ${info.unidades.map(u => `<li>• ${u}</li>`).join("")}
+          </ul>
+        </details>
+      `;
+
+      const inp = document.getElementById("filtro-hex-areas");
+      const chips = document.getElementById("chips-sugerencias");
+      const ul = document.getElementById("lista-hex-unidades");
+      const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+      function filtrarLista(texto) {
+        const q = texto.trim();
+        const qNorm = norm(q);
+
+        if (qNorm.length >= 1) {
+          const matches = LUGARES_CLAVE.filter(l => norm(l).startsWith(qNorm)).slice(0, 6);
+          chips.innerHTML = matches.length
+            ? `<span style="font-size:0.74rem; color:#64748b; align-self:center;">Empiezan con "${q}":</span>` +
+              matches.map(m => `<button type="button" class="chip-sug" data-val="${m}">${m}</button>`).join("")
+            : "";
+          chips.querySelectorAll(".chip-sug").forEach(btn => {
+            btn.onclick = () => {
+              inp.value = btn.dataset.val;
+              filtrarLista(btn.dataset.val);
+            };
+          });
+        } else {
+          chips.innerHTML = `<span style="font-size:0.74rem; color:#64748b;">Ejemplos rápidos:</span>` +
+            ["Coquimbo", "Atacama", "Ovalle", "San Pedro de Atacama", "Coelemu"].map(m => `<button type="button" class="chip-sug" data-val="${m}">${m}</button>`).join("");
+          chips.querySelectorAll(".chip-sug").forEach(btn => {
+            btn.onclick = () => {
+              inp.value = btn.dataset.val;
+              filtrarLista(btn.dataset.val);
+            };
+          });
+        }
+
+        const filtradas = info.unidades.filter(u => norm(u).includes(qNorm));
+        ul.innerHTML = filtradas.length
+          ? filtradas.map(u => `<li>• ${u}</li>`).join("")
+          : `<li style="color:#9a3412;">No se encontraron unidades con "${texto}" en este ministerio.</li>`;
+      }
+
+      if (inp) {
+        inp.addEventListener("input", () => filtrarLista(inp.value));
+        filtrarLista("");
+      }
+    }
+
+    function activarHexagono(cod, sincronizarSelect = true) {
+      const infoHex = HEX_DATA.find(x => x.cod === cod);
+      nodos.forEach(n => n.classList.toggle("active", n.dataset.cod === cod));
+
+      if (infoHex) {
+        pintarPanelHex(infoHex, false);
+        if (sincronizarSelect && infoHex.cod !== "13") {
+          const sel = document.getElementById("select-rival");
+          if (sel) {
+            sel.value = infoHex.cod;
+            if (typeof window.actualizarDueloMinagri === "function") {
+              window.actualizarDueloMinagri();
+            }
+          }
+        }
+      } else if (MINISTERIOS_CSV[cod]) {
+        pintarPanelHex(MINISTERIOS_CSV[cod], true);
+      }
+    }
+
+    nodos.forEach(nodo => {
+      nodo.addEventListener("click", () => activarHexagono(nodo.dataset.cod, true));
+    });
+
+    const selArriba = document.getElementById("select-rival");
+    if (selArriba) {
+      selArriba.addEventListener("change", () => {
+        activarHexagono(selArriba.value, false);
       });
-    }, 150);
+    }
+
+    activarHexagono("13", false);
   }
 
   // 4. Mapeo exacto por orden visual de las secciones reales en <main>
