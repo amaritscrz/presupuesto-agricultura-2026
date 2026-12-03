@@ -462,6 +462,36 @@
         <tbody id="tbodyLegal"></tbody>
       </table>
     </div>
+      <!-- CENTRO INTERACTIVO DE DIAGNÓSTICO LEGAL Y MACROECONÓMICO (ESTACIÓN 04) -->
+  <div style="margin-top:1.25rem; background:#f8fafc; border:1px solid #cbd5e1; border-radius:14px; padding:1.15rem;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
+      <strong style="color:var(--ucn-blue); font-size:0.95rem;">🔍 Explorador Interactivo por Tipo de Gasto y Glosa Legal</strong>
+      <span style="font-size:0.78rem; background:#e0f2fe; color:#0369a1; padding:0.2rem 0.65rem; border-radius:999px; font-weight:700;">Haz clic en una tarjeta para desglosar</span>
+    </div>
+
+    <div class="cards-grid" id="cards-est04" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top:0;">
+      <div class="info-card blue" data-tema="brecha" style="cursor:pointer; transition:all 0.2s;">
+        <h4>💰 1. Brecha Bruta: $433.576 MM</h4>
+        <p style="margin:0; font-size:0.82rem;">42,23% del presupuesto inicial aún disponible para el cierre del año.</p>
+      </div>
+      <div class="info-card" data-tema="corriente" style="cursor:pointer; transition:all 0.2s;">
+        <h4>🌲 2. Ritmo Alto: SAG y CONAF</h4>
+        <p style="margin:0; font-size:0.82rem;">87,23% y 82,57%: superan el referente del 75% por gasto operativo.</p>
+      </div>
+      <div class="info-card coral" data-tema="capital" style="cursor:pointer; transition:all 0.2s;">
+        <h4>💧 3. Rezago en Caja: CNR (8,41%)</h4>
+        <p style="margin:0; font-size:0.82rem;">66,59 pp bajo el referente por estacionalidad de obras de riego.</p>
+      </div>
+      <div class="info-card gold" data-tema="indap" style="cursor:pointer; transition:all 0.2s;">
+        <h4>🚜 4. Fomento Rural: INDAP (48,35%)</h4>
+        <p style="margin:0; font-size:0.82rem;">Concentra el 40% de toda la Ley ($411.316 MM) en créditos y bonos.</p>
+      </div>
+    </div>
+
+    <!-- PANEL DESPLEGABLE CON DESGLOSE DE SUBTÍTULOS, GLOSA Y BOTÓN DE SALTO -->
+    <div id="panel-dinamico-04" style="margin-top:0.95rem; background:#ffffff; border:1px solid #cbd5e1; border-left:5px solid var(--ucn-blue); border-radius:10px; padding:1.1rem;"></div>
+  </div>
+
     <div class="callout warn">
       <strong>Advertencia Metodológica:</strong> Los pagos del CSV son flujos de caja pagados al 30/09/2026 y <strong>no equivalen a gasto devengado</strong>. La ley refleja el <strong>presupuesto inicial</strong> (sin modificaciones posteriores). Una tasa superior o inferior al 75,00% no demuestra por sí sola eficiencia, atraso ni orientación cíclica.
     </div>
@@ -2426,6 +2456,160 @@ initGovMap();
   window.actualizarDueloMinagri();
   const inicio = slides.findIndex(s => s.classList.contains("active"));
   abrirEstacionExacta(inicio >= 0 ? inicio : 0);
+    // === ESTACIÓN 04: PÁGINAS OFICIALES (635–678), LÍNEA 75% Y EXPLORADOR INTERACTIVO ===
+  (function() {
+    // 1. Actualizar páginas oficiales verificadas en la tabla y dibujar línea del 75%
+    const pagsOficiales = {
+      "01": "Págs. 639, 641–648",
+      "02": "Págs. 639, 649–650",
+      "03": "Págs. 639, 651–655",
+      "04": "Págs. 639, 656–667",
+      "05": "Págs. 639, 668–675",
+      "06": "Págs. 639, 676–678"
+    };
+
+    document.querySelectorAll("#tbodyLegal tr").forEach(tr => {
+      const celdas = tr.querySelectorAll("td");
+      if (celdas.length >= 3) {
+        const cod = celdas[0].textContent.trim();
+        if (pagsOficiales[cod]) celdas[2].textContent = pagsOficiales[cod];
+        else if (cod.includes("TOTAL")) celdas[2].textContent = "Págs. 635–678 (Res. 639)";
+      }
+    });
+
+    const chartLegal = document.getElementById("chartLegal");
+    if (chartLegal && !chartLegal.querySelector(".meta-75-tag")) {
+      chartLegal.querySelectorAll(".track").forEach(track => {
+        track.style.position = "relative";
+        track.style.overflow = "visible";
+        const linea = document.createElement("div");
+        linea.style.cssText = "position:absolute; left:75%; top:-4px; bottom:-4px; width:2px; background:#dc2626; z-index:5; pointer-events:none;";
+        track.appendChild(linea);
+      });
+      const leyenda = document.createElement("div");
+      leyenda.className = "meta-75-tag";
+      leyenda.style.cssText = "font-size:0.76rem; color:#dc2626; font-weight:700; text-align:right; margin-top:0.35rem;";
+      leyenda.textContent = "│ Línea roja vertical = Referente metodológico 75,00% (3 trimestres al 30/09/2026)";
+      chartLegal.appendChild(leyenda);
+    }
+
+    // 2. Base de conocimiento interactivo por cada tarjeta (datos exactos Ley N° 21.796)
+    const fichas04 = {
+      brecha: {
+        borde: "var(--ucn-blue)",
+        filas: [],
+        titulo: "💰 Balance Global Partida 13 (Ley N° 21.796 · Pág. 636)",
+        glosa: "Glosa 01 Partida 13: Limita la dotación a contrata y regula la calidad de Agente Público para fiscalización.",
+        analisis: "De los <strong>$1.026.625.668 miles</strong> aprobados inicialmente, el flujo de caja pagado suma <strong>$593.049 millones</strong> (57,77%), dejando un margen legal bruto de <strong>$433.576 millones</strong> para el último trimestre.",
+        barras: [
+          { lbl: "Pagado en Caja (CSV)", pct: 57.8, val: "$593.049 MM", color: "#16a34a" },
+          { lbl: "Saldo Legal por Ejecutar", pct: 42.2, val: "$433.576 MM", color: "#0284c7" }
+        ]
+      },
+      corriente: {
+        borde: "var(--agro-green)",
+        filas: ["04", "05"],
+        titulo: "🌲 Ejecución Rápida: SAG (87,23%) y CONAF (82,57%) · Págs. 656–675",
+        glosa: "Glosas 02–04 CONAF (Pág. 669): Regulan brigadistas transitorios y planes de prevención de incendios.",
+        analisis: "Superan el umbral del 75% porque más del <strong>92% de su presupuesto es gasto corriente operativo</strong> (sueldos y bienes/servicios para controles fronterizos y combate de incendios), que se paga mes a mes de forma pareja.",
+        barras: [
+          { lbl: "Gasto Corriente (Subt. 21 y 22)", pct: 93.4, val: "$373.760 MM", color: "#16a34a" },
+          { lbl: "Inversión / Capital (Subt. 29 y 33)", pct: 6.6, val: "$26.094 MM", color: "#94a3b8" }
+        ]
+      },
+      capital: {
+        borde: "var(--coral)",
+        filas: ["06"],
+        titulo: "💧 Rezago Estacional: Comisión Nacional de Riego (8,41%) · Págs. 676–678",
+        glosa: "Glosa 07 CNR (Pág. 677): Autoriza comprometer hasta $128.998 millones en concursos de la Ley N° 18.450.",
+        analisis: "Su baja ejecución de caja no indica parálisis, sino <strong>ciclo de inversión</strong>: el 87,8% de su presupuesto ($110.586 millones) son bonos de riego (Subt. 33) que solo se pagan cuando el agricultor termina y certifica la obra.",
+        barras: [
+          { lbl: "Transferencias Capital Riego (Subt. 33)", pct: 87.8, val: "$110.586 MM", color: "#ea580c" },
+          { lbl: "Operación y Estudios (Subt. 21, 22, 31)", pct: 12.2, val: "$15.411 MM", color: "#64748b" }
+        ]
+      },
+      indap: {
+        borde: "var(--ucn-gold)",
+        filas: ["03"],
+        titulo: "🚜 Motor Campesino: INDAP (48,35%) · Págs. 651–655",
+        glosa: "Glosas 09 y 12 INDAP (Págs. 653–654): Regulan convenios PRODESAL con municipios y créditos agrícolas.",
+        analisis: "Administra el <strong>40,1% de toda la Ley del Ministerio</strong> ($411.316 millones). Combina créditos de fomento (Subt. 32), bonos de inversión rural (Subt. 33) y transferencias a municipios (PRODESAL/PDTI en Subt. 24).",
+        barras: [
+          { lbl: "Préstamos de Fomento (Subt. 32)", pct: 33.0, val: "$135.545 MM", color: "#ca8a04" },
+          { lbl: "Transferencias Capital (Subt. 33)", pct: 28.1, val: "$115.781 MM", color: "#16a34a" },
+          { lbl: "Corriente y Operación (Subt. 21–24)", pct: 38.9, val: "$159.990 MM", color: "#0284c7" }
+        ]
+      }
+    };
+
+    const cards = document.querySelectorAll("#cards-est04 .info-card");
+    const panel = document.getElementById("panel-dinamico-04");
+    if (!cards.length || !panel) return;
+
+    function activarFicha04(tema) {
+      const f = fichas04[tema];
+      if (!f) return;
+
+      cards.forEach(c => {
+        const activa = c.dataset.tema === tema;
+        c.style.transform = activa ? "translateY(-3px)" : "none";
+        c.style.boxShadow = activa ? "0 6px 16px rgba(15,23,42,0.12)" : "none";
+        c.style.background = activa ? "#f0f9ff" : "#ffffff";
+      });
+
+      const barrasHTML = f.barras.map(b => `
+        <div style="margin-bottom:0.45rem;">
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:600; margin-bottom:2px;">
+            <span>${b.lbl}</span>
+            <span>${b.val} (${b.pct.toFixed(1).replace(".", ",")}%)</span>
+          </div>
+          <div style="background:#e2e8f0; height:10px; border-radius:999px; overflow:hidden;">
+            <div style="width:${b.pct}%; height:100%; background:${b.color}; border-radius:999px; transition:width 0.5s ease;"></div>
+          </div>
+        </div>
+      `).join("");
+
+      panel.style.borderLeftColor = f.borde;
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.65rem;">
+          <h4 style="margin:0; color:var(--ucn-blue); font-size:1rem;">${f.titulo}</h4>
+          <button type="button" class="btn" id="btn-ir-simulador-04" style="font-size:0.78rem; padding:0.35rem 0.75rem;">
+            🧮 Probar impacto en Simulador (Estación 06) ›
+          </button>
+        </div>
+        <p style="margin:0 0 0.75rem 0; font-size:0.88rem; color:#1e293b; line-height:1.5;">${f.analisis}</p>
+        <div style="background:#f8fafc; padding:0.7rem 0.9rem; border-radius:8px; border:1px solid #e2e8f0; margin-bottom:0.65rem;">
+          <div style="font-size:0.74rem; text-transform:uppercase; font-weight:700; color:#64748b; margin-bottom:0.45rem;">Composición Económica en la Ley N° 21.796</div>
+          ${barrasHTML}
+        </div>
+        <div style="font-size:0.82rem; color:#475569; background:#fefce8; border:1px solid #fde047; padding:0.45rem 0.75rem; border-radius:6px;">
+          📜 <strong>Respaldo Legal:</strong> ${f.glosa}
+        </div>
+      `;
+
+      // Resaltar fila en la tabla superior
+      document.querySelectorAll("#tbodyLegal tr").forEach(tr => {
+        const cod = tr.children[0]?.textContent.trim();
+        tr.classList.toggle("sel-row", f.filas.includes(cod));
+      });
+
+      // Botón que salta directo al Simulador (Estación 06)
+      const btnSalto = document.getElementById("btn-ir-simulador-04");
+      if (btnSalto) {
+        btnSalto.onclick = () => {
+          const pillSim = document.querySelector('#navPills .pill[data-step="6"]');
+          if (pillSim) pillSim.click();
+        };
+      }
+    }
+
+    cards.forEach(card => {
+      card.addEventListener("click", () => activarFicha04(card.dataset.tema));
+    });
+
+    activarFicha04("brecha");
+  })();
+
 })();
 
 </script>
