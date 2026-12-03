@@ -454,15 +454,7 @@
     </div>
     <p>Contraste entre pagos efectivos (pesos) y total de <strong>GASTOS</strong> iniciales aprobados en la Ley N° 21.796 (miles de pesos × 1.000, sumando todos los programas de cada capítulo). El umbral de <strong>75,00%</strong> es solo un referente metodológico del estudio (3 trimestres al 30/09/2026), no una meta legal.</p>
     <div id="chartLegal" style="background:#f8fafc; padding:1rem; border-radius:12px; border:1px solid var(--border); margin:0.8rem 0;"></div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Cód.</th><th>Capítulo</th><th>Págs. Ley</th><th class="num">Ley (Miles $)</th><th class="num">Ley en Pesos ($)</th><th class="num">Pagos CSV ($)</th><th class="num">Tasa Pagos</th><th class="num">Dif. vs 75%</th></tr>
-        </thead>
-        <tbody id="tbodyLegal"></tbody>
-      </table>
-    </div>
-      <!-- CENTRO INTERACTIVO DE DIAGNÓSTICO LEGAL Y MACROECONÓMICO (ESTACIÓN 04) -->
+          <!-- CENTRO INTERACTIVO DE DIAGNÓSTICO LEGAL Y MACROECONÓMICO (ESTACIÓN 04) -->
   <div style="margin-top:1.25rem; background:#f8fafc; border:1px solid #cbd5e1; border-radius:14px; padding:1.15rem;">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
       <strong style="color:var(--ucn-blue); font-size:0.95rem;">🔍 Explorador Interactivo por Tipo de Gasto y Glosa Legal</strong>
@@ -491,6 +483,14 @@
     <!-- PANEL DESPLEGABLE CON DESGLOSE DE SUBTÍTULOS, GLOSA Y BOTÓN DE SALTO -->
     <div id="panel-dinamico-04" style="margin-top:0.95rem; background:#ffffff; border:1px solid #cbd5e1; border-left:5px solid var(--ucn-blue); border-radius:10px; padding:1.1rem;"></div>
   </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Cód.</th><th>Capítulo</th><th>Págs. Ley</th><th class="num">Ley (Miles $)</th><th class="num">Ley en Pesos ($)</th><th class="num">Pagos CSV ($)</th><th class="num">Tasa Pagos</th><th class="num">Dif. vs 75%</th></tr>
+        </thead>
+        <tbody id="tbodyLegal"></tbody>
+      </table>
+    </div>
 
     <div class="callout warn">
       <strong>Advertencia Metodológica:</strong> Los pagos del CSV son flujos de caja pagados al 30/09/2026 y <strong>no equivalen a gasto devengado</strong>. La ley refleja el <strong>presupuesto inicial</strong> (sin modificaciones posteriores). Una tasa superior o inferior al 75,00% no demuestra por sí sola eficiencia, atraso ni orientación cíclica.
@@ -2456,9 +2456,9 @@ initGovMap();
   window.actualizarDueloMinagri();
   const inicio = slides.findIndex(s => s.classList.contains("active"));
   abrirEstacionExacta(inicio >= 0 ? inicio : 0);
-    // === ESTACIÓN 04: PÁGINAS OFICIALES (635–678), LÍNEA 75% Y EXPLORADOR INTERACTIVO ===
+  // === ESTACIÓN 04: BARRAS CLICABLES, PÁGINAS OFICIALES Y EXPLORADOR AL MEDIO ===
   (function() {
-    // 1. Actualizar páginas oficiales verificadas en la tabla y dibujar línea del 75%
+    // 1. Corregir páginas oficiales en la tabla (incluyendo la fila TOTAL sin correr columnas)
     const pagsOficiales = {
       "01": "Págs. 639, 641–648",
       "02": "Págs. 639, 649–650",
@@ -2470,30 +2470,79 @@ initGovMap();
 
     document.querySelectorAll("#tbodyLegal tr").forEach(tr => {
       const celdas = tr.querySelectorAll("td");
-      if (celdas.length >= 3) {
-        const cod = celdas[0].textContent.trim();
-        if (pagsOficiales[cod]) celdas[2].textContent = pagsOficiales[cod];
-        else if (cod.includes("TOTAL")) celdas[2].textContent = "Págs. 635–678 (Res. 639)";
+      const cod = celdas[0]?.textContent.trim() || "";
+      if (pagsOficiales[cod] && celdas[2]) {
+        celdas[2].textContent = pagsOficiales[cod];
+      } else if (cod.includes("TOTAL")) {
+        celdas.forEach(td => {
+          if (td.textContent.includes("648") || td.textContent.includes("651")) {
+            td.textContent = "Págs. 635–678 (Res. 639)";
+          }
+        });
       }
     });
 
+    // 2. Hacer interactivas las 6 barras del gráfico #chartLegal + línea roja 75%
+    const infoRapidaBarras = [
+      { cod: "01", nombre: "Subsecretaría de Agricultura", dato: "Ejecuta $39.841 MM de $80.750 MM (49,34%). Concentra transferencias a INIA, FIA, PROCHILE y Seguro Agrícola (Subt. 24)." },
+      { cod: "02", nombre: "ODEPA", dato: "Ejecuta $5.095 MM de $8.708 MM (58,51%). Presupuesto enfocado en estudios agrarios, dotación técnica (Subt. 21) y convenios CIREN/INE." },
+      { cod: "03", nombre: "INDAP", dato: "Ejecuta $198.855 MM de $411.316 MM (48,35%). Es el capítulo más grande (40% de la Ley): créditos (Subt. 32), riego y PRODESAL." },
+      { cod: "04", nombre: "Servicio Agrícola y Ganadero (SAG)", dato: "Ejecuta $159.296 MM de $182.622 MM (87,23%). Lidera la ejecución (+12,23 pp sobre 75%) por gasto operativo continuo en control sanitario." },
+      { cod: "05", nombre: "Corporación Nacional Forestal (CONAF)", dato: "Ejecuta $179.369 MM de $217.232 MM (82,57%). Supera el referente (+7,57 pp) impulsado por el Programa Manejo del Fuego (Subt. 21 y 22)." },
+      { cod: "06", nombre: "Comisión Nacional de Riego (CNR)", dato: "Ejecuta $10.592 MM de $125.998 MM (8,41%). Rezago estacional (-66,59 pp): el 87,8% son bonos de obras de riego (Subt. 33) pagados contra recepción." }
+    ];
+
     const chartLegal = document.getElementById("chartLegal");
     if (chartLegal && !chartLegal.querySelector(".meta-75-tag")) {
-      chartLegal.querySelectorAll(".track").forEach(track => {
-        track.style.position = "relative";
-        track.style.overflow = "visible";
-        const linea = document.createElement("div");
-        linea.style.cssText = "position:absolute; left:75%; top:-4px; bottom:-4px; width:2px; background:#dc2626; z-index:5; pointer-events:none;";
-        track.appendChild(linea);
+      const filasBarras = Array.from(chartLegal.querySelectorAll(".bar-row"));
+
+      const visorBarra = document.createElement("div");
+      visorBarra.id = "visor-barra-04";
+      visorBarra.style.cssText = "margin-top:0.75rem; background:#ffffff; border:1px solid #cbd5e1; border-left:4px solid var(--ucn-blue); border-radius:8px; padding:0.65rem 0.9rem; font-size:0.84rem; color:#0f172a; transition:all 0.2s;";
+      visorBarra.innerHTML = "👆 <strong>Haz clic en cualquiera de las 6 barras</strong> para inspeccionar su ejecución y resaltarla en la tabla.";
+
+      filasBarras.forEach((row, idx) => {
+        const track = row.querySelector(".track");
+        if (track) {
+          track.style.position = "relative";
+          track.style.overflow = "visible";
+          const linea = document.createElement("div");
+          linea.style.cssText = "position:absolute; left:75%; top:-4px; bottom:-4px; width:2px; background:#dc2626; z-index:5; pointer-events:none;";
+          track.appendChild(linea);
+        }
+
+        const info = infoRapidaBarras[idx];
+        if (!info) return;
+
+        row.style.cursor = "pointer";
+        row.style.padding = "4px 6px";
+        row.style.borderRadius = "8px";
+        row.style.transition = "background 0.2s, transform 0.15s";
+
+        row.addEventListener("click", () => {
+          filasBarras.forEach((r, i) => {
+            r.style.background = i === idx ? "#fef9c3" : "transparent";
+            r.style.fontWeight = i === idx ? "700" : "normal";
+          });
+
+          visorBarra.style.borderLeftColor = idx === 3 || idx === 4 ? "var(--agro-green)" : "var(--coral)";
+          visorBarra.innerHTML = `📊 <strong>Cap. ${info.cod} · ${info.nombre}:</strong> ${info.dato}`;
+
+          document.querySelectorAll("#tbodyLegal tr").forEach(tr => {
+            const c = tr.children[0]?.textContent.trim();
+            tr.classList.toggle("sel-row", c === info.cod);
+          });
+        });
       });
+
       const leyenda = document.createElement("div");
       leyenda.className = "meta-75-tag";
       leyenda.style.cssText = "font-size:0.76rem; color:#dc2626; font-weight:700; text-align:right; margin-top:0.35rem;";
       leyenda.textContent = "│ Línea roja vertical = Referente metodológico 75,00% (3 trimestres al 30/09/2026)";
       chartLegal.appendChild(leyenda);
+      chartLegal.appendChild(visorBarra);
     }
-
-    // 2. Base de conocimiento interactivo por cada tarjeta (datos exactos Ley N° 21.796)
+    // 3. Control del Explorador Interactivo (ubicado al medio entre Gráfico y Tabla)
     const fichas04 = {
       brecha: {
         borde: "var(--ucn-blue)",
@@ -2587,13 +2636,11 @@ initGovMap();
         </div>
       `;
 
-      // Resaltar fila en la tabla superior
       document.querySelectorAll("#tbodyLegal tr").forEach(tr => {
         const cod = tr.children[0]?.textContent.trim();
         tr.classList.toggle("sel-row", f.filas.includes(cod));
       });
 
-      // Botón que salta directo al Simulador (Estación 06)
       const btnSalto = document.getElementById("btn-ir-simulador-04");
       if (btnSalto) {
         btnSalto.onclick = () => {
