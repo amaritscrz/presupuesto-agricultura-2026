@@ -1750,73 +1750,86 @@ initGovMap();
     setTimeout(aplicarOrdenSelect, 180);
   });
 })();
-/* === NAVEGACIÓN MÓVIL COMPACTA: FLECHAS ABAJO + BARRA DESPLEGABLE QUE NO TAPA === */
-(function navegacionMovilLimpia() {
-  if (!document.getElementById("mobile-nav-css")) {
+/* === MENÚ DESPLEGABLE LIMPIO DE ESTACIONES (PC Y CELULAR) === */
+(function menuDesplegableUniversal() {
+  if (!document.getElementById("universal-nav-css")) {
     const st = document.createElement("style");
-    st.id = "mobile-nav-css";
+    st.id = "universal-nav-css";
     st.textContent = `
-      @media (max-width: 768px) {
-        /* Despegar la barra superior para que suba con el scroll y no tape el contenido */
-        header, .topbar, .sticky-nav, nav {
-          position: relative !important;
-          top: auto !important;
-        }
-        /* Ocultar botón "Ver Todo Continuo" en celular */
-        #toggleModeBtn {
-          display: none !important;
-        }
-        /* Barra de botones colapsable en móvil */
-        #navPills.mobile-collapsed {
-          display: none !important;
-        }
-        #mobileMenuToggle {
-          display: flex !important;
-          align-items: center;
-          justify-content: space-between;
-          width: 100%;
-          padding: 9px 14px;
-          margin-top: 8px;
-          background: #0f2942;
-          color: #ffffff;
-          border: none;
-          border-radius: 10px;
-          font-size: 0.82rem;
-          font-weight: 700;
-          cursor: pointer;
-        }
+      /* Permitir que la cabecera suba con el scroll y no tape contenido */
+      header, .topbar, .sticky-nav, nav {
+        position: relative !important;
+        top: auto !important;
       }
-      @media (min-width: 769px) {
-        #mobileMenuToggle { display: none !important; }
+      /* Ocultar fila de botones cuando está colapsada */
+      #navPills.nav-collapsed {
+        display: none !important;
+      }
+      /* Estilo limpio del botón desplegable en PC y móvil */
+      #universalMenuToggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 16px;
+        background: #0f2942;
+        color: #ffffff;
+        border: 1px solid #1e3a8a;
+        border-radius: 10px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s ease, transform 0.15s ease;
+      }
+      #universalMenuToggle:hover {
+        background: #1e3a8a;
+      }
+      @media (max-width: 768px) {
+        #toggleModeBtn { display: none !important; }
+        #universalMenuToggle { width: 100%; margin-top: 8px; }
       }
     `;
     document.head.appendChild(st);
   }
 
   const navPills = document.getElementById("navPills");
-  if (!navPills || document.getElementById("mobileMenuToggle")) return;
+  if (!navPills || document.getElementById("universalMenuToggle")) return;
 
-  // Iniciar colapsada en celular para dejar la pantalla limpia
-  if (window.innerWidth <= 768) {
-    navPills.classList.add("mobile-collapsed");
-  }
+  // Iniciar colapsado tanto en PC como en celular para una vista limpia
+  navPills.classList.add("nav-collapsed");
 
   const btnMenu = document.createElement("button");
   btnMenu.type = "button";
-  btnMenu.id = "mobileMenuToggle";
-  btnMenu.innerHTML = `<span>☰ Índice de Estaciones (00 – 08)</span><span>▼</span>`;
+  btnMenu.id = "universalMenuToggle";
+  btnMenu.innerHTML = `<span>☰ Índice de Estaciones (00 · Gobierno Central)</span><span>▼</span>`;
   navPills.parentElement.insertBefore(btnMenu, navPills);
 
+  // Actualizar el texto del botón con el nombre de la estación actual
+  function actualizarTextoMenu() {
+    const activePill = navPills.querySelector(".pill.active");
+    if (activePill) {
+      btnMenu.querySelector("span:first-child").textContent = `☰ Estación: ${activePill.textContent.trim()}`;
+    }
+  }
+
   btnMenu.onclick = () => {
-    const collapsed = navPills.classList.toggle("mobile-collapsed");
+    const collapsed = navPills.classList.toggle("nav-collapsed");
     btnMenu.querySelector("span:last-child").textContent = collapsed ? "▼" : "▲";
   };
 
-  // Cerrar el menú automáticamente al elegir una estación en el celular
+  // Al elegir una estación, cerrar el menú y mostrar el nombre de la estación elegida
   navPills.addEventListener("click", (e) => {
-    if (window.innerWidth <= 768 && e.target.classList.contains("pill")) {
-      navPills.classList.add("mobile-collapsed");
+    if (e.target.classList.contains("pill")) {
+      navPills.classList.add("nav-collapsed");
       btnMenu.querySelector("span:last-child").textContent = "▼";
+      setTimeout(actualizarTextoMenu, 40);
+    }
+  });
+
+  // También actualizar el nombre cuando se avanza con las flechas "‹ Anterior / Siguiente ›"
+  document.addEventListener("click", (e) => {
+    if (e.target.id === "nextBtn" || e.target.id === "prevBtn") {
+      setTimeout(actualizarTextoMenu, 40);
     }
   });
 })();
