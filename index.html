@@ -216,6 +216,66 @@
     border-left: 5px solid #0284c7;
     box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
   }
+    /* === ESTACIÓN 05: COMPARACIÓN INTERMINISTERIAL === */
+.comp-wrapper { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1rem; }
+
+/* Bloque 1: Duelo Directo (Tarjetas con contador) */
+.duelo-header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 1rem; background: #f8fafc; padding: 1rem 1.25rem; border-radius: 12px; border: 1px solid #e2e8f0;
+}
+.duelo-select {
+  padding: 0.55rem 0.9rem; border-radius: 8px; border: 1px solid #cbd5e1;
+  font-size: 0.95rem; font-weight: 600; color: #0f172a; background: #fff; cursor: pointer;
+}
+.duelo-cards-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;
+}
+.stat-card {
+  background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.15rem;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.stat-card:hover { transform: translateY(-2px); border-color: #15803d; }
+.stat-card.agro { border-top: 4px solid #15803d; }
+.stat-card.rival { border-top: 4px solid #2563eb; }
+.stat-card.diff { border-top: 4px solid #d97706; background: #fffbeb; }
+
+.stat-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: #64748b; font-weight: 700; }
+.stat-num { font-size: 1.65rem; font-weight: 800; color: #0f172a; margin: 0.35rem 0; font-variant-numeric: tabular-nums; }
+.stat-sub { font-size: 0.82rem; color: #475569; line-height: 1.35; }
+
+/* Bloque 2: Único Gráfico (Barras Horizontales de Capilaridad Territorial) */
+.bar-chart-box {
+  background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem;
+}
+.bar-row { display: grid; grid-template-columns: 210px 1fr 65px; align-items: center; gap: 0.75rem; margin-bottom: 0.65rem; }
+.bar-name { font-size: 0.85rem; font-weight: 600; color: #1e293b; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-track { background: #f1f5f9; height: 22px; border-radius: 999px; overflow: hidden; position: relative; }
+.bar-fill {
+  height: 100%; border-radius: 999px; width: 0%;
+  transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  background: #94a3b8;
+}
+.bar-fill.is-agro { background: linear-gradient(90deg, #16a34a, #15803d); }
+.bar-val { font-size: 0.85rem; font-weight: 700; color: #0f172a; font-variant-numeric: tabular-nums; }
+
+/* Bloque 3: Clúster Productivo (Tarjetas Comparativas) */
+.cluster-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.9rem; }
+.cluster-item {
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem;
+}
+.cluster-item.highlight { background: #f0fdf4; border-color: #86efac; }
+
+/* Bloque 4: Caja Insight Macroeconómico */
+.macro-callout {
+  background: #eff6ff; border-left: 4px solid #2563eb; padding: 1rem 1.25rem;
+  border-radius: 0 10px 10px 0; font-size: 0.9rem; color: #1e3a8a; line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .bar-row { grid-template-columns: 130px 1fr 50px; }
+}
+
 </style>
 </head>
 <body>
@@ -238,7 +298,7 @@
 
 <div class="hero">
   <div class="container">
-    <h1>Presupuesto Ministerial 2026. <em>Análisis Interactivo.</em></h1>
+    <h1>Presupuesto Ministerial 2026. <em>Análisis Interactivo sobre el Minagri.</em></h1>
     <p><strong>Docente:</strong> Prof. Alberto Rojas Castro · <strong>Ayudante:</strong> Tomás González</p>
     <p><strong>Integrantes:</strong> Nadia Sepúlveda Araya, Amaro Cruz Cortés, Danae Díaz Araya, Karina Silva Gómez</p>
   </div>
@@ -247,15 +307,17 @@
 <div class="nav-bar">
   <div class="container nav-flex">
             <div class="nav-pills" id="navPills">
-          <button type="button" class="pill active" data-step="0">00 · Gobierno Central</button>
-          <button type="button" class="pill" data-step="1">01 · Inicio (Agro)</button>
-          <button type="button" class="pill" data-step="2">02 · Ministerio (N1)</button>
-          <button type="button" class="pill" data-step="3">03 · INDAP (N2)</button>
-          <button type="button" class="pill" data-step="4">04 · Pagos vs. Ley</button>
-          <button type="button" class="pill" data-step="5">05 · Simulador y Macro</button>
-          <button type="button" class="pill" data-step="6">06 · Financiamiento y Tesis</button>
-          <button type="button" class="pill" data-step="7">07 · Hallazgos</button>
-          <button type="button" class="pill" data-step="8">08 · Datos e IA</button>
+            <button type="button" class="pill active" data-step="0">00 · Gobierno Central</button>
+            <button type="button" class="pill" data-step="1">01 · Inicio (Agro)</button>
+            <button type="button" class="pill" data-step="2">02 · Ministerio (N1)</button>
+            <button type="button" class="pill" data-step="3">03 · INDAP (N2)</button>
+            <button type="button" class="pill" data-step="4">04 · Pagos vs. Ley</button>
+            <button type="button" class="pill" data-step="5">05 · Minagri vs. Otros Ministerios de Estado</button>
+            <button type="button" class="pill" data-step="6">06 · Simulador y Macro</button>
+            <button type="button" class="pill" data-step="7">07 · Financiamiento y Tesis</button>
+            <button type="button" class="pill" data-step="8">08 · Hallazgos</button>
+            <button type="button" class="pill" data-step="9">09 · Datos e IA</button>
+
         </div>
     <button type="button" class="mode-btn" id="toggleModeBtn">Ver Todo Continuo</button>
   </div>
@@ -404,6 +466,184 @@
       <strong>Advertencia Metodológica:</strong> Los pagos del CSV son flujos de caja pagados al 30/09/2026 y <strong>no equivalen a gasto devengado</strong>. La ley refleja el <strong>presupuesto inicial</strong> (sin modificaciones posteriores). Una tasa superior o inferior al 75,00% no demuestra por sí sola eficiencia, atraso ni orientación cíclica.
     </div>
   </section>
+<section class="slide" id="step-comp">
+  <div class="slide-head">
+    <h2>05 · Comparación del Minagri v/s los demás Ministerios</h2>
+    <span class="step-badge">Estación 6 de 10</span>
+  </div>
+  <p>Contraste de escala presupuestaria, presencia territorial y ticket por transacción frente al resto del Gobierno Central (CSV al 30/09/2026; Universo = 31 Partidas).</p>
+
+  <div class="comp-wrapper">
+    <!-- BLOQUE 1: DUELO DIRECTO INTERACTIVO (TARJETAS CON CONTADOR EN CASCADA) -->
+    <div class="duelo-header">
+      <div>
+        <strong>⚔️ Duelo Directo 1 vs. 1:</strong>
+        <span style="color:#475569; font-size:0.9rem;">Compara Agricultura (Partida 13) contra cualquier ministerio</span>
+      </div>
+      <div>
+        <label for="select-rival" style="font-size:0.84rem; font-weight:700;">Comparar con: </label>
+        <select id="select-rival" class="duelo-select" onchange="actualizarDueloMinagri()">
+          <option value="12">Ministerio de Obras Públicas (Partida 12)</option>
+          <option value="07" selected>Ministerio de Economía, Fomento y Turismo (Partida 07)</option>
+          <option value="25">Ministerio del Medio Ambiente (Partida 25)</option>
+          <option value="17">Ministerio de Minería (Partida 17)</option>
+          <option value="24">Ministerio de Energía (Partida 24)</option>
+          <option value="21">Ministerio de Desarrollo Social (Partida 21)</option>
+          <option value="16">Ministerio de Salud (Partida 16)</option>
+          <option value="09">Ministerio de Educación (Partida 09)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="duelo-cards-grid">
+      <div class="stat-card agro">
+        <div class="stat-label">🌱 Minagri (Partida 13) — Pagos</div>
+        <div class="stat-num count-up" data-target="593049" data-prefix="$" data-suffix=" MM">$0 MM</div>
+        <div class="stat-sub"><strong>0,94%</strong> del gasto pagado del Estado · <strong>106 áreas</strong> operativas</div>
+      </div>
+
+      <div class="stat-card rival">
+        <div class="stat-label" id="rival-title">🏛 Ministerio Rival — Pagos</div>
+        <div class="stat-num count-up" id="rival-pagos" data-target="0" data-prefix="$" data-suffix=" MM">$0 MM</div>
+        <div class="stat-sub" id="rival-sub">—</div>
+      </div>
+
+      <div class="stat-card diff">
+        <div class="stat-label">⚖️ Relación de Escala y Ticket</div>
+        <div class="stat-num count-up" id="duelo-ratio" data-target="0" data-decimals="2" data-suffix="x">0,00x</div>
+        <div class="stat-sub" id="duelo-detalle">—</div>
+      </div>
+    </div>
+
+    <!-- BLOQUE 2: ÚNICO GRÁFICO (BARRAS DE COBERTURA TERRITORIAL) -->
+    <div class="bar-chart-box">
+      <h3 style="margin-top:0; font-size:1.05rem; color:var(--ucn-blue);">📍 Ranking de Capilaridad Territorial (Top Ministerios por Áreas Pagadoras en el CSV)</h3>
+      <p style="font-size:0.85rem; color:#475569; margin-bottom:1rem;">
+        Aunque Minagri representa menos del 1% del gasto fiscal, es el <strong>4° ministerio con mayor despliegue de oficinas/áreas pagadoras</strong> en el territorio nacional (106 unidades entre INDAP, SAG y CONAF).
+      </p>
+      <div id="barras-territorio"></div>
+    </div>
+
+    <!-- BLOQUE 3: CLÚSTER PRODUCTIVO Y RECURSOS NATURALES (TARJETAS COMPARATIVAS) -->
+    <div>
+      <h3 style="font-size:1.05rem; margin-bottom:0.6rem; color:var(--ucn-blue);">🏭 Clúster de Fomento Productivo y Recursos Naturales (Comparación entre Pares)</h3>
+      <div class="cluster-grid">
+        <div class="cluster-item highlight">
+          <div class="stat-label">Partida 13 · Agricultura</div>
+          <div class="stat-num count-up" style="font-size:1.35rem;" data-target="593049" data-prefix="$" data-suffix=" MM">$0 MM</div>
+          <div class="stat-sub">46.774 transacciones · Ticket: <strong>$12,68M</strong> · 106 áreas</div>
+        </div>
+        <div class="cluster-item">
+          <div class="stat-label">Partida 07 · Economía</div>
+          <div class="stat-num count-up" style="font-size:1.35rem;" data-target="323251" data-prefix="$" data-suffix=" MM">$0 MM</div>
+          <div class="stat-sub">69.088 transacciones · Ticket: <strong>$4,68M</strong> · 64 áreas</div>
+        </div>
+        <div class="cluster-item">
+          <div class="stat-label">Partida 25 · Medio Ambiente</div>
+          <div class="stat-num count-up" style="font-size:1.35rem;" data-target="57364" data-prefix="$" data-suffix=" MM">$0 MM</div>
+          <div class="stat-sub">16.382 transacciones · Ticket: <strong>$3,50M</strong> · 36 áreas</div>
+        </div>
+        <div class="cluster-item">
+          <div class="stat-label">Partida 17 · Minería</div>
+          <div class="stat-num count-up" style="font-size:1.35rem;" data-target="41597" data-prefix="$" data-suffix=" MM">$0 MM</div>
+          <div class="stat-sub">12.780 transacciones · Ticket: <strong>$3,25M</strong> · 17 áreas</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOQUE 4: NOTA METODOLÓGICA Y MACROECONÓMICA -->
+    <div class="macro-callout">
+      <strong>💡 Lectura Macroeconómica (Criterios B1 y C1):</strong> Un mayor volumen de pagos no implica mayor eficiencia institucional, sino distinta naturaleza económica del gasto. Mientras carteras sociales como <em>Salud</em> ($11,83 billones) o <em>Educación</em> ($11,43 billones) ejecutan transferencias masivas continuas (Subt. 24) y dotaciones gigantescas (Subt. 21), el <strong>Ministerio de Agricultura</strong> combina bienes públicos sanitarios y forestales de alta ejecución (SAG/CONAF) con subsidios de inversión de capital (riego en CNR) sujetos a ciclos estacionales y recepción de obras.
+    </div>
+  </div>
+</section>
+  <section class="slide" id="step-comp">
+  <div class="slide-head">
+    <h2>05 · Comparación del Minagri v/s los demás Ministerios</h2>
+    <span class="step-badge">Estación 6 de 10</span>
+  </div>
+  <p>Contraste de escala presupuestaria, presencia territorial y ticket por transacción frente al resto del Gobierno Central (CSV al 30/09/2026; Universo = 31 Partidas).</p>
+
+  <div class="comp-wrapper">
+    <div class="duelo-header">
+      <div>
+        <strong>⚔️ Duelo Directo 1 vs. 1:</strong>
+        <span style="color:#475569; font-size:0.9rem;">Compara Agricultura (Partida 13) contra cualquier ministerio</span>
+      </div>
+      <div>
+        <label for="select-rival" style="font-size:0.84rem; font-weight:700;">Comparar con: </label>
+        <select id="select-rival" class="duelo-select" onchange="actualizarDueloMinagri()">
+          <option value="12">Ministerio de Obras Públicas (Partida 12)</option>
+          <option value="07" selected>Ministerio de Economía, Fomento y Turismo (Partida 07)</option>
+          <option value="25">Ministerio del Medio Ambiente (Partida 25)</option>
+          <option value="17">Ministerio de Minería (Partida 17)</option>
+          <option value="24">Ministerio de Energía (Partida 24)</option>
+          <option value="21">Ministerio de Desarrollo Social (Partida 21)</option>
+          <option value="16">Ministerio de Salud (Partida 16)</option>
+          <option value="09">Ministerio de Educación (Partida 09)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="duelo-cards-grid">
+      <div class="stat-card agro">
+        <div class="stat-label">🌱 Minagri (Partida 13) — Pagos</div>
+        <div class="stat-num count-up" data-target="593049" data-prefix="$" data-suffix=" MM">$0 MM</div>
+        <div class="stat-sub"><strong>0,94%</strong> del gasto pagado del Estado · <strong>106 áreas</strong> operativas</div>
+      </div>
+
+      <div class="stat-card rival">
+        <div class="stat-label" id="rival-title">🏛 Ministerio Rival — Pagos</div>
+        <div class="stat-num count-up" id="rival-pagos" data-target="0" data-prefix="$" data-suffix=" MM">$0 MM</div>
+        <div class="stat-sub" id="rival-sub">—</div>
+      </div>
+
+      <div class="stat-card diff">
+        <div class="stat-label">⚖️ Relación de Escala y Ticket</div>
+        <div class="stat-num count-up" id="duelo-ratio" data-target="0" data-decimals="2" data-suffix="x">0,00x</div>
+        <div class="stat-sub" id="duelo-detalle">—</div>
+      </div>
+    </div>
+
+    <div class="bar-chart-box">
+      <h3 style="margin-top:0; font-size:1.05rem; color:var(--ucn-blue);">📍 Ranking de Capilaridad Territorial (Top Ministerios por Áreas Pagadoras en el CSV)</h3>
+      <p style="font-size:0.85rem; color:#475569; margin-bottom:1rem;">
+        Aunque Minagri representa menos del 1% del gasto fiscal, es el <strong>4° ministerio con mayor despliegue de oficinas/áreas pagadoras</strong> en el territorio nacional (106 unidades entre INDAP, SAG y CONAF).
+      </p>
+      <div id="barras-territorio"></div>
+    </div>
+
+    <div>
+      <h3 style="font-size:1.05rem; margin-bottom:0.6rem; color:var(--ucn-blue);">🏭 Clúster de Fomento Productivo y Recursos Naturales (Comparación entre Pares)</h3>
+      <div class="cluster-grid">
+        <div class="cluster-item highlight">
+          <div class="stat-label">Partida 13 · Agricultura</div>
+          <div class="stat-num count-up" style="font-size:1.35rem;" data-target="593049" data-prefix="$" data-suffix=" MM">$0 MM</div>
+          <div class="stat-sub">46.774 transacciones · Ticket: <strong>$12,68M</strong> · 106 áreas</div>
+        </div>
+        <div class="cluster-item">
+          <div class="stat-label">Partida 07 · Economía</div>
+          <div class="stat-num count-up" style="font-size:1.35rem;" data-target="323251" data-prefix="$" data-suffix=" MM">$0 MM</div>
+          <div class="stat-sub">69.088 transacciones · Ticket: <strong>$4,68M</strong> · 64 áreas</div>
+        </div>
+        <div class="cluster-item">
+          <div class="stat-label">Partida 25 · Medio Ambiente</div>
+          <div class="stat-num count-up" style="font-size:1.35rem;" data-target="57364" data-prefix="$" data-suffix=" MM">$0 MM</div>
+          <div class="stat-sub">16.382 transacciones · Ticket: <strong>$3,50M</strong> · 36 áreas</div>
+        </div>
+        <div class="cluster-item">
+          <div class="stat-label">Partida 17 · Minería</div>
+          <div class="stat-num count-up" style="font-size:1.35rem;" data-target="41597" data-prefix="$" data-suffix=" MM">$0 MM</div>
+          <div class="stat-sub">12.780 transacciones · Ticket: <strong>$3,25M</strong> · 17 áreas</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="macro-callout">
+      <strong>💡 Lectura Macroeconómica (Criterios B1 y C1):</strong> Un mayor volumen de pagos no implica mayor eficiencia institucional, sino distinta naturaleza económica del gasto. Mientras carteras sociales como <em>Salud</em> ($11,83 billones) o <em>Educación</em> ($11,43 billones) ejecutan transferencias masivas continuas (Subt. 24) y dotaciones gigantescas (Subt. 21), el <strong>Ministerio de Agricultura</strong> combina bienes públicos sanitarios y forestales de alta ejecución (SAG/CONAF) con subsidios de inversión de capital (riego en CNR) sujetos a ciclos estacionales y recepción de obras.
+    </div>
+  </div>
+</section>
 
   <section class="slide" id="step-4">
     <div class="slide-head">
@@ -1832,6 +2072,153 @@ initGovMap();
       setTimeout(actualizarTextoMenu, 40);
     }
   });
+})();
+// === LÓGICA ESTACIÓN 05: COMPARACIÓN INTERMINISTERIAL Y EFECTO CASCADA ===
+(function() {
+  const MINISTERIOS_CSV = {
+    "13": { nombre: "Min. de Agricultura", pagos: 593048850164, tx: 46774, areas: 106 },
+    "07": { nombre: "Min. de Economía", pagos: 323251073882, tx: 69088, areas: 64 },
+    "12": { nombre: "Min. de Obras Públicas", pagos: 2889553870822, tx: 7742, areas: 6 },
+    "25": { nombre: "Min. del Medio Ambiente", pagos: 57364015403, tx: 16382, areas: 36 },
+    "17": { nombre: "Min. de Minería", pagos: 41596783281, tx: 12780, areas: 17 },
+    "24": { nombre: "Min. de Energía", pagos: 88688970627, tx: 12820, areas: 7 },
+    "21": { nombre: "Min. de Desarrollo Social", pagos: 731654809644, tx: 100353, areas: 86 },
+    "16": { nombre: "Min. de Salud", pagos: 11834598515250, tx: 1295341, areas: 193 },
+    "09": { nombre: "Min. de Educación", pagos: 11430381371232, tx: 686495, areas: 147 }
+  };
+  const TOTAL_ESTADO_CSV = 63424620118492;
+
+  const TOP_AREAS = [
+    { nombre: "1. Min. de Salud", areas: 193, agro: false },
+    { nombre: "2. Min. de Educación", areas: 147, agro: false },
+    { nombre: "3. Min. de Justicia y DD.HH.", areas: 129, agro: false },
+    { nombre: "4. Min. de Agricultura (P.13)", areas: 106, agro: true },
+    { nombre: "5. Min. de Desarrollo Social", areas: 86, agro: false },
+    { nombre: "6. Min. del Trabajo y Prev.", areas: 73, agro: false },
+    { nombre: "7. Min. de Economía", areas: 64, agro: false }
+  ];
+
+  function animarNumero(el, target, prefix = "", suffix = "", decimals = 0, duration = 950) {
+    const startTime = performance.now();
+    function step(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 4);
+      const current = target * ease;
+      el.textContent = `${prefix}${current.toLocaleString("es-CL", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      })}${suffix}`;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  window.dispararCascadaEstacion05 = function() {
+    document.querySelectorAll("#step-comp .count-up").forEach((el, idx) => {
+      const target = parseFloat(el.dataset.target || "0");
+      const prefix = el.dataset.prefix || "";
+      const suffix = el.dataset.suffix || "";
+      const decimals = parseInt(el.dataset.decimals || "0", 10);
+      setTimeout(() => animarNumero(el, target, prefix, suffix, decimals, 1000), idx * 120);
+    });
+  };
+
+  window.actualizarDueloMinagri = function() {
+    const sel = document.getElementById("select-rival");
+    if (!sel) return;
+    const cod = sel.value;
+    const agro = MINISTERIOS_CSV["13"];
+    const rival = MINISTERIOS_CSV[cod];
+    const pagosRivalMM = Math.round(rival.pagos / 1e6);
+    const partRival = ((rival.pagos / TOTAL_ESTADO_CSV) * 100).toFixed(2).replace(".", ",");
+    const ticketAgro = (agro.pagos / agro.tx / 1e6).toFixed(2).replace(".", ",");
+    const ticketRival = (rival.pagos / rival.tx / 1e6).toFixed(2).replace(".", ",");
+    const ratio = agro.pagos / rival.pagos;
+
+    document.getElementById("rival-title").textContent = `🏛 ${rival.nombre} (P.${cod}) — Pagos`;
+    document.getElementById("rival-sub").innerHTML = `<strong>${partRival}%</strong> del Estado · <strong>${rival.areas} áreas</strong> operativas`;
+    document.getElementById("rival-pagos").dataset.target = pagosRivalMM;
+    document.getElementById("duelo-ratio").dataset.target = ratio.toFixed(2);
+
+    const comparacionTexto = ratio >= 1
+      ? `Minagri ejecuta <strong>${ratio.toFixed(2).replace(".", ",")} veces</strong> lo pagado por ${rival.nombre}.`
+      : `${rival.nombre} supera a Minagri, pero Minagri tiene <strong>${agro.areas} áreas</strong> vs. ${rival.areas}.`;
+
+    document.getElementById("duelo-detalle").innerHTML =
+      `${comparacionTexto}<br>Ticket promedio: <strong>$${ticketAgro}M</strong> (Agro) vs. <strong>$${ticketRival}M</strong> (Rival).`;
+
+    window.dispararCascadaEstacion05();
+  };
+
+  function renderBarrasTerritorio() {
+    const cont = document.getElementById("barras-territorio");
+    if (!cont) return;
+    const maxAreas = 193;
+    cont.innerHTML = TOP_AREAS.map(item => `
+      <div class="bar-row" style="grid-template-columns: 200px 1fr 75px;">
+        <div class="bar-name" style="${item.agro ? 'color:#15803d;font-weight:800;' : ''}">${item.nombre}</div>
+        <div class="bar-track" style="background:#e2e8f0;height:20px;border-radius:999px;overflow:hidden;">
+          <div class="bar-fill ${item.agro ? 'is-agro' : ''}" data-width="${(item.areas / maxAreas * 100).toFixed(1)}%" style="height:100%;width:0%;border-radius:999px;transition:width 1s ease;background:${item.agro ? '#16a34a' : '#94a3b8'};"></div>
+        </div>
+        <div class="bar-val" style="${item.agro ? 'color:#15803d;font-weight:800;' : ''}">${item.areas} áreas</div>
+      </div>
+    `).join("");
+
+    setTimeout(() => {
+      cont.querySelectorAll(".bar-fill").forEach((bar, i) => {
+        setTimeout(() => { bar.style.width = bar.dataset.width; }, i * 90);
+      });
+    }, 150);
+  }
+
+  function sincronizarEstaciones10() {
+    const slides = Array.from(document.querySelectorAll("main .slide"));
+    const pills = Array.from(document.querySelectorAll("#navPills .pill"));
+    if (slides.length !== 10 || pills.length !== 10) return;
+
+    function activarIndice(idx) {
+      if (idx < 0 || idx >= slides.length) return;
+      slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+      pills.forEach((p, i) => p.classList.toggle("active", i === idx));
+      const prog = document.getElementById("progBar");
+      if (prog) prog.style.width = (((idx + 1) / slides.length) * 100) + "%";
+      const badge = slides[idx].querySelector(".step-badge");
+      if (badge) badge.textContent = `Estación ${idx + 1} de ${slides.length}`;
+      if (slides[idx].id === "step-comp") {
+        renderBarrasTerritorio();
+        window.dispararCascadaEstacion05();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    pills.forEach((pill, i) => {
+      pill.onclick = (e) => {
+        e.stopImmediatePropagation();
+        activarIndice(i);
+      };
+    });
+
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    if (prevBtn) {
+      prevBtn.onclick = (e) => {
+        e.stopImmediatePropagation();
+        const curr = slides.findIndex(s => s.classList.contains("active"));
+        if (curr > 0) activarIndice(curr - 1);
+      };
+    }
+    if (nextBtn) {
+      nextBtn.onclick = (e) => {
+        e.stopImmediatePropagation();
+        const curr = slides.findIndex(s => s.classList.contains("active"));
+        if (curr < slides.length - 1) activarIndice(curr + 1);
+      };
+    }
+  }
+
+  renderBarrasTerritorio();
+  window.actualizarDueloMinagri();
+  sincronizarEstaciones10();
 })();
 
 </script>
